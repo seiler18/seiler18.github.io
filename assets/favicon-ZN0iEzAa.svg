@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 24 464 464" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- El logo (src/components/isotipo.js) reducido para la pestaña del
+       navegador, que lo pinta a 16 o 32 px: sin el texto ni los nodos, que a
+       ese tamaño no se leen, y con trazos más gruesos. Si cambias el dibujo,
+       cambia los dos.
+       Sin variables CSS: un favicon se abre suelto. El @media lo aclara cuando
+       la pestaña es oscura. -->
+  <style>
+    .t { stroke: #0a2b45; } .a { stroke: #128e8b; } .tf { fill: #0a2b45; }
+    @media (prefers-color-scheme: dark) {
+      .t { stroke: #e2e8f0; } .a { stroke: #2dd4bf; } .tf { fill: #e2e8f0; }
+    }
+  </style>
+  <path class="t" stroke-width="34" d="M64 214 H128 M110 214 V336 A42 42 0 0 1 26 336" />
+  <path class="t" stroke-width="34" d="M144 366 C154 386 172 396 196 396 C226 396 248 376 248 348 C248 320 228 306 198 296 C168 286 148 274 148 248 C148 222 166 206 194 206 L222 206 L258 168 L282 192 L322 146" />
+  <path class="tf t" stroke-width="8" d="M362 98 L352 166 L298 121 Z" />
+  <circle class="a" stroke-width="26" cx="370" cy="310" r="86" />
+  <path class="a" stroke-width="32" d="M326 308 L358 342 L418 272" />
+</svg>

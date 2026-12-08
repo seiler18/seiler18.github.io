@@ -30,6 +30,10 @@
   --ui-error: #b91c1c;
   --ui-error-texto: #b91c1c;
 
+  /* Colores del logo (ver src/styles/tokens.css del hub). */
+  --marca-tinta: #0a2b45;
+  --marca-acento: #128e8b;
+
   --fuente-titulos: 'Space Grotesk', system-ui, sans-serif;
   --fuente-texto: 'Inter', system-ui, sans-serif;
 
@@ -54,6 +58,8 @@
   --ui-primario: #2563eb;
   --ui-primario-claro: #93c5fd;
   --ui-acento: #38bdf8;
+  --marca-tinta: #e2e8f0;
+  --marca-acento: #2dd4bf;
   --ui-texto: #e2e8f0;
   --ui-tenue: #94a3b8;
   --ui-borde: rgba(255, 255, 255, 0.08);
@@ -131,12 +137,7 @@ textarea:focus-visible {
   font-family: var(--fuente-titulos);
   font-weight: 700;
 }
-.marca img {
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid var(--ui-borde-vivo);
-}
+.marca-isotipo { flex-shrink: 0; }
 .cabecera-titulo {
   margin: 0;
   font-size: 0.82rem;
