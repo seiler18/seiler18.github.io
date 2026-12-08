@@ -129,7 +129,7 @@ body[data-armazon="sidebar"] .topbar {
   color: var(--texto);
 }
 
-.marca-logo,
+.marca-isotipo,
 .marca-monograma {
   flex-shrink: 0;
   width: 40px;
@@ -148,13 +148,12 @@ body[data-armazon="sidebar"] .topbar {
   font-size: var(--txt-ui);
   box-shadow: 0 0 18px var(--brillo-acento);
 }
-.marca-logo {
-  border: 2px solid var(--borde-vivo);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  box-shadow: 0 0 14px var(--brillo-acento);
+.marca-isotipo {
+  display: block;
+  /* El logo no es un círculo: sin recorte ni borde, que cortarían la flecha. */
+  border-radius: 0;
 }
+.marca-isotipo svg { display: block; width: 100%; height: 100%; }
 
 .marca-texto {
   display: flex;

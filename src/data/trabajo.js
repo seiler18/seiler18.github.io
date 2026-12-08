@@ -45,7 +45,7 @@ export const trabajo = {
     {
       titulo: 'Código abierto',
       texto:
-        'Los repositorios de todo lo anterior: las plantillas, las herramientas y los proyectos de práctica. Está publicado porque se puede revisar, que es la única forma seria de demostrar cómo se trabaja.',
+        'Publicado para que se pueda revisar, que es la única forma seria de demostrar cómo se trabaja: WebMaker (el taller de sitios), ISO Toolkit, Vigía, VentasMaker, los sitios hechos con él y los proyectos de práctica. Lo demás es privado y se enseña funcionando.',
       icon: 'fa-brands fa-github',
       enlace: { label: 'Ver en GitHub', href: 'https://github.com/seiler18', externo: true },
     },

@@ -57,6 +57,11 @@
   --primario-claro:#2563eb;
   --acento:        #0e7490;
 
+  /* Colores del logo (src/components/isotipo.js). Son los del logo del
+     Curriculo y no los de la paleta Acero: la marca no cambia con ella. */
+  --marca-tinta:   #0a2b45;
+  --marca-acento:  #128e8b;
+
   /* ----- Color: texto ----- */
   --texto:         #1e293b;
   --texto-tenue:   #475569;
@@ -390,6 +395,9 @@
   --primario:      #2563eb;   /* el más claro que aún deja 5.17:1 con blanco encima */
   --primario-claro:#93c5fd;
   --acento:        #38bdf8;
+
+  --marca-tinta:   #e2e8f0;   /* el azul marino desaparece sobre el fondo oscuro */
+  --marca-acento:  #2dd4bf;
 
   --texto:         #e2e8f0;
   --texto-tenue:   #94a3b8;

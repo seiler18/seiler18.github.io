@@ -23,7 +23,12 @@
        public/, así que Vite lo copia tal cual y le antepone el `base`. -->
   <script src="/tema-inicial.js"></script>
 
-  <link rel="icon" type="image/webp" href="./assets/img/favicon.webp">
+  <!-- El logo del Curriculo (assets/img/marca/). El SVG es el reducido, sin
+       lema, que se lee a 16 px; los PNG son para los navegadores que no
+       aceptan SVG y para la pantalla de inicio de iOS. -->
+  <link rel="icon" type="image/svg+xml" href="./assets/img/marca/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/marca/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/img/marca/apple-touch-icon.png">
 
   <!-- ============================================================
        SEGURIDAD DEL DOCUMENTO

@@ -1,5 +1,6 @@
 import { site, redes, descargas } from '../data/site.js'
 import { mapaMenu } from '../site-map.js'
+import { isotipoMini } from './isotipo.js'
 
 /* ============================================================
    ARMAZÓN DE NAVEGACIÓN
@@ -22,8 +23,9 @@ import { mapaMenu } from '../site-map.js'
    ============================================================ */
 
 function marca(clase) {
+  // El logo va en línea (ver ./isotipo.js): una <img> no sigue el tema.
   const visual = site.logo
-    ? `<img class="${clase}-logo" src="${site.logo}" alt="Foto de ${site.nombre}" width="40" height="40">`
+    ? `<span class="${clase}-isotipo" role="img" aria-label="Logo de ${site.nombre}">${isotipoMini}</span>`
     : `<span class="${clase}-monograma" aria-hidden="true">${site.monograma}</span>`
 
   return `

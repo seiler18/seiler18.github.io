@@ -17,7 +17,8 @@ export const site = {
 
   armazon: 'topbar',
 
-  logo: 'assets/img/avatar.webp',
+  // `true` pinta el logo de src/components/isotipo.js; `false`, el monograma.
+  logo: true,
   monograma: 'JS',
 
   idioma: 'es',

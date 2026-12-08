@@ -54,6 +54,11 @@ algo con sustancia, registra el hito (skill `registrar-hito`).
   `public/tema-inicial.js` aplica el tema guardado antes de pintar. La clave
   `seiler18:tema` la comparten el hub, sistemas-gestion y el Curriculo (mismo
   origen): la paleta «Acero» es la misma en los tres.
+- **Marca:** el logo del Curriculo (monograma «JS» con flecha y anillo con
+  visto). Barra: `src/components/isotipo.js`, en línea para seguir el tema
+  (`--marca-tinta` / `--marca-acento` en `tokens.css`). Favicon: los tres
+  archivos de `assets/img/marca/`, copiados del Curriculo. Si allí cambia el
+  logo, se actualizan estos y la copia en línea del configurador.
 - **Iconos:** Font Awesome 6 por CDN (prefijos `fa-solid` / `fa-brands`)
 - **Tipografía:** Google Fonts
 - **Deploy:** GitHub Actions → rama `gh-pages` → GitHub Pages
