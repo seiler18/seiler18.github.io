@@ -7,8 +7,8 @@
    ver las dos cosas por separado.
 
    Solo entra lo que está EN PRODUCCIÓN y responde: un enlace roto aquí
-   cuenta lo contrario de lo que pretende la sección. VideoMaker entra con su
-   demo web: el repositorio es privado y la ficha no lo enlaza. Los ejercicios de
+   cuenta lo contrario de lo que pretende la sección. VideoMaker y MusicMaker entran con su
+   demo web: sus repositorios son privados y la ficha no los enlaza. Los ejercicios de
    práctica viven en el portafolio del currículum, no aquí.
 
    OPCIONES enlaza a la maqueta de GitHub Pages y no al repositorio: el
@@ -54,6 +54,13 @@ export const proyectos = {
         'Editor de video propio con línea de tiempo: voz clonada, subtítulos automáticos palabra por palabra, animaciones y escenas 3D, y exportación lista para TikTok, Reels, Shorts y YouTube. Una sola interfaz en el navegador, en Windows y en Android, y Claude lo edita por un servidor MCP propio. La demo web no clona voz ni exporta: eso lo hace la app de escritorio. Python con FastAPI, React 19, Remotion y Capacitor. AGPL-3.0 o licencia comercial.',
       icon: 'fa-solid fa-film',
       enlace: { label: 'Ver la demo', href: 'https://seiler18.github.io/VideoMaker/', externo: true },
+    },
+    {
+      titulo: 'MusicMaker',
+      texto:
+        'Estudio de música propio, hermano de VideoMaker: secuenciador de patrones, piano roll, batería y sintetizadores propios, mezclador con efectos y grabación con el micrófono. El sonido corre en el navegador con Web Audio, así que la demo compone, mezcla y baja el WAV sin instalar nada; la app de escritorio afina la voz, quita el ruido, exporta MP3 a la sonoridad de cada red y manda el tema a VideoMaker. Claude compone sobre el mismo proyecto por MCP. React 19, Web Audio y Python con FastAPI. AGPL-3.0 o licencia comercial.',
+      icon: 'fa-solid fa-music',
+      enlace: { label: 'Ver la demo', href: 'https://seiler18.github.io/MusicMaker/', externo: true },
     },
     {
       titulo: 'Vigía',
