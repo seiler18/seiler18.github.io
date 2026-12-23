@@ -181,6 +181,8 @@
 
   .contacto-form,
   .contacto-datos { padding: 1.25rem 1rem; }
+  /* Con tres motivos, dos columnas dejan uno suelto. */
+  .agenda-opciones[data-tipo="motivo"] { grid-template-columns: 1fr; }
   .contacto-acciones .btn { flex: 1 1 100%; }
 
   .pie-inner { grid-template-columns: 1fr; gap: 1.75rem; padding-bottom: 2rem; }

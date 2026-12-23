@@ -18,6 +18,7 @@ No se duplica información entre ellos. Para añadir un hito, ver la skill
 
 | # | Fecha | Título | Estado |
 |---|---|---|---|
+| [0009](0009-agenda-y-portada-que-pide-accion.md) | 2026-12-23 | Sección «Agenda» y portada con llamada a la acción | completado |
 | [0008](0008-logo-del-curriculo-y-hub-al-dia.md) | 2026-12-07 | El hub usa el logo del Curriculo y se pone al día con VideoMaker | completado |
 | [0007](0007-assetlinks-para-la-app-de-finanzasmaker.md) | 2026-10-16 | El dominio declara a la app Android de FinanzasMaker | completado |
 | [0006](0006-ondas-y-diapositivas-en-escritorio.md) | 2026-10-04 | Ondas en la portada y diapositivas en escritorio | completado |

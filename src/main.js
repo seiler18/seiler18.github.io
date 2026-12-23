@@ -26,6 +26,7 @@ import { renderShell } from './components/shell.js'
 import { renderFooter } from './components/footer.js'
 import { initHero } from './components/sections/hero.js'
 import { initTarjetas } from './components/sections/tarjetas.js'
+import { initAgenda } from './components/sections/agenda.js'
 import { initContacto } from './components/sections/contacto.js'
 
 import { initBrillo, initMagnetico, initChispas } from './lib/efectos.js'
@@ -75,6 +76,7 @@ initMagnetico('.hero-btn')
 initChispas('.hero-btn')
 initModales()    // diálogos «ver más», si alguna sección los usa
 initTarjetas()   // botoneras de filtro de las rejillas
+initAgenda()     // pedido de hora: días hábiles, motivo por ?motivo= y envío
 initContacto()   // formulario: correo por FormSubmit o WhatsApp
 
 // Al terminar de cargar fuentes e imágenes la página puede haber cambiado de

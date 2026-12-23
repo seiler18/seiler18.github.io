@@ -26,6 +26,7 @@
 
 import { renderHero } from './components/sections/hero.js'
 import { renderTarjetas } from './components/sections/tarjetas.js'
+import { renderAgenda } from './components/sections/agenda.js'
 import { renderContacto } from './components/sections/contacto.js'
 
 import { trabajo } from './data/trabajo.js'
@@ -52,6 +53,13 @@ export const mapa = [
     short: 'Proyectos',
     icon: 'fa-solid fa-diagram-project',
     render: () => renderTarjetas(proyectos),
+  },
+  {
+    id: 'agenda',
+    label: 'Agenda',
+    short: 'Agenda',
+    icon: 'fa-solid fa-calendar-check',
+    render: renderAgenda,
   },
   {
     id: 'contacto',

@@ -1,5 +1,6 @@
 import { seccion } from '../seccion.js'
-import { contacto, endpointCorreo, enlaceWhatsapp } from '../../data/contacto.js'
+import { contacto, enlaceWhatsapp } from '../../data/contacto.js'
+import { enviarCorreo } from '../../lib/correo.js'
 
 /* ============================================================
    CONTACTO — formulario con dos salidas
@@ -140,33 +141,16 @@ export function initContacto() {
     mostrar('Enviando…', 'nota')
 
     try {
-      const respuesta = await fetch(endpointCorreo, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          Nombre: d.nombre,
-          Correo: d.correo,
-          Motivo: d.motivo,
-          Mensaje: d.mensaje,
-          _subject: `Web · ${d.motivo} — ${d.nombre}`,
-          _template: 'table',
-          // El captcha de FormSubmit saca al visitante a otra página; con la
-          // trampa de arriba sobra para el spam que recibe un sitio así.
-          _captcha: 'false',
-          // La trampa hay que reenviarla: FormSubmit solo puede descartar el
-          // envío si el campo le llega en el cuerpo.
-          _honey: form.elements['_honey'].value,
-        }),
+      const { ok, mensaje } = await enviarCorreo({
+        Nombre: d.nombre,
+        Correo: d.correo,
+        Motivo: d.motivo,
+        Mensaje: d.mensaje,
+        _subject: `Web · ${d.motivo} — ${d.nombre}`,
+        _honey: form.elements['_honey'].value,
       })
-
-      const cuerpo = await respuesta.json().catch(() => ({}))
-      if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
-
-      // FormSubmit responde 200 con success:"false" mientras el buzón no esté
-      // activado (hay que confirmar un correo la primera vez). Si es el caso,
-      // se enseña SU mensaje en vez de un «enviado» que sería mentira.
-      if (cuerpo.success === 'false' || cuerpo.success === false) {
-        mostrar(cuerpo.message || 'El envío quedó pendiente de confirmación.', 'nota')
+      if (!ok) {
+        mostrar(mensaje, 'nota')
         return
       }
 

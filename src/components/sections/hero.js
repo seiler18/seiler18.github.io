@@ -52,8 +52,8 @@ export function renderHero() {
 
       <!-- SECUENCIA DE ENTRADA DE LA PORTADA. El atributo data-anim-secuencia
            escalona a los hijos 70ms cada uno (src/lib/reveal.js), y el orden
-           del HTML es el orden en el que se quiere que se lean: antetítulo →
-           lema (h1) → bajada → botones → cifras. Es lo mismo que se
+           del HTML es el orden en el que se quiere que se lean: foto → antetítulo
+           → lema (h1) → bajada → botones → cifras. Es lo mismo que se
            leería sin animación, solo que la página lo va marcando. Los seis a
            la vez —lo que había antes, sin animación ninguna en la portada—
            obligan al visitante a decidir por dónde empieza.
@@ -63,6 +63,7 @@ export function renderHero() {
            ahí mismo: el archivo deja de compilar con un error que señala la
            línea siguiente y no dice nada del comentario. -->
       <div class="hero-contenido" data-anim-secuencia>
+        ${hero.foto ? `<img class="hero-foto" src="${hero.foto.src}" alt="${hero.foto.alt}" width="320" height="320" data-anim="escala">` : ''}
         ${hero.antetitulo ? `<p class="hero-antetitulo" data-anim="subir">${hero.antetitulo}</p>` : ''}
         <h1 class="hero-titulo" data-anim="subir">${site.lema}</h1>
         <p class="hero-bajada" data-anim="subir">${hero.bajada}</p>

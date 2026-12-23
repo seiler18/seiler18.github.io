@@ -118,6 +118,9 @@ body[data-armazon="sidebar"][data-diapositivas] #contenido { left: var(--sidebar
 body[data-diapositivas] .hero-fondo,
 body[data-diapositivas] .hero-ondas { position: fixed; overflow: hidden; }
 body[data-diapositivas] .hero-scroll { display: none; }
+/* Las cifras se acercan a los botones para que quepan sin scroll en un
+   portátil de 768px de alto. */
+body[data-diapositivas] .hero-cinta { margin-top: 1.5rem; padding-top: 1.25rem; }
 
 /* El pie se muda al final de la última diapositiva (diapositivas.js). */
 #contenido > .diapo > .pie { margin-top: 3rem; }
