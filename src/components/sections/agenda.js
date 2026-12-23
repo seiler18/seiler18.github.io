@@ -36,7 +36,17 @@ export function renderAgenda() {
         </fieldset>
         <fieldset class="agenda-paso">
           <legend>Día</legend>
-          <div class="agenda-opciones" data-tipo="dia" id="agendaDias"></div>
+          <div class="agenda-mes-barra">
+            <button type="button" class="agenda-mes-paso" data-mes="-1" aria-label="Mes anterior">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <strong id="agendaMes" aria-live="polite"></strong>
+            <button type="button" class="agenda-mes-paso" data-mes="1" aria-label="Mes siguiente">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="agenda-semana" aria-hidden="true">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<span>${d}</span>`).join('')}</div>
+          <div id="agendaDias"></div>
         </fieldset>
         <fieldset class="agenda-paso">
           <legend>Hora de Chile</legend>
@@ -88,30 +98,96 @@ export function renderAgenda() {
   })
 }
 
+const aISO = fecha => fecha.toISOString().slice(0, 10)
+
+/** La fecha de hoy EN CHILE (AAAA-MM-DD), esté donde esté el visitante. */
+export const hoyChile = (ahora = new Date()) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(ahora)
+
 /**
- * Los próximos días hábiles, desde mañana.
- * Se parte de la fecha DE CHILE y se avanza en UTC a mediodía: con la zona
- * del visitante, alguien en España de madrugada vería el día corrido.
+ * Los meses que se ofrecen, cada uno con todos sus días y cuáles se pueden
+ * pedir: hábiles, desde mañana y hasta `diasAnticipacion`.
+ * Se calcula en UTC a mediodía para que el cambio de hora no corra un día.
+ * @param {string} hoy  AAAA-MM-DD
  */
-export function proximosDias(ahora = new Date()) {
-  const [a, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' })
-    .format(ahora)
-    .split('-')
-    .map(Number)
-  const formato = opciones => new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', ...opciones })
-  const dias = []
-  for (let n = 1; dias.length < agenda.diasVisibles; n++) {
-    const fecha = new Date(Date.UTC(a, m - 1, d + n, 12))
-    if (!agenda.diasSemana.includes(fecha.getUTCDay())) continue
-    if (agenda.feriados.includes(fecha.toISOString().slice(5, 10))) continue
-    dias.push({
-      largo: formato({ weekday: 'long', day: 'numeric', month: 'long' }).format(fecha),
-      semana: formato({ weekday: 'short' }).format(fecha).replace('.', ''),
-      numero: fecha.getUTCDate(),
-      mes: formato({ month: 'short' }).format(fecha).replace('.', ''),
+export function mesesDisponibles(hoy) {
+  const [a, m, d] = hoy.split('-').map(Number)
+  const ultimo = aISO(new Date(Date.UTC(a, m - 1, d + agenda.diasAnticipacion, 12)))
+  const texto = (fecha, opciones) => new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', ...opciones }).format(fecha)
+  const meses = []
+  for (let n = 0; aISO(new Date(Date.UTC(a, m - 1 + n, 1, 12))) <= ultimo; n++) {
+    const primero = new Date(Date.UTC(a, m - 1 + n, 1, 12))
+    const total = new Date(Date.UTC(a, m + n, 0, 12)).getUTCDate()
+    const dias = Array.from({ length: total }, (_, i) => {
+      const fecha = new Date(Date.UTC(a, m - 1 + n, i + 1, 12))
+      const iso = aISO(fecha)
+      return {
+        numero: i + 1,
+        largo: texto(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+        libre:
+          iso > hoy &&
+          iso <= ultimo &&
+          agenda.diasSemana.includes(fecha.getUTCDay()) &&
+          !agenda.feriados.includes(iso) &&
+          !agenda.feriados.includes(iso.slice(5)),
+      }
+    })
+    if (!dias.some(x => x.libre)) continue
+    meses.push({
+      nombre: texto(primero, { month: 'long', year: 'numeric' }),
+      huecos: (primero.getUTCDay() + 6) % 7, // celdas vacías antes del 1, con lunes primero
+      dias,
     })
   }
-  return dias
+  return meses
+}
+
+/* Todos los meses están en el DOM y se muestra uno: así el día elegido y la
+   validación del navegador siguen valiendo al mirar otro mes. */
+function initCalendario(form) {
+  const caja = document.getElementById('agendaDias')
+  const titulo = document.getElementById('agendaMes')
+  const pasos = [...form.querySelectorAll('.agenda-mes-paso')]
+  let hoy, meses, visible
+
+  function mostrarMes(i) {
+    visible = i
+    titulo.textContent = meses[i].nombre
+    ;[...caja.children].forEach((mes, n) => (mes.hidden = n !== i))
+    pasos[0].disabled = i === 0
+    pasos[1].disabled = i === meses.length - 1
+  }
+
+  function pintar() {
+    const elegido = form.elements.dia?.value
+    hoy = hoyChile()
+    meses = mesesDisponibles(hoy)
+    caja.innerHTML = meses
+      .map(
+        mes => `
+        <div class="agenda-opciones agenda-mes" data-tipo="dia">
+          ${'<span></span>'.repeat(mes.huecos)}
+          ${mes.dias
+            .map(d =>
+              d.libre
+                ? opcion('dia', d.largo, d.numero, d.largo === elegido).replace('<input', `<input aria-label="${d.largo}"`)
+                : `<span class="agenda-no">${d.numero}</span>`
+            )
+            .join('')}
+        </div>`
+      )
+      .join('')
+    const conElegido = [...caja.children].findIndex(mes => mes.querySelector(':checked'))
+    mostrarMes(Math.max(0, conElegido))
+  }
+
+  pintar()
+  pasos.forEach(b => b.addEventListener('click', () => mostrarMes(visible + Number(b.dataset.mes))))
+
+  // Una pestaña abierta desde ayer ofrecería un día que ya empezó.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && hoyChile() !== hoy) pintar()
+  })
 }
 
 export function initAgenda() {
@@ -122,9 +198,7 @@ export function initAgenda() {
   const puntos = document.getElementById('agendaPuntos')
   const btnCorreo = document.getElementById('btnAgendaCorreo')
 
-  document.getElementById('agendaDias').innerHTML = proximosDias()
-    .map(d => opcion('dia', d.largo, `<small>${d.semana}</small><b>${d.numero}</b><small>${d.mes}</small>`))
-    .join('')
+  initCalendario(form)
 
   const motivo = () => agenda.motivos.find(m => m.id === form.elements.motivo.value)
   const pintarPuntos = () => (puntos.innerHTML = puntosDe(motivo()))
@@ -153,7 +227,8 @@ export function initAgenda() {
       correo: 'Revise su correo.',
     }
     mostrar(textos[falta.name], 'malo')
-    falta.focus()
+    // Un radio de un mes oculto no recibe el foco: se usa el mes a la vista.
+    ;(falta.name === 'dia' ? form.querySelector('.agenda-mes:not([hidden]) input') : falta).focus()
     return false
   }
 

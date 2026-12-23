@@ -16,13 +16,16 @@ export const agenda = {
   titulo: 'Agende 20 minutos conmigo',
   subtitulo: 'Elija un horario y le confirmo por correo o WhatsApp.',
 
-  diasVisibles: 8,
+  // Hasta cuándo se puede pedir, contado desde hoy. El calendario avanza solo.
+  diasAnticipacion: 90,
   diasSemana: [1, 2, 3, 4, 5], // 0 = domingo
   horas: ['19:00', '19:30', '20:00', '20:30'],
 
-  // Solo los de fecha fija (MM-DD), para no mantener una lista por año. Los
-  // que se mueven, como Viernes Santo, se resuelven al confirmar.
-  feriados: ['01-01', '05-01', '05-21', '07-16', '08-15', '09-18', '09-19', '11-01', '12-08', '12-25'],
+  // MM-DD para los de fecha fija; AAAA-MM-DD para los que cambian cada año.
+  feriados: [
+    '01-01', '05-01', '05-21', '07-16', '08-15', '09-18', '09-19', '11-01', '12-08', '12-25',
+    '2027-03-26', // Viernes Santo
+  ],
 
   tituloPuntos: 'En esos 20 minutos',
 

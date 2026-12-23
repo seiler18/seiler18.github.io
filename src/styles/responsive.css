@@ -209,7 +209,8 @@
   .btn,
   .hero-btn,
   .btn-descarga,
-  .filtro { min-height: var(--toque-min); }
+  .filtro,
+  .agenda-mes .agenda-opcion > span { min-height: var(--toque-min); }
 
   /* Los enlaces de una lista (pie y redes) son los peores infractores: como
      son texto, miden lo que mide la línea. Se les da alto propio en vez de
