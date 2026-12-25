@@ -50,6 +50,7 @@ estructurados salen solos.
 | `idioma.js` | `t({ es, en })` |
 | `dom.js` | `h()`, para crear nodos en el navegador |
 | `hoy.js` | la fecha de hoy en Chile |
+| `estilos.js` | `conEstilos()`: Safari no espera la hoja para ejecutar el JavaScript, y aquí se mide |
 | `tokens.css` | color, letra, medidas y tiempos |
 | `piezas.css` | botones, fichas, rejillas, formularios, diálogos |
 | `impresion.css` | en papel: todas las secciones, siempre en claro |

@@ -78,7 +78,7 @@ export function renderCabecera(site, { actual = '', textos = textosDelArmazon(),
   return `
   <a class="saltar" href="#contenido">${textos.saltar}</a>
   ${lado}
-  <header class="cabecera">
+  <header class="cabecera sobre-plano">
     <div class="ancho cabecera-inner">
       <a class="marca" href="${inicio}">
         ${isotipo}

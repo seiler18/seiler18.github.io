@@ -20,7 +20,8 @@
 
 /* Sobre la portada azul la cabecera toma su color. Transparente se vería casi
    igual, pero los revisores de contraste la miden contra el blanco de la página.
-   `sobre-plano` la pone navegacion.js; sin JavaScript se queda con su fondo. */
+   `sobre-plano` viene en el HTML, porque toda página empieza en azul, y después
+   la quita y la pone navegacion.js. */
 .cabecera.sobre-plano {
   --texto-fuerte: var(--plano-texto);
   --marca-tinta: var(--plano-texto);
