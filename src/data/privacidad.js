@@ -21,6 +21,9 @@ export const privacidad = {
     <h2>Qué recibo</h2>
     <p>Lo que usted escribe en un formulario: nombre, correo, motivo y mensaje, el día y la hora que pide, o las respuestas del configurador de sitios. Lo uso solo para responderle.</p>
 
+    <h2>Cuánto lo guardo</h2>
+    <p>Hasta cinco años desde el último mensaje, por si retoma la conversación. Si me pide borrarlo antes, lo borro.</p>
+
     <h2>Por dónde pasa</h2>
     <ul>
       <li><strong>FormSubmit</strong> reenvía el formulario a mi correo. Declara que conserva los envíos 30 días y no informa en qué país.</li>
