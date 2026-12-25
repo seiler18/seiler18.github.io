@@ -9,10 +9,10 @@ import { isotipo } from './isotipo.js'
    ============================================================ */
 
 /** Los tres sitios. El pie de cada uno enlaza a los otros dos. */
-export const LAMINAS = [
-  { id: 'hub', nombre: { es: 'Proyectos y agenda', en: 'Projects and calendar' }, url: 'https://seiler18.github.io/' },
-  { id: 'iso', nombre: { es: 'Sistemas de gestión ISO', en: 'ISO management systems' }, url: 'https://seiler18.github.io/sistemas-gestion/' },
-  { id: 'cv', nombre: { es: 'Currículum', en: 'Résumé' }, url: 'https://seiler18.github.io/Curriculo/' },
+export const SITIOS = [
+  { id: 'hub', icono: 'folder-kanban', nombre: { es: 'Proyectos y agenda', en: 'Projects and calendar' }, url: 'https://seiler18.github.io/' },
+  { id: 'iso', icono: 'shield-check', nombre: { es: 'Sistemas de gestión ISO', en: 'ISO management systems' }, url: 'https://seiler18.github.io/sistemas-gestion/' },
+  { id: 'cv', icono: 'id-card', nombre: { es: 'Currículum', en: 'Résumé' }, url: 'https://seiler18.github.io/Curriculo/' },
 ]
 
 const TEXTOS = {
@@ -21,12 +21,9 @@ const TEXTOS = {
     secciones: 'Secciones',
     oscuro: 'Cambiar a modo oscuro',
     claro: 'Cambiar a modo claro',
-    laminas: 'Láminas',
+    sitios: 'Mis sitios',
     contacto: 'Contacto',
     privacidad: 'Privacidad',
-    lamina: 'Lámina',
-    de: 'de',
-    revision: 'Revisión',
     anterior: 'Sección anterior',
     siguiente: 'Sección siguiente',
     ir: 'Ir a',
@@ -39,12 +36,9 @@ const TEXTOS = {
     secciones: 'Sections',
     oscuro: 'Switch to dark mode',
     claro: 'Switch to light mode',
-    laminas: 'Sheets',
+    sitios: 'My sites',
     contacto: 'Contact',
     privacidad: 'Privacy',
-    lamina: 'Sheet',
-    de: 'of',
-    revision: 'Revision',
     anterior: 'Previous section',
     siguiente: 'Next section',
     ir: 'Go to',
@@ -92,36 +86,30 @@ export function renderCabecera(site, { actual = '', textos = textosDelArmazon(),
   </header>`
 }
 
+/* El nombre va una sola vez, en el derecho de autor: ya está arriba. */
 export function renderPie(site, { textos = textosDelArmazon(), extra = '' } = {}) {
-  const fecha = hoyEnChile()
-  const anio = fecha.slice(0, 4)
-  const lamina = LAMINAS.findIndex(l => l.id === site.lamina)
-  const laminas = LAMINAS.map(
-    (l, i) =>
-      `<li><a href="${i === lamina ? site.inicio || site.base : l.url}"${i === lamina ? ' aria-current="page"' : ''}>${i + 1}. ${t(l.nombre)}</a></li>`,
-  ).join('')
+  const sitios = SITIOS.map(s => {
+    const aqui = s.id === site.sitio
+    return `<li><a href="${aqui ? site.inicio || site.base : s.url}"${aqui ? ' aria-current="page"' : ''}>${icono(s.icono)}${t(s.nombre)}</a></li>`
+  }).join('')
   const canales = site.canales
     .map(c => `<li><a href="${c.href}"${esExterno(c.href) ? ' target="_blank" rel="noopener noreferrer me"' : ''}>${icono(c.icono)}${t(c.label)}</a></li>`)
-    .join('')
-  const datos = [...site.cajetin, [textos.lamina, `${lamina + 1} ${textos.de} ${LAMINAS.length}`], [textos.revision, fecha.split('-').reverse().join('-')]]
-    .map(([dato, valor]) => `<div><dt>${t(dato)}</dt><dd>${t(valor)}</dd></div>`)
     .join('')
   return `
   <footer class="pie plano" id="pie">
     <div class="ancho">
-      <div class="cajetin">
-        <div>
-          <p class="cajetin-firma">${site.persona}</p>
+      <div class="pie-columnas">
+        <div class="pie-firma">
+          ${isotipo}
           <p>${t(site.firma)}</p>
           ${site.accion ? `<div class="acciones">${boton({ tipo: 'primario', ...site.accion })}</div>` : ''}
         </div>
-        <nav aria-labelledby="pie-laminas"><h2 id="pie-laminas">${textos.laminas}</h2><ul>${laminas}</ul></nav>
+        <nav aria-labelledby="pie-sitios"><h2 id="pie-sitios">${textos.sitios}</h2><ul>${sitios}</ul></nav>
         <div><h2>${textos.contacto}</h2><ul>${canales}</ul></div>
-        <dl class="cajetin-datos">${datos}</dl>
       </div>
       ${extra}
       <div class="pie-legal">
-        <p>© ${anio} ${site.persona}</p>
+        <p>© ${hoyEnChile().slice(0, 4)} ${site.persona}</p>
         <p><a href="${site.privacidad}">${textos.privacidad}</a></p>
       </div>
     </div>
@@ -140,7 +128,7 @@ export const escenario = (secciones, { anterior, siguiente, ir, recorrer } = tex
       <nav class="regla" aria-label="${recorrer}">
         <button class="btn-icono" type="button" data-paso="-1" aria-label="${anterior}">${icono('chevron-left')}</button>
         <ol></ol>
-        <span class="regla-nombre" aria-live="polite"></span>
+        <span class="regla-nombre solo-lector" aria-live="polite"></span>
         <span class="regla-mas" aria-hidden="true">${icono('chevron-down')}</span>
         <button class="btn-icono" type="button" data-paso="1" aria-label="${siguiente}">${icono('chevron-right')}</button>
       </nav>

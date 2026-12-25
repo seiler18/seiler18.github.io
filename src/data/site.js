@@ -7,13 +7,13 @@
    ============================================================ */
 
 export const site = {
-  lamina: 'hub',
+  sitio: 'hub',
   base: '/', // la misma de vite.config.js; lo comprueba `npm run check`
   url: 'https://seiler18.github.io/',
   nombre: 'Jesús Seiler',
   persona: 'Jesús Seiler',
   oficio: 'Normas, sistemas y sitios',
-  firma: 'Auditor interno en seis normas ISO y desarrollador, en Puerto Montt.',
+  firma: 'Analista de sistemas, desarrollador y auditor interno en seis normas ISO, en Puerto Montt.',
   colorBarra: '#0a2b45',
 
   menu: [
@@ -31,10 +31,6 @@ export const site = {
     { label: 'WhatsApp', href: 'https://wa.me/56953292612', icono: 'whatsapp' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icono: 'linkedin' },
     { label: 'GitHub', href: 'https://github.com/seiler18', icono: 'github' },
-  ],
-  cajetin: [
-    ['Obra', 'Portafolio'],
-    ['Ubicación', 'Puerto Montt, Chile'],
   ],
 
   imagen: { src: '/assets/img/og.jpg', alt: 'Jesús Seiler: normas, sistemas y sitios que se sostienen' },

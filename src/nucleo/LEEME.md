@@ -11,12 +11,15 @@ Viajan juntos: `src/nucleo/`, `public/arranque.js`, `public/fuentes/`,
 
 ## La idea
 
-Jesús es ingeniero civil: los tres sitios son **tres láminas de la misma
-obra**. El hub es el alzado (un puente con un tramo por año), el ISO es la
-planta (lo que comparten seis normas) y el currículum es el perfil
-longitudinal (la trayectoria). De ahí el azul de cianotipo en la portada y el
-pie, el papel en medio, las líneas finas y la letra de rótulo. Una pieza nueva
-se dibuja como parte de un plano, no como una tarjeta más.
+Jesús es ingeniero civil: los tres sitios son partes de **la misma obra**. El
+hub es un puente con un tramo por año, el ISO es la planta (lo que comparten
+seis normas) y el currículum es un camino que sube (la trayectoria). De ahí el
+azul de cianotipo en la portada y el pie, el papel en medio y las líneas finas.
+
+**La idea se ve en los dibujos, no se rotula.** Jesús quitó el 2026-12-25 el
+cajetín del pie («Lámina 1 de 3», «Obra», «Revisión»), las cotas y las
+leyendas: un dato que solo entiende quien proyecta es ruido. Su nombre va una
+vez arriba y otra en el derecho de autor.
 
 ## Cómo se arma una página
 
@@ -80,8 +83,10 @@ Un formulario nuevo no necesita código (el ejemplo, en `formulario.js`):
 3. **Nada de terceros.** Los tres sitios comparten dominio, y con él
    almacenamiento, con FinanzasMaker: un script ajeno en cualquier página
    podría leer su sesión. Lo único externo es `formsubmit.co`, y la PokéAPI en
-   un ejercicio del currículum (`pokemon.html`). Un servicio nuevo se declara en
-   `site.origenes` y en `/privacidad/`, y se comprueba en el navegador.
+   un ejercicio del currículum (`pokemon.html`). La excepción es el Traductor de
+   Google, que vive en su propia página (`/Curriculo/traducir/`) con sus permisos
+   en `origenes` de esa página, para no abrir las demás. Un servicio nuevo se
+   declara igual, y en `/privacidad/`, y se comprueba en el navegador.
 4. **Todo se ve sin JavaScript** y con `prefers-reduced-motion` nada se mueve.
    Los estados iniciales de una animación cuelgan de `.con-js`.
 5. **`:hover` dentro de `@media (hover: hover)`**; lo que responde al dedo es

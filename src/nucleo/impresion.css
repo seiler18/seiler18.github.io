@@ -47,9 +47,9 @@
     stroke-dashoffset: 0 !important;
   }
 
-  /* Lo que solo sirve para pulsar, y el cajetín del pie: sus datos ya están en
-     la sección de contacto y se llevaba una hoja entera. */
-  :is(.saltar, .menu, .regla, .lateral, .lateral-boton, .acciones, .btn, .filtro, .cajetin, form, dialog),
+  /* Lo que solo sirve para pulsar, y las columnas del pie: sus datos ya están
+     en la sección de contacto y se llevaban una hoja entera. */
+  :is(.saltar, .menu, .regla, .lateral, .lateral-boton, .acciones, .btn, .filtro, .pie-columnas, form, dialog),
   .cabecera button,
   .cabecera .idioma {
     display: none !important;

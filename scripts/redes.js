@@ -37,7 +37,7 @@ const portada = readFileSync(join(dist, 'index.html'), 'utf8')
 const estilos = portada.match(/<link rel="stylesheet"[^>]*>/g).join('')
 const base = 'html,body{width:1200px;height:630px;margin:0;overflow:hidden}'
 
-/* La portada entra sin sus controles; cada lámina se encuadra a su manera. */
+/* La portada entra sin sus controles; cada sitio se encuadra a su manera. */
 const ENCUADRE = {
   hub: `.portada{position:relative;height:630px;min-height:0!important;padding-top:44px!important}
     .portada h1{font-size:64px!important}.portada .bajada{font-size:26px!important;max-width:22em!important}.puente-hito,.puente-control{display:none!important}`,
@@ -46,12 +46,12 @@ const ENCUADRE = {
     .integrador>:not(.planta),.planta-tema{display:none!important}.integrador{display:block!important}
     .planta-svg{width:680px!important;height:auto!important;max-width:none!important;max-height:none!important;margin:20px 0 0 -40px!important}`,
   cv: `.portada{height:630px;min-height:0!important;padding-top:40px!important}
-    .portada h1{font-size:62px!important}.portada .bajada{font-size:25px!important}.perfil-pie{display:none!important}`,
+    .portada h1{font-size:62px!important}.portada .bajada{font-size:25px!important}.insignias,.perfil-lectura{display:none!important}`,
 }
 
 const deSitio = () => {
   const seccion = portada.slice(portada.indexOf('<section class="portada'))
-  return `<style>${base}.acciones{display:none!important}${ENCUADRE[site.lamina]}</style>${seccion.slice(0, seccion.indexOf('</section>') + 10)}`
+  return `<style>${base}.acciones{display:none!important}${ENCUADRE[site.sitio]}</style>${seccion.slice(0, seccion.indexOf('</section>') + 10)}`
 }
 
 const deProyecto = ({ nombre, titular, foto }) => `<style>${base}

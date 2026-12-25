@@ -90,7 +90,7 @@ body[data-escenario] .escenario > .saliendo {
 
 /* Queda contenido debajo: el borde se desvanece en vez de cortar en seco. */
 body[data-escenario] .escenario > .con-mas {
-  --velo-pie: linear-gradient(to bottom, #000 calc(100% - 8rem), transparent calc(100% - 1.5rem));
+  --velo-pie: linear-gradient(to bottom, #000 calc(100% - 8rem), transparent calc(100% - 3.75rem));
   mask-image: var(--velo-pie);
 }
 
@@ -100,47 +100,32 @@ body[data-escenario] .escenario .encabezado {
 }
 
 /* ----------------------- LA REGLA -----------------------
-   El control: una regla graduada con una marca por sección. */
+   El control: un trazo corto por sección, con la actual más larga y encendida.
+   Sin caja ni nombre: el nombre ya está marcado en el menú. */
 
 .regla {
   position: absolute;
   left: 50%;
-  bottom: 1rem;
+  bottom: 0.6rem;
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.4rem;
+  gap: 0.5rem;
   color: var(--texto-fuerte);
-  background: var(--surface);
-  border: 1px solid var(--linea-fuerte);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra-suave);
   transform: translateX(-50%);
+  transition:
+    opacity var(--medio) var(--curva-suave),
+    visibility var(--medio);
 }
 
-.regla-nombre {
-  min-width: 11rem;
-  padding-inline: 0.6rem;
-  font-size: var(--txt-menudo);
-  font-weight: 620;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
+/* Con el pie a la vista ya se salió del escenario: el control estorba. */
+.regla.fuera {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .regla ol {
-  position: relative;
   display: flex;
-  padding-inline: 0.35rem;
-}
-
-.regla ol::before {
-  content: '';
-  position: absolute;
-  inset: auto 0.35rem 0.75rem;
-  height: 1px;
-  background: var(--linea-fuerte);
 }
 
 .regla-marca {
@@ -151,46 +136,53 @@ body[data-escenario] .escenario .encabezado {
   padding: 0;
   background: none;
   border: 0;
+  transition: width var(--medio) var(--curva-salida);
 }
 
 .regla-marca::before {
   content: '';
   position: absolute;
-  left: calc(50% - 1px);
-  bottom: 0.75rem;
-  width: 2px;
-  height: 1.1rem;
+  inset: calc(50% - 2px) 0.25rem auto;
+  height: 4px;
   background: var(--linea-fuerte);
-  transform: scaleY(0.45);
-  transform-origin: bottom;
+  border-radius: 2px;
+  opacity: 0.6;
   transition:
-    transform var(--medio) var(--curva-salida),
+    opacity var(--medio) var(--curva-suave),
     background-color var(--medio) var(--curva-suave);
+}
+
+.regla-marca[aria-current] {
+  width: 3.5rem;
 }
 
 .regla-marca[aria-current]::before {
   background: var(--acento-vivo);
-  transform: scaleY(1);
+  opacity: 1;
 }
 
 @media (hover: hover) {
   .regla-marca:hover::before {
     background: var(--acento-vivo);
-    transform: scaleY(0.75);
+    opacity: 1;
   }
 }
 
-/* Queda contenido por bajar. Va dentro de la regla: flotando encima tapaba un
-   campo o un título en los portátiles bajos. */
+.regla .btn-icono {
+  color: var(--texto-tenue);
+  background: none;
+  border-color: transparent;
+}
+
+/* Queda contenido por bajar. Cae donde `.con-mas` ya lo desvaneció. */
 .regla-mas {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.75rem);
   display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: -1.85rem;
   color: var(--acento);
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translate(-50%, -6px);
   transition:
     opacity var(--medio) var(--curva-suave),
     transform var(--medio) var(--curva-salida);
@@ -199,7 +191,7 @@ body[data-escenario] .escenario .encabezado {
 
 .regla-mas.visible {
   opacity: 1;
-  transform: none;
+  transform: translate(-50%, 0);
 }
 
 /* ----------------------- TRANSICIONES -----------------------

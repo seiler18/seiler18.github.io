@@ -208,7 +208,11 @@ function encender(raiz, seccion) {
   // Acoplado, sigue acoplado aunque cambie el alto de lo de arriba: la letra que
   // llega tarde, la ventana que cambia de tamaño, la tableta que gira.
   let pegado = inicial >= 0
-  addEventListener('scroll', () => recorrido || (pegado = acoplado()), { passive: true, signal })
+  const conPie = () => regla.nodo.classList.toggle('fuera', raiz.getBoundingClientRect().bottom < innerHeight - 24)
+  addEventListener('scroll', () => {
+    if (!recorrido) pegado = acoplado()
+    conPie()
+  }, { passive: true, signal })
   const plomada = new ResizeObserver(() => pegado && !recorrido && acoplar(false))
   plomada.observe(raiz.parentElement)
 

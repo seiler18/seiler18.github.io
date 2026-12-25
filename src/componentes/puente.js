@@ -78,7 +78,6 @@ export function renderPuente() {
     <ol class="puente-anios" style="--tramos:${trayectoria.length}">${anios}</ol>
     <figcaption class="puente-hito">
       <p data-hito><strong>${hoy.anio}</strong> <span>${hoy.hito}</span></p>
-      <p class="puente-lectura"><span class="muestra muestra--traccion">tracción</span><span class="muestra muestra--compresion">compresión</span><span data-lectura></span></p>
     </figcaption>
   </figure>`
 }

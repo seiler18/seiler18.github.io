@@ -15,6 +15,7 @@
      modificado   AAAA-MM-DD, para el sitemap
      idioma       'es' por defecto
      alternas     { es: '/', en: '/en/' }
+     origenes     lo que esta página carga de afuera, además de `site.origenes`
    ============================================================ */
 
 import { ICONOS } from './iconos.js'
@@ -32,25 +33,27 @@ export const absoluta = (site, ruta = '/') => new URL(ruta.replace(/^\//, ''), s
    · Un servicio nuevo (un video, un mapa) se declara en `site.origenes`, o el
      navegador lo bloquea sin más señal que una línea en la consola.
    · `frame-ancestors` no se pone: dentro de <meta> el navegador lo ignora. */
-export function politica(site) {
-  const o = site.origenes || {}
-  const junta = (...x) => x.flat().filter(Boolean).join(' ')
+/* `scripts` abre además lo que un servicio de terceros exige (código en línea,
+   sin Trusted Types): va solo en la página que lo usa, nunca en `site`. */
+export function politica(site, pagina = {}) {
+  const o = { ...site.origenes, ...pagina.origenes }
+  const junta = (...x) => x.flat(2).filter(Boolean).join(' ')
   return [
     "default-src 'self'",
-    "script-src 'self'",
+    `script-src ${junta("'self'", o.scripts?.length && ["'unsafe-inline'", o.scripts])}`,
     "style-src 'self' 'unsafe-inline'",
-    "style-src-elem 'self'",
+    `style-src-elem ${junta("'self'", o.estilos?.length && ["'unsafe-inline'", o.estilos])}`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data:",
-    "font-src 'self'",
+    `img-src ${junta("'self' data:", o.imagenes)}`,
+    `font-src ${junta("'self'", o.letras)}`,
     `connect-src ${junta("'self'", o.conectar)}`,
     `form-action ${junta("'self'", o.formularios)}`,
     `frame-src ${o.marcos?.length ? junta(o.marcos) : "'none'"}`,
     "object-src 'none'",
     "base-uri 'none'",
-    "require-trusted-types-for 'script'",
+    !o.scripts?.length && "require-trusted-types-for 'script'",
     'upgrade-insecure-requests',
-  ].join('; ')
+  ].filter(Boolean).join('; ')
 }
 
 /* `<` escapado: un texto con «</script>» dentro cerraría el bloque. */
@@ -63,7 +66,7 @@ function cabeza(pagina, site, produccion) {
   const m = (atributo, nombre, valor) => `<meta ${atributo}="${nombre}" content="${escapar(valor)}">`
   const datos = (pagina.datos || []).filter(Boolean)
   return [
-    produccion && `<meta http-equiv="Content-Security-Policy" content="${politica(site)}">`,
+    produccion && `<meta http-equiv="Content-Security-Policy" content="${politica(site, pagina)}">`,
     `<title>${escapar(pagina.titulo)}</title>`,
     m('name', 'description', pagina.descripcion),
     m('name', 'author', site.persona),

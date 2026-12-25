@@ -24,7 +24,6 @@ export function initPuente() {
   if (!figura) return
   const control = figura.querySelector('.puente-control')
   const hito = figura.querySelector('[data-hito]')
-  const lectura = figura.querySelector('[data-lectura]')
   const botones = [...figura.querySelectorAll('[data-tramo]')]
   const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -54,7 +53,7 @@ export function initPuente() {
   function pintar() {
     const vista = visible()
     const { dibujo, barras, nudos } = vista
-    const { p, fuerza, flecha, camion } = dibujo.estado(x)
+    const { p, fuerza, camion } = dibujo.estado(x)
     dibujo.armadura.barras.forEach((b, i) => {
       const l = barras[i]
       l.setAttribute('x1', p[b.a][0].toFixed(1))
@@ -70,7 +69,6 @@ export function initPuente() {
     })
     vista.camion.setAttribute('transform', `translate(${camion.x.toFixed(1)} ${camion.y.toFixed(1)}) rotate(${camion.giro.toFixed(2)})`)
     for (const g of vista.ruedas) g.setAttribute('transform', `rotate(${giro.toFixed(0)})`)
-    lectura.textContent = `flecha ${(flecha * 1000).toFixed(1).replace('.', ',')} mm`
 
     const nuevo = tramoDe(dibujo.armadura, x)
     if (nuevo === tramo) return

@@ -28,10 +28,11 @@ export const privacidad = {
       <li><strong>WhatsApp</strong>, si elige ese botón. El mensaje lo envía usted desde su cuenta.</li>
       <li><strong>GitHub Pages</strong> aloja los sitios y registra la dirección IP de las visitas por seguridad.</li>
       <li><strong>PokéAPI</strong>, solo en la Pokédex, un ejercicio del currículum: esa página le pide los datos y las imágenes.</li>
+      <li><strong>Traductor de Google</strong>, solo si elige en el currículum un idioma que no sea español ni inglés: Google recibe el texto de la página y su dirección IP, y puede dejar sus propias cookies.</li>
     </ul>
 
     <h2>Qué queda en su navegador</h2>
-    <p>El tema claro u oscuro y, en el currículum, si el panel lateral está plegado. No hay cookies, publicidad ni medición de visitas.</p>
+    <p>El tema claro u oscuro y, en el currículum, si el panel lateral está plegado. No uso cookies, publicidad ni medición de visitas.</p>
 
     <h2>Sus derechos</h2>
     <p>Puede pedirme qué datos suyos tengo, corregirlos o que los borre, sin costo. Basta un correo. La ley que los protege en Chile es la <a href="https://www.bcn.cl/leychile/navegar?idNorma=141599" target="_blank" rel="noopener noreferrer">19.628</a>.</p>`,
