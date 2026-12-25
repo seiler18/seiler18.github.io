@@ -1,125 +1,87 @@
 ---
 name: agregar-seccion
-description: Crear una sección nueva del sitio, integrada con el menú y el scroll-spy, o quitar una existente. Úsala cuando el usuario pida "agregar una sección", "una parte nueva a la página", "poner un apartado de X", mover contenido a su propio bloque, o quitar una sección que ya no aplica.
+description: Crear una sección nueva en la portada o una página nueva del sitio, integrada con el menú, las diapositivas y el sitemap, o quitar una existente. Úsala cuando el usuario pida "agregar una sección", "una parte nueva a la página", "poner un apartado de X", una página nueva, mover contenido a su propio bloque, o quitar una sección que ya no aplica.
 ---
 
-# Agregar (o quitar) una sección
+# Agregar (o quitar) una sección o una página
 
-`src/site-map.js` es la fuente de verdad. Una fila ahí y la sección aparece
-en el DOM, en el menú, en el pie y en el scroll-spy. **No hay ningún otro
-archivo que mantener sincronizado.**
+Las piezas y las reglas están en `src/nucleo/LEEME.md`. Léelo antes de escribir
+la primera línea: casi todo lo que hace falta ya existe.
 
-## 1. ¿Hace falta un componente nuevo?
+## Una sección de la portada
 
-Casi nunca. Comprueba primero:
+1. **Datos** en `src/data/<seccion>.js`: rótulo, título, bajada y lo suyo.
+2. **Componente** en `src/componentes/<seccion>.js`, una función que devuelve
+   texto. Copia la forma de `src/componentes/trabajo.js`:
 
-| El contenido es… | Usa | Copia de partida |
-|---|---|---|
-| Sobre todo prosa, con o sin imagen | `renderBloque` | `src/data/quienes-somos.js` |
-| Una lista de cosas comparables | `renderTarjetas` | `src/data/servicios.js` |
+   ```js
+   export const renderX = () =>
+     seccion({
+       id: 'x',            // va en la URL: sin tildes, y una vez publicado no cambia
+       nombre: 'Nombre',   // el que muestra la regla de las diapositivas
+       rotulo: datos.rotulo,
+       titulo: datos.titulo,
+       bajada: datos.bajada, // una línea, y solo si agrega algo
+       contenido: `<ul class="xs">${datos.lista.map(ficha).join('')}</ul>`,
+     })
+   ```
 
-La mayoría de secciones de un sitio corporativo son una de las dos. Para lo
-que de verdad no encaja (línea de tiempo, preguntas frecuentes, tabla
-comparativa, galería), las recetas están en
-`../WebMaker/referencia/catalogo-secciones.md`.
+3. **Estilos** en `src/estilos/<seccion>.css`, importado desde
+   `src/estilos/index.css`. Solo variables de `tokens.css`: el `check` rechaza
+   un color, un tamaño de letra o una duración escritos a mano.
+4. **Lugar**: súmala a la lista de `escenario([…])` en `src/paginas/index.js`,
+   en la posición que tendrá.
+5. **Menú**: `{ id, largo, corto, icono }` en `site.menu` (`src/data/site.js`).
+   `corto` va en la barra del celular: una palabra, y seis entradas como mucho.
+   Si no va en el menú, pásale `menu: 'otra'` a `seccion()` para decir cuál se
+   marca mientras se lee.
+6. **Conducta**, solo si la necesita: `src/cliente/<seccion>.js`, y en
+   `src/main.js` una línea `si('[data-x]', …)` para cargarla únicamente donde
+   está ese bloque.
 
-## 2. El archivo de datos
+**Tiene que caber.** Desde 992 px cada sección es una diapositiva: a 1440 × 900
+debería entrar entera. Si es más alta se baja dentro de ella y la regla muestra
+una flecha, pero lo que queda abajo se ve menos.
 
-`src/data/<seccion>.js`. El `id` de dentro tiene que ser **el mismo** que el
-de la fila del mapa.
+## Una página
+
+Un objeto más en `paginas` (`src/paginas/index.js`, con `marco(site, …)`). Los campos están al principio de
+`src/nucleo/documento.js`; de ejemplo, `src/paginas/sueltas.js`.
 
 ```js
-export const proyectos = {
-  id: 'proyectos',
-  eyebrow: 'Qué hemos hecho',
-  titulo: 'Proyectos',
-  subtitulo: 'Una frase de contexto.',
-  items: [
-    { titulo: '…', texto: '…', icon: 'fa-solid fa-diagram-project' },
-  ],
+{
+  ruta: '/x/',
+  titulo: 'Hasta 68 caracteres',
+  descripcion: 'Entre 70 y 165 caracteres, con lo que se encuentra ahí.',
+  datos: [datosMigas(site, [['Inicio', '/'], ['X', '/x/']])], // la ruta, para buscadores
+  cuerpo: () => marco(site, `${cabezaDeHoja(site, { pasos: [{ nombre: 'X' }], titulo, bajada })}…`, { actual: 'proyectos' }),
 }
 ```
 
-## 3. La fila en el mapa
+`cabezaDeHoja` (de `nucleo/armazon.js`) pone «Inicio» sola; `datosMigas` (de
+`nucleo/documento.js`), no.
 
-En `src/site-map.js`, **en la posición vertical que tendrá en la página**:
+El HTML, el sitemap, el canonical y los metadatos salen solos.
 
-```js
-import { renderTarjetas } from './components/sections/tarjetas.js'
-import { proyectos } from './data/proyectos.js'
+## Quitar
 
-// …dentro de `mapa`, en su sitio:
-{
-  id: 'proyectos',
-  label: 'Proyectos',
-  short: 'Proyectos',        // ~8 caracteres: es la etiqueta de móvil
-  icon: 'fa-solid fa-diagram-project',
-  render: () => renderTarjetas(proyectos),
-},
-```
-
-Sobre el `id`: minúsculas, sin acentos ni espacios. **Va en la URL** y se
-comparte como enlace, así que una vez publicado no se cambia.
-
-Sobre `short`: es lo que se ve en la barra inferior de móvil (armazón
-`sidebar`) y en el cajón. Más de ~8 caracteres y se parte en dos líneas.
-
-Con `enMenu: false` la sección existe en la página pero no se enlaza. Útil
-para un aviso legal al que solo se llega desde el pie.
-
-## 4. Comprobar
+Fuera de la lista de `escenario`, de `site.menu`, su componente, sus datos, su
+hoja de estilos y su `@import`; y, si tenía conducta, su archivo de `src/cliente/`
+y su línea de `src/main.js`. Antes, mira quién la enlaza, aquí y en los otros
+dos sitios:
 
 ```bash
-npm run check
+grep -rn "#el-id" src/ ../seiler18.github.io/src ../sistemas-gestion/src ../Curriculo/src
 ```
 
-El verificador confirma que la sección está en el DOM, que el orden coincide
-con el mapa, que no hay ids duplicados y que sus rutas de imagen existen.
+Las direcciones y los ids de la lista de `CLAUDE.md` no se quitan: hay PDF y
+correos que ya los enlazan.
+
+## Comprobar
 
 ```bash
-npm run dev
+npm run build && npm run preview
 ```
 
-## Quitar una sección
-
-Borra su fila del mapa y su archivo de datos. Nada más — y **revisa que no
-quede un `import` huérfano** en `site-map.js`, que es un error de módulo y deja
-la página en blanco.
-
-Antes de quitarla, comprueba si algo la enlaza:
-
-```bash
-grep -rn "#el-id-que-vas-a-quitar" src/
-```
-
-`npm run check` avisa igual de las anclas que quedan huérfanas, pero es mejor
-saberlo antes.
-
-## Si hay que escribir un componente
-
-1. `src/components/sections/<nombre>.js`, envolviendo con `seccion()` para
-   heredar separador, contenedor de ancho y cabecera.
-2. Estilos en `src/styles/components.css`, **solo con tokens**: ni un color, ni
-   un tamaño de letra, ni una duración escritos a mano. El verificador rechaza
-   los tres (puntos 8, 9 y 10), así que no es una recomendación. Los tamaños se
-   eligen por PAPEL entre los `--txt-*`, no por parecido.
-3. Si hay hermanos que entran juntos, `data-anim-secuencia` en el contenedor y
-   `data-anim` en cada hijo (`subir`, `aparecer`, `escala`, `lateral`). Sin eso
-   aparecen todos a la vez, que se lee como un salto de la página.
-4. Si algo es pulsable: los cuatro estados —normal, `:hover` **dentro de**
-   `@media (hover: hover)`, `:active` fuera, `:focus-visible`— y 44px de alto
-   mínimo en el bloque `@media (pointer: coarse)` de `responsive.css`. En
-   táctil no hay hover: lo que acusa el toque es `:active`.
-5. Anima `transform` u `opacity`. Cualquier otra propiedad repinta la maqueta
-   en cada fotograma y se nota en un teléfono de gama media.
-6. Si necesita conducta, exporta `init<Nombre>()` y llámala en `src/main.js`.
-7. Fila en el mapa.
-8. `npm run check`, y después la skill `revisar-acabado`.
-
-Y si el bloque nuevo podría servirle a otro sitio, dilo: sube a la plantilla
-de WebMaker y se registra como hito allí.
-
-## Después
-
-Una sección nueva **sí** es un hito: skill `registrar-hito`. Anota también por
-qué se añadió — dentro de seis meses la pregunta será si sigue haciendo falta.
+Míralo a 390 y a 1440 px, en claro y en oscuro, sin JavaScript y con movimiento
+reducido. Después, la skill `revisar-acabado`, y el hito.

@@ -1,12 +1,9 @@
-# Al materializar la plantilla, la carpeta dot-github/ se renombra a .github/
-# (ver plantilla/_MARCADORES.md).
-#
 # Publica el sitio en GitHub Pages en cada push a main.
 #
-# `npm run build` incluye `npm run check`, así que un enlace roto, un
-# marcador {{…}} sin rellenar o un `base` mal puesto hacen FALLAR el deploy
-# en vez de llegar a producción. Es deliberado: mejor un workflow rojo que un
-# sitio publicado sin estilos.
+# `npm run build` incluye `npm run check`, así que un enlace roto, una página sin
+# descripción o un archivo del núcleo cambiado a mano hacen FALLAR el deploy en
+# vez de llegar a producción. Es deliberado: mejor un workflow rojo que un sitio
+# publicado a medias.
 
 name: Deploy to GitHub Pages
 
@@ -17,32 +14,49 @@ on:
   workflow_dispatch:
 
 # Si se empujan dos commits seguidos, se cancela el deploy anterior: no tiene
-# sentido publicar una versión que ya quedó atrás.
+# sentido publicar una versión que ya quedó atrás, y evita dos despliegues
+# de Pages a la vez.
 concurrency:
   group: pages
   cancel-in-progress: true
 
-# Permisos al MÍNIMO, declarados también a nivel de workflow: lo que no está
-# aquí no lo hereda ningún job. Solo el de publicar necesita escribir.
+# Permisos al MÍNIMO por job y no heredados del repositorio.
 permissions:
   contents: read
 
+# DOS jobs, y la separación es la defensa:
+#
+# · `construir` corre código de terceros (`npm ci` ejecuta los scripts de
+#   instalación de cada dependencia, y luego Vite) y por eso NO puede escribir
+#   en ningún sitio. Un paquete comprometido que lea la memoria del runner
+#   —que es como el ataque a tj-actions/changed-files (2025) sacó los
+#   secretos— aquí solo encuentra un token de lectura.
+# · `publicar` no instala ni ejecuta nada del repo: recibe el dist/ empaquetado
+#   y lo entrega a Pages. Tiene `pages: write` + `id-token: write` y ningún
+#   permiso sobre el código, así que tampoco puede empujar a `main`.
+#
+# Antes era un solo job con `contents: write` que publicaba con una acción de
+# terceros (peaceiris/actions-gh-pages) en la rama gh-pages. Pages se sirve
+# ahora desde Actions (Settings → Pages → Source: GitHub Actions); la rama
+# gh-pages ya no se usa.
 jobs:
-  deploy:
+  # Las acciones van fijadas por SHA de commit, no por etiqueta (`@v4`): una
+  # etiqueta se puede mover, y si alguien se hace con la cuenta de la acción
+  # el siguiente deploy correría su código. El comentario de al lado dice qué
+  # versión es cada SHA; para actualizar:
+  # `git ls-remote --tags https://github.com/<acción>.git`.
+  construir:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Sin esto, el checkout deja el token de Actions escrito en
-          # .git/config, donde lo puede leer cualquier paso posterior — o el
-          # script de instalación de una dependencia. El paso de publicar
-          # recibe el token explícitamente, así que aquí no hace falta.
+          # El checkout deja por defecto el token escrito en .git/config, donde
+          # lo puede leer cualquier paso posterior. Nada aquí lo necesita.
           persist-credentials: false
 
       - name: Preparar Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # La misma versión mayor que en local. Node 20 dejó de recibir
           # parches de seguridad en abril de 2026, y sobre él corren `npm ci`
@@ -52,16 +66,38 @@ jobs:
           node-version: '24'
           cache: npm
 
-      # `npm ci` y no `npm install`: instala exactamente lo del
-      # package-lock.json, así el build del runner es el mismo que el local.
+      # `npm ci` y no `npm install`: instala EXACTAMENTE lo que fija el
+      # package-lock.json. Con `npm install`, una dependencia transitiva puede
+      # subir de versión sola entre dos deploys y publicar algo que nunca se
+      # probó en local.
       - name: Instalar dependencias
         run: npm ci
 
       - name: Construir
         run: npm run build
 
-      - name: Publicar en gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Empaquetar dist/ para Pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          path: ./dist
+          # Las carpetas con punto se quedan fuera si no se piden, y
+          # .well-known/ une la app Android de FinanzasMaker con este dominio.
+          include-hidden-files: true
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # El entorno solo admite despliegues desde `main` (Settings → Environments
+    # → github-pages). Una rama cualquiera no puede publicar aunque alguien
+    # copie este workflow en ella.
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

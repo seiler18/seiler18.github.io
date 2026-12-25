@@ -1,0 +1,512 @@
+/* ============================================================
+   BASE — reinicio, texto corrido, estructura de sección y entradas
+   (núcleo común: ver tokens.css)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* El único margen de ancla del sitio: la cabecera fija tapa lo de arriba. */
+  scroll-padding-top: var(--cabecera-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--txt-cuerpo);
+  line-height: var(--interlinea-cuerpo);
+  color: var(--texto);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lo que entra de lado o girado se sale un momento del ancho: sin esto, la
+   página se podía arrastrar hacia la derecha en el celular. */
+main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--texto-fuerte);
+  line-height: var(--interlinea-titulo);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-stretch: var(--ancho-titular);
+  font-weight: 680;
+  letter-spacing: var(--tracking-titular);
+}
+
+h1 {
+  font-size: var(--txt-t1);
+  line-height: var(--interlinea-titular);
+}
+
+h2 {
+  font-size: var(--txt-t2);
+}
+
+h3 {
+  font-size: var(--txt-t3);
+  font-weight: 650;
+  font-stretch: 106%;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: var(--txt-t4);
+  font-weight: 650;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+strong {
+  font-weight: 650;
+  color: var(--texto-fuerte);
+}
+
+a {
+  color: var(--enlace);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento-vivo);
+  outline-offset: 3px;
+  border-radius: var(--radio-sm);
+}
+
+::selection {
+  background: var(--acento-vivo);
+  color: #fff;
+}
+
+.icono {
+  width: var(--icono);
+  height: var(--icono);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Los logos de marca son siluetas, no trazos. */
+.icono--marca {
+  fill: currentColor;
+  stroke: none;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: calc(var(--z-aviso) + 1);
+  padding: 0.7rem 1.1rem;
+  background: var(--primario);
+  color: #fff;
+  border-radius: var(--radio);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+/* ----------------------- ESTRUCTURA ----------------------- */
+
+.ancho {
+  width: 100%;
+  max-width: calc(var(--ancho-max) + var(--margen) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.seccion {
+  position: relative;
+  padding-block: var(--aire);
+}
+
+.seccion:nth-of-type(even) {
+  background: var(--bg-2);
+}
+
+/* Título de sección: rótulo con su cota, titular y bajada, al centro. */
+.encabezado {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.encabezado h1,
+.encabezado h2 {
+  max-width: 22ch;
+}
+
+.encabezado .bajada {
+  max-width: var(--medida-guia);
+}
+
+.bajada {
+  font-size: var(--txt-guia);
+  line-height: var(--interlinea-guia);
+  color: var(--texto-tenue);
+}
+
+/* El rótulo va entre dos cotas, como la medida de un plano. Las líneas se
+   estiran al entrar la sección. */
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-ui);
+  letter-spacing: var(--tracking-rotulo);
+  line-height: 1.3;
+  color: var(--acento);
+}
+
+.rotulo::before,
+.rotulo::after {
+  content: '';
+  width: clamp(1.5rem, 5vw, 3.5rem);
+  height: 9px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) var(--tope, 0) 0 / 1px 100% no-repeat;
+  opacity: 0.75;
+}
+
+.rotulo::after {
+  --tope: 100%;
+}
+
+/* A 360 px las cotas ceden antes que el texto. */
+@media (max-width: 400px) {
+  .rotulo {
+    gap: 0.5rem;
+  }
+
+  .rotulo::before,
+  .rotulo::after {
+    width: 0.9rem;
+  }
+}
+
+.rotulo--suelto::before,
+.rotulo--suelto::after {
+  content: none;
+}
+
+.prosa {
+  max-width: var(--medida-cuerpo);
+}
+
+.prosa h2 {
+  margin-top: 2.6em;
+  font-size: var(--txt-t3);
+  font-stretch: 108%;
+}
+
+.prosa h2:first-child {
+  margin-top: 0;
+}
+
+.prosa h3 {
+  margin-top: 1.8em;
+  font-size: var(--txt-t4);
+}
+
+.prosa :is(h2, h3) {
+  scroll-margin-top: 1.5rem;
+}
+
+.prosa h2 + *,
+.prosa h3 + * {
+  margin-top: 0.7em;
+}
+
+.prosa ul,
+.prosa ol {
+  display: grid;
+  gap: 0.55em;
+  margin-block: 1em;
+}
+
+.prosa li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.prosa ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.15em;
+  top: 0.72em;
+  width: 0.6em;
+  height: 1px;
+  background: var(--acento);
+}
+
+.prosa ol {
+  counter-reset: paso;
+}
+
+.prosa ol > li {
+  padding-left: 2.1em;
+  counter-increment: paso;
+}
+
+.prosa ol > li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  font-family: var(--fuente-rotulo);
+  color: var(--acento);
+}
+
+/* ----------------------- CIANOTIPO ----------------------- */
+
+/* Zona azul: portada, bandas y pie. Redefine los tokens de texto y línea,
+   así las piezas de dentro cambian de color sin una regla propia. */
+.plano {
+  --texto-fuerte: var(--plano-texto);
+  --texto: var(--plano-texto);
+  --texto-tenue: var(--plano-tenue);
+  --enlace: var(--plano-acento);
+  --acento: var(--plano-acento);
+  --acento-vivo: var(--plano-acento);
+  --linea: var(--plano-raya);
+  --linea-fuerte: var(--plano-linea);
+  --surface: var(--plano-2);
+  --surface-2: var(--plano-2);
+  --marca-tinta: var(--plano-texto);
+  --marca-acento: var(--plano-acento);
+  --lavado: color-mix(in srgb, var(--plano-linea) 16%, transparent);
+  --lavado-fuerte: color-mix(in srgb, var(--plano-linea) 26%, transparent);
+  color: var(--texto);
+  background: var(--plano);
+}
+
+/* ----------------------- ENTRADAS -----------------------
+   `con-js` la pone public/arranque.js antes de pintar, y solo si hay
+   IntersectionObserver y el visitante no pidió menos movimiento. Sin ella
+   todo se ve desde el principio. revelar.js pone `.visto`. */
+
+.con-js [data-anim]:not(.visto) {
+  opacity: 0;
+}
+
+.con-js [data-anim='subir']:not(.visto) {
+  transform: translateY(28px);
+}
+
+.con-js [data-anim='lateral']:not(.visto) {
+  transform: translateX(-32px);
+}
+
+.con-js [data-anim='escala']:not(.visto) {
+  transform: scale(0.94);
+}
+
+.con-js [data-anim].visto {
+  transition:
+    opacity var(--lento) var(--curva-suave),
+    transform var(--lento) var(--curva-salida);
+  transition-delay: calc(var(--orden, 0) * var(--escalonado));
+}
+
+/* Titular por palabras: cada una sube desde su propio renglón. */
+.palabra {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.18em;
+  vertical-align: top;
+}
+
+.palabra > span {
+  display: inline-block;
+}
+
+.con-js [data-titular]:not(.visto) .palabra > span {
+  transform: translateY(115%);
+}
+
+.con-js [data-titular].visto .palabra > span {
+  transition: transform var(--lento) var(--curva-salida);
+  transition-delay: calc(var(--p, 0) * 45ms);
+}
+
+.con-js .rotulo[data-anim]:not(.visto)::before,
+.con-js .rotulo[data-anim]:not(.visto)::after {
+  transform: scaleX(0);
+}
+
+.con-js .rotulo[data-anim].visto::before,
+.con-js .rotulo[data-anim].visto::after {
+  transition: transform var(--trazo) var(--curva-salida) var(--medio);
+}
+
+.rotulo::before {
+  transform-origin: right;
+}
+
+.rotulo::after {
+  transform-origin: left;
+}
+
+/* ----------------------- PASO ENTRE PÁGINAS -----------------------
+   Los tres sitios están en el mismo dominio: al ir de uno a otro la cabecera
+   se queda y la hoja cambia. Donde el navegador no lo admite, carga normal. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.cabecera {
+  view-transition-name: cabecera;
+}
+
+/* El cambio de tema es un solo círculo sobre toda la página. */
+:root[data-cambiando-tema] .cabecera {
+  view-transition-name: none;
+}
+
+:root:not([data-cambiando-tema])::view-transition-old(root) {
+  animation: hoja-sale var(--medio) var(--curva-suave) both;
+}
+
+:root:not([data-cambiando-tema])::view-transition-new(root) {
+  animation: hoja-entra var(--lento) var(--curva-salida) both;
+}
+
+@keyframes hoja-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hoja-entra {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* ----------------------- CAMBIO DE TEMA ----------------------- */
+
+:root[data-cambiando-tema]::view-transition-old(root),
+:root[data-cambiando-tema]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-cambiando-tema]::view-transition-new(root) {
+  animation: descubrir-tema var(--cambio-tema) var(--curva-suave) both;
+}
+
+@keyframes descubrir-tema {
+  from {
+    clip-path: circle(0 at var(--tema-x, 50%) var(--tema-y, 0));
+  }
+  to {
+    clip-path: circle(var(--tema-r, 150vmax) at var(--tema-x, 50%) var(--tema-y, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Sin JavaScript, un botón que solo existe para él no se muestra. */
+@media (scripting: none) {
+  [data-tema-boton],
+  [data-whatsapp] {
+    display: none !important; /* cada botón declara su display en otra hoja */
+  }
+}

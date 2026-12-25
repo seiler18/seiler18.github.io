@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "node scripts/check-integrity.js",
-    "build": "npm run check && vite build && node scripts/copy-assets.js",
-    "preview": "vite preview"
+    "check": "node scripts/verificar.js",
+    "build": "npm run check && vite build && node scripts/verificar.js --dist",
+    "nucleo": "node scripts/nucleo.js",
+    "preview": "vite preview",
+    "redes": "vite build && node scripts/redes.js"
   },
   "engines": {
     "node": ">=20.19.0"

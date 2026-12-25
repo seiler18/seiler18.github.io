@@ -1,33 +1,66 @@
 /* ============================================================
    IDENTIDAD DEL HUB
 
-   Este sitio es la PUERTA, no un destino. Su trabajo es que quien llegue
-   por cualquier vía descubra que existen las otras caras y se vaya a la que
-   le sirve. Por eso no compite en contenido con ninguno de los sitios que
-   enlaza: si alguien se queda leyendo aquí, el hub falló.
+   Es la puerta de entrada: quien llega ve quién es Jesús, qué ha hecho y a
+   cuál de los otros sitios ir. De aquí salen la cabecera, el pie, los
+   metadatos y los archivos para buscadores.
    ============================================================ */
 
 export const site = {
-  nombre: 'Jesús Seiler',
-  nombreCorto: 'J. Seiler',
-  lema: 'Normas, sistemas y sitios que se sostienen',
-  descripcion:
-    'Auditor interno ISO y desarrollador. Sistemas de gestión multinorma, automatización y sitios web. Puerto Montt, Chile.',
+  lamina: 'hub',
+  base: '/', // la misma de vite.config.js; lo comprueba `npm run check`
   url: 'https://seiler18.github.io/',
+  nombre: 'Jesús Seiler',
+  persona: 'Jesús Seiler',
+  oficio: 'Normas, sistemas y sitios',
+  firma: 'Auditor interno en seis normas ISO y desarrollador, en Puerto Montt.',
+  colorBarra: '#0a2b45',
 
-  armazon: 'topbar',
+  menu: [
+    { id: 'inicio', largo: 'Inicio', corto: 'Inicio', icono: 'house' },
+    { id: 'trabajo', largo: 'En qué trabajo', corto: 'Trabajo', icono: 'layout-grid' },
+    { id: 'proyectos', largo: 'Proyectos', corto: 'Proyectos', icono: 'folder-kanban' },
+    { id: 'agenda', largo: 'Agenda', corto: 'Agenda', icono: 'calendar-check' },
+    { id: 'contacto', largo: 'Contacto', corto: 'Contacto', icono: 'send' },
+  ],
+  accion: { label: 'Agendar 20 minutos', href: '/#agenda', icono: 'calendar-check' },
+  privacidad: '/privacidad/',
 
-  // `true` pinta el logo de src/components/isotipo.js; `false`, el monograma.
-  logo: true,
-  monograma: 'JS',
+  canales: [
+    { label: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com', icono: 'mail' },
+    { label: 'WhatsApp', href: 'https://wa.me/56953292612', icono: 'whatsapp' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icono: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/seiler18', icono: 'github' },
+  ],
+  cajetin: [
+    ['Obra', 'Portafolio'],
+    ['Ubicación', 'Puerto Montt, Chile'],
+  ],
 
-  idioma: 'es',
+  imagen: { src: '/assets/img/og.jpg', alt: 'Jesús Seiler: normas, sistemas y sitios que se sostienen' },
+
+  // Lo único externo del sitio: el servicio que reenvía los formularios.
+  origenes: { conectar: ['https://formsubmit.co'], formularios: ['https://formsubmit.co'] },
+
+  // Lo que cuelga del mismo dominio y no es de este repo.
+  vecinos: ['sistemas-gestion', 'Curriculo', 'FinanzasMaker', 'VideoMaker', 'MusicMaker', 'VentasMaker', 'OPCIONES', 'ceder'],
+  archivos: {
+    // Un rastreador solo lee el robots.txt de la raíz del dominio, que es el
+    // de este repo: por eso anuncia también los mapas de los otros dos sitios.
+    'robots.txt': `User-agent: *
+Allow: /
+
+Sitemap: https://seiler18.github.io/sitemap.xml
+Sitemap: https://seiler18.github.io/sistemas-gestion/sitemap.xml
+Sitemap: https://seiler18.github.io/Curriculo/sitemap.xml
+`,
+    // A quién avisar de un fallo de seguridad en cualquier cosa de este dominio
+    // (RFC 9116). La norma pide vencimiento a menos de un año: cada publicación
+    // lo corre.
+    '.well-known/security.txt': `Contact: mailto:ichbinseiler@gmail.com
+Expires: ${new Date(Date.now() + 360 * 864e5).toISOString().slice(0, 10)}T00:00:00Z
+Preferred-Languages: es, en
+Canonical: https://seiler18.github.io/.well-known/security.txt
+`,
+  },
 }
-
-export const redes = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ichbinseiler/', icon: 'fa-brands fa-linkedin' },
-  { label: 'GitHub', href: 'https://github.com/seiler18', icon: 'fa-brands fa-github' },
-  { label: 'GitLab', href: 'https://gitlab.com/seiler18', icon: 'fa-brands fa-gitlab' },
-]
-
-export const descargas = []

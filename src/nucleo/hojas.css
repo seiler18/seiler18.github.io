@@ -1,0 +1,144 @@
+/* ============================================================
+   HOJAS — las páginas que no son la portada
+   (núcleo común: ver tokens.css)
+   ============================================================ */
+
+.lamina {
+  padding-top: calc(var(--cabecera-h) + clamp(1.25rem, 4vh, 2.75rem));
+}
+
+.lamina h1 {
+  font-size: var(--txt-t2);
+}
+
+.hoja-seccion {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hoja-seccion--tono {
+  background: var(--bg-2);
+}
+
+.hoja-seccion h2 {
+  font-size: var(--txt-t2);
+}
+
+.hoja-seccion > .ancho > h2 {
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  text-align: center;
+}
+
+/* Especificaciones: título a la izquierda, explicación a la derecha. */
+.especificaciones {
+  max-width: 62rem;
+  margin-inline: auto;
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.especificaciones li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 0.4rem clamp(1.25rem, 4vw, 3rem);
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.especificaciones code {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  background: var(--bg-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+@media (max-width: 860px) {
+  .especificaciones li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------- TEXTO Y 404 ----------------------- */
+
+.texto-cabeza {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.texto-cabeza .migas {
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.texto-cabeza h1 {
+  max-width: 24ch;
+  margin-inline: auto;
+}
+
+.texto-cabeza .bajada {
+  max-width: var(--medida-guia);
+  margin: 0.9rem auto 0;
+}
+
+.texto-cuerpo {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.texto-cuerpo .prosa {
+  margin-inline: auto;
+}
+
+.perdida {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  min-height: calc(100svh - 4rem);
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+.perdida .dibujo {
+  width: min(44rem, 92vw);
+}
+
+/* Fichas sin enlace dentro de una página. Con `flex`, la última fila queda
+   centrada cuando no se llena; cuatro van de a dos. */
+.rejilla--fichas {
+  --columnas: 1;
+  --entre: clamp(0.9rem, 1.6vw, 1.35rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--entre);
+}
+
+@media (min-width: 680px) {
+  .rejilla--fichas {
+    --columnas: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .rejilla--fichas:not(:has(> :nth-child(4):last-child)) {
+    --columnas: 3;
+  }
+}
+
+.rejilla--fichas li {
+  display: grid;
+  width: calc((100% - (var(--columnas) - 1) * var(--entre)) / var(--columnas));
+  align-content: start;
+  gap: 0.5rem;
+  padding: clamp(1.15rem, 2vw, 1.6rem);
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-top: 3px solid var(--acento-vivo);
+  border-radius: var(--radio);
+}
+
+.rejilla--fichas p,
+.especificaciones p {
+  font-size: var(--txt-ui);
+}

@@ -5,87 +5,69 @@ description: Publicar los cambios del sitio en producción (GitHub Pages) y veri
 
 # Desplegar a producción
 
-## Cómo funciona
-
 ```
 git push origin main
-   └─> GitHub Actions (.github/workflows/deploy.yml)
-         └─> npm ci && npm run build     (check + vite build + copy-assets)
-               └─> publica dist/ en la rama gh-pages
-                     └─> GitHub Pages sirve gh-pages
+   └─> Actions (.github/workflows/deploy.yml)
+         ├─ construir: npm ci, npm run build. No puede escribir en ningún lado
+         └─ publicar: entrega dist/ a Pages. No ejecuta código del repo
 ```
 
-Tarda ~2 minutos. No hay nada que hacer a mano en `gh-pages`.
+Tarda unos dos minutos. Pages se sirve desde Actions; la rama `gh-pages` quedó
+de antes y ya no se usa.
 
-## Antes de subir
+## Antes
 
 ```bash
-npm run check     # rutas, ids, marcadores, base, anclas
-npm run build     # ya incluye check
+npm run build     # incluye el check: si falla aquí, falla allá
+npm run preview   # con las rutas y la política de seguridad de producción
 ```
 
-Si `check` falla, **el deploy también fallará**: el workflow lo ejecuta igual.
-Arréglalo antes de hacer push, no después de ver el Actions en rojo.
-
-Revisión mínima con `npm run preview` (**no `dev`**): es el único modo que
-reproduce las rutas de producción y donde se ven los assets mal referenciados.
-
-- [ ] El menú marca la sección correcta al hacer scroll
-- [ ] Las imágenes cargan todas
-- [ ] El formulario valida y responde
-- [ ] En móvil (DevTools ~390px) el menú funciona y no tapa el contenido
-
-Esa lista **la mira el usuario**. Aquí no hay navegador automatizado: lo que
-tú puedes comprobar son códigos HTTP.
+`npm run dev` no sirve para esto: no aplica la política de seguridad. Y si agregaste o quitaste un proyecto, el currículum tiene su propia lista: se
+publican los dos.
 
 ## Subir
 
+Un comando por llamada, desde la carpeta del repo:
+
 ```bash
 git status
-git add .
-git commit -m "descripción concreta del cambio"
+git add -A
+git commit -m "agrego la sección de proyectos"
 git push origin main
 ```
 
-Mensajes de commit: en español, una línea, con el **qué** concreto («agrego
-sección de proyectos», no «cambios»).
+El mensaje, en español y con lo que cambió. Sin atribución al modelo.
 
 ## Verificar
 
 ```bash
-gh run list --limit 3
-gh run watch              # seguir el actual en vivo
+gh run watch "$(gh run list --branch main --limit 1 --json databaseId -q '.[0].databaseId')" --exit-status
 ```
 
-Sin `gh`: GitHub → pestaña **Actions**.
-
-Ya en verde, comprueba la URL de producción — y **no solo el index**: el fallo
-clásico deja el HTML bien y el CSS en 404.
+Y la dirección de verdad, no solo la portada:
 
 ```bash
-URL="{{URL_PRODUCCION}}"
-curl -s -o /dev/null -w "index: %{http_code}\n" "$URL"
-CSS=$(curl -s "$URL" | grep -o 'assets/index-[^"]*\.css' | head -1)
-curl -s -o /dev/null -w "css:   %{http_code}\n" "$URL$CSS"
+URL="https://seiler18.github.io/"
+curl -s -o /dev/null -w "%{http_code} portada\n" "$URL"
+curl -s "$URL" | grep -oE '(src|href)="[^"]*assets/[^"]*\.(js|css)"' | cut -d'"' -f2 | sort -u |
+  while read -r a; do curl -s -o /dev/null -w "%{http_code} $a\n" "https://seiler18.github.io$a"; done
+for r in robots.txt sitemap.xml .well-known/assetlinks.json .well-known/security.txt configurador/ privacidad/ proyectos/; do
+  curl -s -o /dev/null -w "%{http_code} $r\n" "$URL$r"
+done
 ```
 
-Con caché desactivada en el navegador (Ctrl+Shift+R): los assets llevan hash,
-pero `index.html` no, y GitHub Pages lo cachea unos minutos.
-
-## Problemas frecuentes
+## Problemas
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `push` rechazado (*non-fast-forward*) | Hay commits en GitHub que no tienes | `git pull origin main` y volver a `push` |
-| El sitio no cambia tras 5 min | El workflow falló | Actions; casi siempre es `npm run check` |
-| HTML sin estilos, 404 de CSS | `base` de Vite ≠ nombre del repo | `npm run check` lo detecta. Corregir y resubir |
-| Imagen rota solo en producción | Mayúsculas del nombre | Pages distingue, Windows no. Renombrar copiando de `ls` |
-| Imagen rota también en local | No declarada en `copy-assets.js` | Vite no ve las rutas de los strings de HTML |
-| `npm ci` falla en el runner y no en local | Falta `package-lock.json` commiteado | Añadirlo. `npm ci` lo exige |
-| El formulario dice «pendiente de confirmación» | FormSubmit sin buzón validado | Normal la primera vez: aceptar el correo que llega |
-| Se abre Vim al hacer `pull` | Git pide mensaje de merge | `:wq` + Enter |
+| `push` rechazado | Hay commits en GitHub que no tienes | `git pull --rebase origin main` |
+| El workflow falla en `npm run build` | El mismo `check` que en local | Leer el mensaje: dice la página y qué falta |
+| Falla con «no coincide con el núcleo común» | Se editó `src/nucleo/` en una copia | Se cambia en el hub y se lleva con `npm run nucleo` |
+| Imagen rota solo publicada | Mayúsculas del nombre | Copiar el nombre exacto con `ls` |
+| Algo no carga y no hay error visible | La política de seguridad lo bloqueó | Consola del navegador; se declara en `site.origenes` |
+| No se ve el cambio | Pages guarda el HTML unos diez minutos | Esperar, o recargar con Ctrl+Shift+R |
+| El formulario no llega | FormSubmit pide confirmar el buzón la primera vez | Aceptar el correo que manda |
 
 ## Después
 
-Si el cambio fue relevante (no un typo), registra el hito: skill
-`registrar-hito`.
+Si el cambio tuvo sustancia, el hito: skill `registrar-hito`.

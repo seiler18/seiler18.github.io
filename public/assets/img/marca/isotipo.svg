@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 88 484 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- El logo completo, con el lema. Lo enlaza por su dirección el README del
+       perfil de GitHub (seiler18/seiler18): no se borra ni se renombra. -->
+  <style>
+    .marca-t { stroke: var(--marca-tinta, #0a2b45); }
+    .marca-a { stroke: var(--marca-acento, #128e8b); }
+    .marca-tf { fill: var(--marca-tinta, #0a2b45); }
+    .marca-af { fill: var(--marca-acento, #128e8b); }
+    .marca-texto { font-family: Raleway, 'Segoe UI', Arial, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: 2px; }
+    @media (prefers-color-scheme: dark) {
+      .marca-t { stroke: var(--marca-tinta, #e2e8f0); }
+      .marca-a { stroke: var(--marca-acento, #2dd4bf); }
+      .marca-tf { fill: var(--marca-tinta, #e2e8f0); }
+      .marca-af { fill: var(--marca-acento, #2dd4bf); }
+    }
+  </style>
+  <path class="marca-t" stroke-width="22" d="M64 214 H128 M110 214 V336 A42 42 0 0 1 26 336" />
+  <path class="marca-t" stroke-width="22" d="M144 366 C154 386 172 396 196 396 C226 396 248 376 248 348 C248 320 228 306 198 296 C168 286 148 274 148 248 C148 222 166 206 194 206 L222 206 L258 168 L282 192 L330 136" />
+  <path class="marca-tf marca-t" stroke-width="6" d="M358 104 L349 154 L310 121 Z" />
+  <circle class="marca-a" stroke-width="14" cx="370" cy="310" r="86" />
+  <path class="marca-a" stroke-width="22" d="M328 308 L358 340 L416 272" />
+  <g class="marca-af">
+    <circle cx="370" cy="224" r="12" /><circle cx="370" cy="396" r="12" />
+    <circle cx="431" cy="249" r="10" /><circle cx="290" cy="278" r="10" />
+  </g>
+  <g class="marca-tf">
+    <circle cx="456" cy="310" r="12" /><circle cx="309" cy="371" r="10" />
+  </g>
+  <text x="14" y="470" textLength="456" lengthAdjust="spacingAndGlyphs" class="marca-texto"><tspan class="marca-af">ISO</tspan><tspan class="marca-tf"> · MEJORA CONTINUA</tspan></text>
+</svg>

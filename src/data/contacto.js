@@ -1,42 +1,21 @@
 /* ============================================================
-   CONTACTO — destinos del formulario
+   CONTACTO
 
-   NUNCA pongas aquí una clave de API. Esto se compila a un .js que sirve
-   GitHub Pages en claro: cualquiera lo lee con «ver código fuente». Por eso
-   el formulario usa FormSubmit, que no necesita credenciales.
-
-   PRIMERA VEZ: FormSubmit exige confirmar el buzón. Manda un envío de
-   prueba desde el sitio publicado y acepta el correo que llega. Hasta que se
-   confirme, el formulario responde «pendiente de confirmación» — y eso es lo
-   que se le enseña al visitante, en vez de un «enviado» que sería mentira.
+   NUNCA va aquí una clave: esto se publica en claro. El formulario usa
+   FormSubmit, que no necesita credenciales. La primera vez que un buzón recibe
+   un envío, FormSubmit manda un correo de confirmación que hay que aceptar.
    ============================================================ */
 
 export const contacto = {
-  eyebrow: 'Hablemos',
-  titulo: 'Contacto',
-  subtitulo: 'Escríbame por donde prefiera. Respondo yo, no un formulario automático.',
-
+  rotulo: 'Respondo yo',
+  titulo: 'Escríbame',
   correo: 'ichbinseiler@gmail.com',
-  // Formato internacional sin signos: 56912345678. Cadena vacía = sin
-  // WhatsApp, y el botón desaparece solo.
-  whatsapp: '56953292612',
-
-  motivos: [
-    'Sistemas de gestión ISO',
-    'Un sitio web',
-    'Una oferta de trabajo',
-    'Otro motivo',
-  ],
-
-  // Se muestran en la columna de al lado del formulario.
+  whatsapp: '56953292612', // internacional, sin signos
+  motivos: ['Sistemas de gestión ISO', 'Un sitio web', 'Una oferta de trabajo', 'Otro motivo'],
   canales: [
-    { label: 'Correo', valor: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com', icon: 'fa-solid fa-envelope' },
-    { label: 'Dónde estoy', valor: 'Puerto Montt, Chile · trabajo a distancia', href: null, icon: 'fa-solid fa-location-dot' },
+    { icono: 'mail', nombre: 'Correo', valor: 'ichbinseiler@gmail.com', href: 'mailto:ichbinseiler@gmail.com' },
+    { icono: 'whatsapp', nombre: 'WhatsApp', valor: '+56 9 5329 2612', href: 'https://wa.me/56953292612' },
+    { icono: 'linkedin', nombre: 'LinkedIn', valor: 'in/ichbinseiler', href: 'https://www.linkedin.com/in/ichbinseiler/' },
+    { icono: 'map-pin', nombre: 'Dónde estoy', valor: 'Puerto Montt, Chile. Trabajo a distancia' },
   ],
 }
-
-export const endpointCorreo = `https://formsubmit.co/ajax/${contacto.correo}`
-
-export const enlaceWhatsapp = contacto.whatsapp
-  ? `https://wa.me/${contacto.whatsapp}`
-  : ''

@@ -1,104 +1,70 @@
 ---
 name: revisar-acabado
-description: Revisar el acabado del sitio — jerarquía visual, tipografía, interacción, revelado, detalle y calidad en móvil — y preparar la revisión visual que hace el usuario. Úsala antes de publicar un cambio grande, o cuando el usuario diga que el sitio "se ve plano", "parece plantilla", "no se siente premium" o pida más nivel de diseño.
+description: Revisar el acabado del sitio — jerarquía visual, tipografía, interacción, entradas, detalle y calidad en móvil — y preparar la revisión visual que hace el usuario. Úsala antes de publicar un cambio grande, o cuando el usuario diga que el sitio "se ve plano", "parece plantilla", "no se siente premium" o pida más nivel de diseño.
 ---
 
 # Revisar el acabado
 
-El sitio ya dice lo que tiene que decir. Esta pasada decide si se lee como un
-trabajo de estudio o como una plantilla rellenada.
+El sistema ya está en `src/nucleo/` (tokens, piezas y dibujo). Esta pasada busca
+lo que **se salió** de él; no lo rehace. Los textos se miran con la skill
+`pulido-web`, que manda en eso.
 
-**Lo primero: no lo reescribas.** El acabado ya está montado en el sistema de
-tokens de `src/styles/tokens.css`. Esta revisión busca lo que **se salió del
-sistema**, no rehace el sistema. Si acabas editando la escala tipográfica para
-«mejorarla», casi seguro que el problema estaba en un componente que dejó de
-usarla.
-
-## Empieza por la máquina
+## 1. La máquina
 
 ```bash
-npm run check
+npm run build
 ```
 
-De sus doce comprobaciones, tres son exactamente las del acabado:
+Revisa literales de estilo, títulos y descripciones, niveles de encabezado,
+enlaces, anclas, imágenes y pesos.
 
-| Sale | Significa | Se arregla |
-|---|---|---|
-| Color literal | Un `#…` o `rgba(…)` en un componente | Token en `tokens.css`; si es un lavado, derivado con `color-mix()` |
-| Tamaño de letra literal | Un `font-size` fuera de la escala | Elige el paso por PAPEL (`--txt-*`), no por parecido |
-| Duración o curva literal | Un `0.3s` o un `cubic-bezier(…)` a mano | `--rapido` / `--medio` / `--lento` y las tres curvas |
+## 2. Lo que se mide
 
-No hay forma de tapar ninguna de las tres con CSS nuevo, y es a propósito: son
-reglas que ya se rompieron una vez cuando solo estaban escritas.
+Con Playwright contra `npm run preview`, y el script fuera del repo:
 
-## Los seis ejes
+- **Sin desborde horizontal** a 360, 390, 768, 1024, 1280, 1440 y 1920 px.
+- **La portada entra entera** a 1280 × 720 y 1440 × 900.
+- **Cada diapositiva cabe** a 1440 × 900.
+- **Ningún número de norma partido** en dos renglones («20000-/1»).
+- **Sin errores en la consola**: una línea de la política de seguridad es un
+  recurso que no se declaró en `site.origenes`.
+- **Atrás y adelante** vuelven a la sección de la que se salió.
+- **Un formulario se prueba interceptando `formsubmit.co`**: envía de verdad.
 
-En este orden: la jerarquía manda sobre la tipografía, la tipografía sobre el
-detalle, y el móvil hereda todo lo anterior.
+Chromium, Firefox y WebKit. Después, axe en claro y en oscuro, y Lighthouse.
 
-**① Jerarquía.** Mira cada sección dos segundos y anota qué viste primero. Si
-no es lo que querías, la sección está mal ordenada, no mal maquetada. ¿Una sola
-idea por sección? ¿Un solo botón principal por pantalla? ¿La cabecera usa sus
-tres niveles (antetítulo → título → bajada)?
+## 3. Lo que se mira
 
-**② Tipografía.** ¿Hay prosa que se quedó en `--txt-ui` (15px) en vez de
-`--txt-guia` (18px)? ¿Algún título de tarjeta mide lo mismo que su texto?
-¿Alguna línea pasa de ~75 caracteres sin una medida (`--medida-cuerpo`,
-`--medida-guia`)?
+- **Jerarquía.** Dos segundos por sección: ¿lo primero que se ve es lo que
+  importa? Una idea y un botón principal por pantalla.
+- **Pertenencia.** ¿La pieza nueva parece dibujada en el mismo plano, o es una
+  tarjeta que podría estar en cualquier sitio?
+- **Centrado.** Nada cargado a un lado: ni la última fila de una rejilla, ni una
+  columna corta al lado de una larga.
+- **Renglones.** Ningún título con una palabra sola abajo, ningún separador
+  colgando al final de una línea.
+- **Estados.** Todo lo pulsable tiene normal, `:hover`, `:active` y
+  `:focus-visible`, y se ve cuál está elegido.
+- **Movimiento.** Cada sección entra una vez. Sin JavaScript y con movimiento
+  reducido, todo está a la vista.
+- **Celular.** 44 px para el dedo; los botones, a lo ancho o en pareja; nada
+  tapado por la barra de abajo.
+- **Oscuro.** Las mismas pantallas otra vez.
 
-**③ Interacción.** ¿Todo lo pulsable tiene los cuatro estados —normal, hover,
-`:active`, `:focus-visible`—? ¿Los `:hover` nuevos están dentro de
-`@media (hover: hover)`? En táctil el hover se queda pegado hasta el toque
-siguiente. ¿Se anima algo que no sea `transform` u `opacity`?
+## 4. Lo que decide Jesús
 
-**④ Revelado.** ¿Cada grupo de hermanos animados cuelga de un contenedor con
-`data-anim-secuencia`? Sin él entran todos a la vez, que se lee como un salto
-de la página. Ya lo traen la portada, la rejilla, los destacados y las dos
-columnas de bloque y contacto. ¿Más de dos variantes de `data-anim` en la misma
-pantalla? Eso no es ritmo, es ruido.
+La revisión visual es suya. Pídela con preguntas concretas, no con «échale un
+vistazo»:
 
-**⑤ Detalle.** ¿Reaccionan igual **todas** las fichas del sitio, tarjetas y
-destacados? ¿Algo salta de sitio al pasar el puntero? ¿Los textos de una misma
-rejilla miden parecido —eso se arregla escribiendo, no con CSS—? ¿Todas las
-imágenes tienen `alt` con lo que se ve?
+> 1) ¿Qué lees primero en la portada, y es lo que quieres que lean? 2) En el
+> celular, ¿los botones responden en el momento? 3) ¿Algún título queda con una
+> palabra sola? 4) ¿La pantalla hace zoom al tocar un campo? 5) ¿Algo se queda
+> marcado después de volver atrás? 6) ¿Hay algo que te parezca de más?
 
-**⑥ Móvil.** ¿Lo pulsable nuevo entra en el bloque `@media (pointer: coarse)`
-con `--toque-min` (44px)? Los peores casos son los enlaces de una lista: como
-son texto, miden lo que mide la línea. ¿Algún campo de formulario nuevo por
-debajo de 16px en táctil? Safari de iOS haría zoom al enfocarlo. Con la ventana
-a 360px de ancho, ¿aparece barra horizontal?
-
-## Cierra con la máquina y con el usuario
-
-```bash
-npm run check && npm run build
-npm run preview
-```
-
-Y pide la revisión visual con **preguntas numeradas**, no con «échale un
-vistazo» —que devuelve «se ve bien» y luego aparecen seis correcciones—:
-
-> **En el computador:** 1) ¿El menú cabe en una línea? 2) ¿Se ve un canto recto
-> entre la portada y la primera sección? 3) ¿El fondo se mueve? 4) ¿Los títulos
-> se leen sobre el fondo? 5) ¿Reaccionan todas las fichas por igual? 6) ¿Las
-> tarjetas entran una detrás de otra o de golpe? 7) ¿Algún título parte mal,
-> con una palabra sola abajo?
->
-> **En el teléfono:** 8) ¿Cuál es la primera frase que lees? ¿Es la que
-> debería? 9) ¿Los botones responden en el momento? 10) Al volver atrás, ¿se
-> queda algo «encendido»? 11) ¿La pantalla hace zoom al tocar un campo?
-> 12) En iPhone sin botón, ¿la barra de abajo queda por encima de la raya del
-> gesto? 13) Girado, ¿la portada sigue teniendo sentido? 14) ¿Fallas al pulsar
-> algo?
-
-De la 8 a la 14 es donde ocurre la primera impresión de la mayoría de los
-visitantes, y es lo único que no se puede verificar desde aquí. Lo que tú
-puedes afirmar es que compila, que las rutas existen y que responde 200 — no
-que se ve bien.
+Di también qué no pudiste comprobar: un teléfono de verdad y un lector de
+pantalla no se pueden probar desde aquí.
 
 ## Después
 
-Anota lo que cambiaste en `.claude/hitos/`. Y si lo que encontraste le pasaría
-a **cualquier** sitio —una regla que faltaba, una comprobación que lo habría
-cazado—, díselo al usuario: eso sube a la plantilla de WebMaker, no se queda
-aquí. Si no sube, el siguiente sitio repite el error.
+Si lo que encontraste le pasaría a cualquier sitio, súbelo a la plantilla de
+`../WebMaker` y regístralo allá.

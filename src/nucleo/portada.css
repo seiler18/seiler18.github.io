@@ -1,0 +1,254 @@
+/* ============================================================
+   PORTADA — el plano azul de arriba y cómo entra
+   (núcleo común: ver tokens.css). El dibujo es de cada sitio.
+   ============================================================ */
+
+:root {
+  --cuadricula: 28px;
+  --giro-anillo: 90s;
+}
+
+/* Llena la ventana: el primer gesto de la rueda lleva al escenario. */
+.portada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding-top: var(--cabecera-h);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Papel milimetrado, más tenue hacia el texto. */
+.portada::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--plano-raya) 1px, transparent 1px) 0 0 / 100% var(--cuadricula),
+    linear-gradient(90deg, var(--plano-raya) 1px, transparent 1px) 50% 0 / var(--cuadricula) 100%;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 30%, rgb(0 0 0 / 0.5));
+}
+
+.portada-texto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-block: auto;
+  padding-block: clamp(1.5rem, 4vh, 3.5rem) clamp(1rem, 2vh, 2rem);
+}
+
+.portada-mensaje {
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.6rem);
+}
+
+.portada h1 {
+  max-width: 15.5ch;
+}
+
+.portada .bajada {
+  text-wrap: balance;
+  max-width: 44ch;
+}
+
+/* ----------------------- RETRATO -----------------------
+   Va como un «detalle» de plano: el círculo que amplía un punto del dibujo. */
+
+.detalle {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: clamp(13rem, 21vw, 17.5rem);
+}
+
+.detalle-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.detalle-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* El anillo graduado gira despacio alrededor del retrato. */
+.detalle-foto::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--plano-linea) 0 0.7deg, transparent 0.7deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 8px));
+  animation: girar var(--giro-anillo) linear infinite;
+}
+
+.detalle-foto::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--plano-acento);
+  border-radius: 50%;
+}
+
+.detalle figcaption {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.6rem;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-ui);
+  letter-spacing: var(--tracking-rotulo);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--plano-tenue);
+}
+
+/* Cada credencial son dos partes: si no cabe entera, se corta entre ellas. */
+.detalle figcaption b {
+  display: inline-block;
+  font-weight: inherit;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ----------------------- EL CAMIÓN (camion.js) ----------------------- */
+
+.camion {
+  fill: var(--plano);
+  stroke: var(--plano-trazo);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.camion-cuerpo {
+  fill: var(--plano-trazo);
+}
+
+.camion-vidrio {
+  fill: var(--plano);
+  stroke: none;
+}
+
+.camion-js {
+  fill: none;
+  stroke: var(--plano);
+  stroke-width: 2;
+}
+
+/* ----------------------- ENTRADA -----------------------
+   Con CSS y no con el módulo: empieza con el primer pintado. */
+
+.con-js .portada .palabra > span {
+  animation: palabra-sube var(--lento) var(--curva-salida) both;
+  animation-delay: calc(80ms + var(--p) * 50ms);
+}
+
+.con-js .portada [data-titular]:not(.visto) .palabra > span {
+  transform: none;
+}
+
+.con-js .portada :is(.bajada, .acciones) {
+  animation: portada-sube var(--lento) var(--curva-salida) var(--medio) both;
+}
+
+.con-js .portada .acciones {
+  animation-delay: calc(var(--medio) + var(--escalonado));
+}
+
+.con-js .detalle {
+  animation: portada-aparece var(--lento) var(--curva-salida) var(--rapido) both;
+}
+
+@keyframes palabra-sube {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes portada-sube {
+  from {
+    opacity: 0.01;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes portada-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}
+
+/* ----------------------- PANTALLAS ----------------------- */
+
+@media (min-width: 992px) and (max-height: 820px) {
+  .portada h1 {
+    font-size: clamp(2.5rem, 6.4vh + 0.6rem, 3.75rem);
+  }
+}
+
+@media (min-width: 1700px) {
+  .portada {
+    --cuadricula: 34px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .portada {
+    min-height: calc(100svh - var(--barra-movil-h) - 2rem);
+  }
+
+  .portada-texto {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.4rem;
+    padding-block: 1.75rem 0.5rem;
+    text-align: center;
+  }
+
+  .portada-mensaje {
+    justify-items: center;
+  }
+
+  .portada .acciones {
+    justify-content: center;
+  }
+}
+
+/* Los dos botones en una fila, sin el icono: el primero toma lo que mide su
+   texto, que a 360 px no cabe en la mitad. */
+@media (max-width: 720px) {
+  .portada .acciones {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) 1fr;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .portada .btn {
+    padding-inline: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .portada .btn .icono {
+    display: none;
+  }
+}

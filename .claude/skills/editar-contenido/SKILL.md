@@ -5,75 +5,58 @@ description: Cambiar textos, datos, tarjetas, imágenes o datos de contacto del 
 
 # Editar el contenido
 
-Casi todo lo que se pide a diario es esto, y casi siempre es **un archivo de
-`src/data/`**. Si te encuentras editando algo en `src/components/`, párate: o
-es un cambio de presentación (y entonces sí va ahí) o te has equivocado de
-archivo.
+Casi todo es **un archivo de `src/data/`**. En `src/componentes/` se toca cómo se
+ve, no lo que dice.
 
-## Dónde vive cada cosa
-
-| Lo que quieren cambiar | Archivo |
+| Lo que quieren cambiar | Archivo de `src/data/` |
 |---|---|
-| Nombre, lema, logo, armazón, redes, descargas | `src/data/site.js` |
-| Portada: antetítulo, bajada, botones, cifras | `src/data/hero.js` |
-| Correo, WhatsApp, teléfono, dirección, motivos | `src/data/contacto.js` |
-| El texto de una sección de prosa | `src/data/<seccion>.js` → `cuerpo` |
-| Una tarjeta (servicio, proyecto, persona) | `src/data/<seccion>.js` → `items` |
-| Título o bajada de una sección | `src/data/<seccion>.js` → `titulo` / `subtitulo` |
-| El orden de las secciones o su etiqueta en el menú | `src/site-map.js` |
+| Menú, pie, redes, imagen al compartir | `site.js` |
+| Portada: titular, bajada, botones | `portada.js` |
+| Un año del puente | `trayectoria.js` |
+| «En qué trabajo» | `trabajo.js` |
+| Un proyecto y su ficha | `proyectos.js` |
+| Motivos, horas y anticipación de la agenda | `agenda.js` |
+| Contacto | `contacto.js` |
+| Política de privacidad (la de los tres sitios) | `privacidad.js` |
+| Rubros, estilos y paletas del configurador | `configurador.js` |
 
-Si no encuentras un texto:
+Si no encuentras un texto: `grep -rn "el texto" src/`.
 
-```bash
-grep -rn "el texto que buscas" src/
-```
+## Al escribir
 
-## Reglas al escribir contenido
+- **La skill `pulido-web` manda en los textos.** Lo que más pesa: una frase se
+  queda solo si cambia lo que alguien hace o entiende.
+- **La bajada es una línea**, y si el título ya lo dijo, no va.
+- **Fichas de la misma rejilla, de largo parecido.**
+- **Ningún dato inventado.** Si falta una cifra o una fecha, se pregunta o se
+  deja fuera.
+- **Los iconos** se nombran como en `src/nucleo/iconos.js`. Uno nuevo se agrega
+  en el hub y se lleva con `npm run nucleo`.
+- **El correo y el teléfono** se repiten en `src/data/` y en los otros dos sitios:
+  `grep -rn` en los tres antes de cambiarlos. En el currículum, además,
+  `npm run pdf`.
 
-- **HTML permitido en `cuerpo`**, y solo ahí. Los `<ul>` van dentro de
-  `<div class="prosa">` para que salgan las viñetas ▹; sin esa clase el
-  marcador no aparece (es lo correcto en menús, no en texto).
-- **`alt` que describa lo que se ve.** Es para quien no puede ver la imagen,
-  no para meter palabras clave. `alt="oficina"` no ayuda a nadie.
-- **Iconos con prefijo de Font Awesome 6:** `fa-solid fa-house`. Con el
-  prefijo de la 5 (`fas fa-home`) sale un cuadrado vacío.
-- **Textos de tarjetas de largo parecido.** Con uno de tres líneas y otro de
-  diez la rejilla se ve descuadrada.
-- **Ningún dato inventado.** Si el usuario pide «pon algo» para una cifra o
-  una dirección, pregunta o déjalo fuera. Un número falso en el sitio de una
-  empresa es un problema real, no un placeholder.
+## Lo que tiene truco
 
-## Añadir una imagen
-
-1. A `assets/img/`, en **WebP** y con nombre en minúsculas sin espacios.
-   Si viene pesada, ver skill `optimizar-imagenes`.
-2. Referenciarla desde el archivo de datos: `assets/img/nombre.webp`.
-3. `npm run check` — confirma que la ruta existe de verdad.
-
-No hace falta tocar `copy-assets.js`: `assets/img` ya está declarada.
-
-## Quitar contenido
-
-- **Una tarjeta:** borra su objeto de `items`.
-- **Una sección entera:** su fila de `src/site-map.js` y su archivo de datos.
-  El menú, el scroll-spy y el pie se ajustan solos.
-- **El botón de WhatsApp:** deja `contacto.whatsapp` en cadena vacía. El botón
-  desaparece solo.
+- **Al empezar un año**, `trayectoria.js` lleva una fila nueva: el puente gana
+  un tramo solo.
+- **Un proyecto** va en dos listas (esta y la del currículum) y sus cifras se
+  comprueban en su repositorio. Al hacerlo se actualiza `medido`. Con ficha,
+  necesita sus tres capturas (skill `optimizar-imagenes`) y su imagen para
+  compartir, que hace `npm run redes`; después, `npm run build`.
+- **Un motivo de la agenda** (`iso`, `web`, `empleo`) lo enlazan los otros dos
+  sitios con `?motivo=`: su `id` no cambia.
+- **Los feriados** se calculan en `src/agenda/feriados.js`; no hay una lista que
+  actualizar cada año, salvo que cambie la ley.
+- **Si un formulario pide un dato nuevo**, cambia también la política de
+  privacidad.
 
 ## Comprobar
 
 ```bash
 npm run check
-npm run dev        # para ver el cambio mientras lo haces
+npm run dev
 ```
 
-Antes de publicar, `npm run preview` (no `dev`): es el único modo que
-reproduce las rutas de producción.
-
-Y si el cambio afecta a cómo se ve, pídele la pasada visual al usuario. Tú
-puedes afirmar que compila y que las rutas existen, no que se ve bien.
-
-## Después
-
-Un cambio de texto no es un hito. Una tanda de contenido nuevo que cambia lo
-que el sitio cuenta, sí: skill `registrar-hito`.
+Si cambió la portada, `npm run redes -- --todas`: la imagen para compartir lleva
+el titular.

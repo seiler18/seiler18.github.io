@@ -1,0 +1,412 @@
+/* ============================================================
+   ARMAZÓN — cabecera, barra del celular y pie
+   (núcleo común: ver tokens.css)
+   ============================================================ */
+
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-barra);
+  height: var(--cabecera-h);
+  color: var(--texto-fuerte);
+  background: var(--barra-fondo);
+  border-bottom: 1px solid var(--linea);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color var(--medio) var(--curva-suave),
+    border-color var(--medio) var(--curva-suave),
+    color var(--medio) var(--curva-suave);
+}
+
+/* Sobre la portada azul la cabecera toma su color. Transparente se vería casi
+   igual, pero los revisores de contraste la miden contra el blanco de la página.
+   `sobre-plano` la pone navegacion.js; sin JavaScript se queda con su fondo. */
+.cabecera.sobre-plano {
+  --texto-fuerte: var(--plano-texto);
+  --marca-tinta: var(--plano-texto);
+  --marca-acento: var(--plano-acento);
+  --acento-vivo: var(--plano-acento);
+  --lavado-fuerte: color-mix(in srgb, var(--plano-linea) 26%, transparent);
+  background: var(--plano);
+  border-color: transparent;
+  backdrop-filter: none;
+}
+
+.cabecera.sobre-plano.con-fondo {
+  border-color: var(--plano-raya);
+}
+
+/* Lo de dentro cambia de color al mismo paso que el fondo: si salta antes, el
+   logo desaparece un instante al cruzar de la zona azul a la blanca. */
+.cabecera :is(.btn-icono, .marca svg *) {
+  transition:
+    color var(--medio) var(--curva-suave),
+    fill var(--medio) var(--curva-suave),
+    stroke var(--medio) var(--curva-suave),
+    background-color var(--rapido) var(--curva-suave);
+}
+
+.cabecera-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: var(--toque-min);
+  margin-right: auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca svg {
+  width: 40px;
+  height: 40px;
+}
+
+.marca-nombre {
+  display: grid;
+  font-weight: 680;
+  font-stretch: 110%;
+  font-size: var(--txt-t4);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.marca-nombre small {
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-micro);
+  font-weight: 400;
+  letter-spacing: var(--tracking-rotulo);
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.menu ul {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.menu a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--toque-min);
+  padding-inline: 0.8rem;
+  font-size: var(--txt-ui);
+  font-weight: 560;
+  font-stretch: 98%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu a .icono,
+.menu .corto {
+  display: none;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.8rem 0.45rem;
+  height: 2px;
+  background: var(--acento-vivo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--medio) var(--curva-salida);
+}
+
+.menu a[aria-current]::after {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .menu a:hover::after {
+    transform: none;
+  }
+}
+
+.cabecera .btn {
+  padding-block: 0.55rem;
+  white-space: nowrap;
+}
+
+.tema-boton .sol,
+:root[data-tema='oscuro'] .tema-boton .luna {
+  display: none;
+}
+
+:root[data-tema='oscuro'] .tema-boton .sol {
+  display: block;
+}
+
+@media (min-width: 992px) and (max-width: 1140px) {
+  .marca-nombre small {
+    display: none;
+  }
+
+  .menu a {
+    padding-inline: 0.6rem;
+  }
+}
+
+/* ----------------------- CELULAR Y TABLETA -----------------------
+   El menú baja a una barra al alcance del pulgar. */
+
+@media (max-width: 991.98px) {
+  :root {
+    --cabecera-h: 60px;
+  }
+
+  body {
+    padding-bottom: calc(var(--barra-movil-h) + env(safe-area-inset-bottom));
+  }
+
+  .cabecera .btn--linea,
+  .cabecera .btn--primario {
+    display: none;
+  }
+
+  /* `backdrop-filter` crea un bloque contenedor para lo `fixed`: el menú
+     quedaría pegado a la cabecera en vez de al borde de abajo. */
+  .cabecera:not(.sobre-plano) {
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-barra);
+    padding-bottom: env(safe-area-inset-bottom);
+    color: var(--texto-tenue);
+    background: var(--bg);
+    border-top: 1px solid var(--linea);
+  }
+
+  /* La barra es de la página, no de la portada azul que tenga detrás. */
+  .cabecera.sobre-plano .menu {
+    --texto-fuerte: var(--tinta-pagina);
+    --acento-vivo: var(--marca-raiz);
+  }
+
+  .menu ul {
+    justify-content: center;
+    gap: 0;
+  }
+
+  .menu li {
+    flex: 1 1 0;
+    max-width: 7rem;
+  }
+
+  .menu a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 100%;
+    height: var(--barra-movil-h);
+    padding: 0;
+    font-size: var(--txt-barra);
+    font-stretch: 90%;
+    line-height: 1.1;
+  }
+
+  .menu a .icono {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .menu :is(.largo, .solo-ancho) {
+    display: none;
+  }
+
+  .menu .corto {
+    display: inline;
+  }
+
+  .menu a::after {
+    inset: -1px 22% auto;
+  }
+
+  .menu a[aria-current] {
+    color: var(--texto-fuerte);
+  }
+}
+
+/* ----------------------- PIE: EL CAJETÍN -----------------------
+   El recuadro de datos que llevan los planos en la esquina: qué obra es, qué
+   lámina, quién, dónde y cuándo se actualizó. */
+
+.pie {
+  position: relative;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.75rem;
+  font-size: var(--txt-ui);
+}
+
+.cajetin {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  border: 1px solid var(--linea-fuerte);
+}
+
+.cajetin > :is(div, nav) {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.cajetin > :is(div, nav) + :is(div, nav) {
+  border-left: 1px solid var(--linea-fuerte);
+}
+
+.cajetin h2 {
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-micro);
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: var(--tracking-rotulo);
+  color: var(--texto-tenue);
+}
+
+.cajetin-firma {
+  font-size: var(--txt-t2);
+  font-stretch: var(--ancho-titular);
+  font-weight: 680;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-titular);
+}
+
+.cajetin ul {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.cajetin a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+  color: var(--plano-texto);
+  text-decoration: none;
+}
+
+.cajetin a[aria-current] {
+  color: var(--plano-acento);
+}
+
+@media (hover: hover) {
+  .cajetin a:not(.btn):hover {
+    text-decoration: underline;
+  }
+}
+
+@media (pointer: coarse) {
+  .cajetin a:not(.btn) {
+    min-height: var(--toque-min);
+  }
+}
+
+.cajetin-datos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.cajetin > .cajetin-datos {
+  padding: 0;
+  gap: 0;
+  border-left: 0;
+}
+
+.cajetin-datos > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem clamp(1rem, 2vw, 1.4rem);
+  border-right: 1px solid var(--linea);
+}
+
+.cajetin-datos > div:last-child {
+  border-right: 0;
+}
+
+.cajetin-datos dt,
+.cajetin-datos dd {
+  font-family: var(--fuente-rotulo);
+  letter-spacing: var(--tracking-rotulo);
+}
+
+.cajetin-datos dt {
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
+  font-size: var(--txt-menudo);
+  color: var(--texto-tenue);
+}
+
+.pie-legal p + p {
+  margin-top: 0;
+}
+
+.pie-descargo {
+  max-width: 92ch;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--txt-menudo);
+  color: var(--texto-tenue);
+}
+
+@media (max-width: 820px) {
+  .cajetin {
+    grid-template-columns: 1fr;
+  }
+
+  .cajetin > :is(div, nav) {
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* La lista va al centro y sus renglones, alineados entre sí. */
+  .cajetin ul {
+    text-align: left;
+  }
+
+  .cajetin .acciones,
+  .cajetin .btn {
+    width: 100%;
+  }
+
+  .cajetin > :is(div, nav) + :is(div, nav) {
+    border-left: 0;
+    border-top: 1px solid var(--linea-fuerte);
+  }
+
+  .cajetin-datos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cajetin-datos > div {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .cajetin-datos > div:nth-child(even) {
+    border-right: 0;
+  }
+}

@@ -1,0 +1,242 @@
+/* ============================================================
+   AGENDA
+   ============================================================ */
+
+.agenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.agenda-form {
+  --hueco: 1rem;
+}
+
+.agenda-cuando {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.agenda-datos {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.agenda legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+.opciones {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.opciones--motivo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.opciones--hora {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.opciones--dia,
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.opciones--dia[hidden] {
+  display: none;
+}
+
+/* Seis renglones siempre: al pasar de mes el formulario no cambia de alto. */
+.opciones--dia {
+  grid-auto-rows: 2.2rem;
+  min-height: calc(2.2rem * 6 + 1rem);
+}
+
+.semana {
+  margin-bottom: 0.2rem;
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+.mes-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.mes-barra strong {
+  font-size: var(--txt-ui);
+}
+
+/* Sin JavaScript no hay calendario: queda el campo de fecha del navegador. */
+@media (scripting: none) {
+  .mes-barra,
+  .semana {
+    display: none;
+  }
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+}
+
+/* El radio cubre su ficha, transparente: así el foco, el toque y el aviso del
+   navegador caen donde se ve. */
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcion span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.35rem;
+  padding: 0.3rem;
+  font-size: var(--txt-ui);
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-fuerte);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-sm);
+  transition:
+    background-color var(--rapido) var(--curva-suave),
+    border-color var(--rapido) var(--curva-suave),
+    color var(--rapido) var(--curva-suave);
+}
+
+.opciones:not(.opciones--dia) .opcion span {
+  min-height: var(--toque-min);
+}
+
+.opcion .icono {
+  color: var(--acento);
+}
+
+.opcion input:checked + span {
+  color: #fff;
+  background: var(--primario);
+  border-color: var(--primario);
+}
+
+.opcion input:checked + span .icono {
+  color: inherit;
+}
+
+.opcion input:focus-visible + span {
+  outline: 3px solid var(--acento-vivo);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .opcion input:not(:checked):hover + span {
+    background: var(--lavado-acento);
+    border-color: var(--acento-vivo);
+  }
+}
+
+.opciones--dia .no {
+  display: grid;
+  place-items: center;
+  font-size: var(--txt-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-tenue);
+}
+
+.agenda-puntos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: var(--radio);
+}
+
+.agenda-puntos ol {
+  display: grid;
+  gap: 1.25rem;
+  counter-reset: punto;
+}
+
+.agenda-puntos ol[hidden] {
+  display: none;
+}
+
+.agenda-puntos li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  line-height: 1.45;
+  text-wrap: pretty;
+  counter-increment: punto;
+}
+
+.agenda-puntos li::before {
+  content: counter(punto);
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  font-family: var(--fuente-rotulo);
+  color: var(--plano-acento);
+  border: 1px solid var(--plano-linea);
+  border-radius: 50%;
+}
+
+@media (max-width: 991.98px) {
+  .agenda {
+    grid-template-columns: 1fr;
+    max-width: 40rem;
+  }
+
+  .agenda-puntos {
+    gap: 1rem;
+  }
+
+  .agenda-puntos ol {
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .agenda-cuando {
+    grid-template-columns: 1fr;
+  }
+
+  .opciones--dia {
+    grid-auto-rows: var(--toque-min);
+    min-height: 0;
+  }
+
+  .opciones--dia .opcion span {
+    min-height: 0;
+  }
+
+  .opciones--motivo .opcion span {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-block: 0.55rem;
+    font-size: var(--txt-micro);
+  }
+}

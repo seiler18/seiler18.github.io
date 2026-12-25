@@ -1,0 +1,265 @@
+/* ============================================================
+   PROYECTOS — lista y vista previa
+   ============================================================ */
+
+.obras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.obras-lista {
+  border-top: 1px solid var(--linea);
+}
+
+.obras-lista li {
+  border-bottom: 1px solid var(--linea);
+}
+
+.obra {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--texto);
+  text-decoration: none;
+  transition: background-color var(--medio) var(--curva-suave);
+}
+
+/* La marca del costado: una sola, en la fila que manda en la vista previa. */
+.obra::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto -1px 0;
+  width: 3px;
+  background: var(--acento-vivo);
+  transform: scaleY(0);
+  transition: transform var(--medio) var(--curva-salida);
+}
+
+.obra-mini {
+  display: none;
+}
+
+.obra-icono {
+  width: var(--icono-grande);
+  height: var(--icono-grande);
+  color: var(--texto-tenue);
+  transition: color var(--medio) var(--curva-suave);
+}
+
+.obra-texto {
+  display: grid;
+  line-height: 1.3;
+}
+
+.obra-texto strong {
+  font-size: var(--txt-t4);
+  font-stretch: 108%;
+}
+
+.obra-texto span {
+  font-size: var(--txt-menudo);
+  color: var(--texto-tenue);
+}
+
+.obra-flecha {
+  color: var(--acento);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity var(--medio) var(--curva-suave),
+    transform var(--medio) var(--curva-salida);
+}
+
+@media (min-width: 992px) {
+  .obra.activa {
+    background: var(--lavado-acento);
+  }
+
+  .obra.activa::before,
+  .obra.activa .obra-flecha {
+    opacity: 1;
+    transform: none;
+  }
+
+  .obra.activa .obra-icono {
+    color: var(--acento);
+  }
+}
+
+/* ----------------------- VISTA PREVIA ----------------------- */
+
+.obras-vista {
+  display: grid;
+}
+
+.vista {
+  grid-area: 1 / 1;
+  display: none;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.vista:is(.activa, .previa) {
+  display: grid;
+}
+
+/* Cargando: ocupa su sitio sin verse, para que el navegador pida la imagen. */
+.vista.lista:not(.activa, .previa) {
+  display: grid;
+  visibility: hidden;
+}
+
+.vista.previa > :not(.vista-marco) {
+  visibility: hidden;
+}
+
+.vista.activa {
+  z-index: 1;
+}
+
+.vista-marco {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.vista-marco > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* De plano a obra: una línea barre el marco y deja la captura detrás. */
+.vista-marco::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  height: 100%;
+  background: var(--plano-acento);
+  box-shadow: 0 0 22px 5px color-mix(in srgb, var(--plano-acento) 55%, transparent);
+  opacity: 0;
+}
+
+.con-js .vista.activa .vista-marco > * {
+  animation: descubrir-obra var(--lento) var(--curva-diapo) both;
+}
+
+.con-js .vista.activa .vista-marco::after {
+  animation: barrer var(--lento) var(--curva-diapo) both;
+}
+
+.con-js .vista.activa > :not(.vista-marco) {
+  animation: portada-sube var(--lento) var(--curva-salida) var(--rapido) backwards;
+}
+
+@keyframes descubrir-obra {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes barrer {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.vista p {
+  min-height: 3em;
+  font-size: var(--txt-ui);
+  line-height: 1.5;
+}
+
+@media (max-width: 991.98px) {
+  .obras {
+    grid-template-columns: 1fr;
+  }
+
+  .obras-vista,
+  .obra-icono {
+    display: none;
+  }
+
+  .obra {
+    gap: 0.9rem;
+    padding: 0.7rem 0;
+  }
+
+  .obra-mini {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-sm);
+  }
+
+  .obra-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .obra-mini .icono {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--plano-acento);
+  }
+
+  .obra-flecha {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 991.98px) {
+  .obras-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+
+/* Ventana baja: las filas se aprietan antes de obligar a bajar. */
+@media (min-width: 992px) and (max-height: 860px) {
+  .obra {
+    min-height: 2.75rem;
+    padding-block: 0.2rem;
+  }
+
+  .obra-texto strong {
+    font-size: var(--txt-ui);
+  }
+
+  .obra-texto span {
+    font-size: var(--txt-micro);
+  }
+
+  .vista-marco {
+    aspect-ratio: 16 / 9;
+  }
+}

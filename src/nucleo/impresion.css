@@ -1,0 +1,102 @@
+/* ============================================================
+   IMPRESIÓN (núcleo común: ver tokens.css)
+
+   En papel, una sección detrás de otra y todo a la vista. Las diapositivas, la
+   barra lateral del currículum y el tema oscuro son solo de pantalla: el
+   primero y la segunda se importan con `screen` en index.css, y el tercero está
+   dentro de `@media screen` en tokens.css.
+   ============================================================ */
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  /* El plano se invierte: tinta sobre blanco. */
+  :root {
+    --plano: var(--bg);
+    --plano-2: var(--bg);
+    --plano-hondo: var(--bg-2);
+    --plano-texto: var(--texto-fuerte);
+    --plano-tenue: var(--texto-tenue);
+    --plano-linea: var(--linea-fuerte);
+    --plano-trazo: var(--texto-fuerte);
+    --plano-acento: var(--acento);
+    --plano-calido: var(--aviso);
+    --aire: 1.5rem;
+    --cabecera-h: 0px;
+    --txt-t1: 2.1rem;
+    --txt-t2: 1.6rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .con-js [data-anim],
+  .con-js [data-titular] .palabra > span,
+  .con-js [data-dibujo] :is(.eje, .hito) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .con-js [data-dibujo] .t {
+    stroke-dashoffset: 0 !important;
+  }
+
+  /* Lo que solo sirve para pulsar, y el cajetín del pie: sus datos ya están en
+     la sección de contacto y se llevaba una hoja entera. */
+  :is(.saltar, .menu, .regla, .lateral, .lateral-boton, .acciones, .btn, .filtro, .cajetin, form, dialog),
+  .cabecera button,
+  .cabecera .idioma {
+    display: none !important;
+  }
+
+  .cabecera {
+    position: static;
+    height: auto;
+    background: none;
+    border: 0;
+  }
+
+  .portada {
+    display: block;
+    min-height: 0;
+    padding-block: 1rem;
+  }
+
+  .portada-texto {
+    margin-block: 0;
+  }
+
+  /* Sin los fondos, la máscara del anillo tapaba el retrato. */
+  .detalle-foto::before {
+    content: none;
+  }
+
+  body,
+  .pie {
+    padding-block: 0;
+  }
+
+  .pie-legal {
+    margin-top: 0.5rem;
+    padding-block: 0;
+  }
+
+  details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  :is(h1, h2, h3, .rotulo, .encabezado) {
+    break-after: avoid;
+  }
+
+  :is(li, tr, figure, dl, .encabezado) {
+    break-inside: avoid;
+  }
+}

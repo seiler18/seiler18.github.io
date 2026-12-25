@@ -1,0 +1,1456 @@
+/* ============================================================
+   CONFIGURADOR — banco de trabajo: pasos a la izquierda, maqueta a la derecha
+   ============================================================ */
+
+/* Las letras de la maqueta: el navegador solo baja las que se llegan a ver. */
+@font-face {
+  font-family: 'Maqueta Raleway';
+  src: url('/configurador/fuentes/raleway-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Raleway';
+  src: url('/configurador/fuentes/raleway-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Raleway';
+  src: url('/configurador/fuentes/raleway-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Montserrat';
+  src: url('/configurador/fuentes/montserrat-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Open Sans';
+  src: url('/configurador/fuentes/open-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Open Sans';
+  src: url('/configurador/fuentes/open-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Playfair';
+  src: url('/configurador/fuentes/playfair-display-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Lato';
+  src: url('/configurador/fuentes/lato-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Lato';
+  src: url('/configurador/fuentes/lato-700.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Grotesk';
+  src: url('/configurador/fuentes/space-grotesk-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Inter';
+  src: url('/configurador/fuentes/inter-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Inter';
+  src: url('/configurador/fuentes/inter-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Bitter';
+  src: url('/configurador/fuentes/bitter-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Source';
+  src: url('/configurador/fuentes/source-sans-3-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Maqueta Source';
+  src: url('/configurador/fuentes/source-sans-3-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Registrados como color para que cambiar de paleta sea una transición,
+   también en degradados y mezclas. */
+@property --p-bg { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-bg2 { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-surface { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-primario { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-claro { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-acento { syntax: '<color>'; inherits: true; initial-value: #000; }
+@property --p-texto { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --p-tenue { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --p-fuerte { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --p-borde { syntax: '<color>'; inherits: true; initial-value: #000; }
+
+/* ----------------------- BANCO ----------------------- */
+
+.conf-cabeza {
+  padding-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.conf-cabeza .migas {
+  margin-bottom: 0.75rem;
+}
+
+.conf-cabeza h1 {
+  max-width: 30ch;
+}
+
+.conf-cabeza .bajada {
+  text-wrap: balance;
+}
+
+.conf-banco {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.conf-vista {
+  position: sticky;
+  top: calc(var(--cabecera-h) + 1rem);
+  height: clamp(28rem, 100dvh - var(--cabecera-h) - 2rem, 46rem);
+}
+
+.conf-form {
+  --hueco: 1.25rem;
+  /* Un correo largo en la respuesta no puede ensanchar la columna: se cortaba. */
+  grid-template-columns: minmax(0, 1fr);
+  scroll-margin-top: calc(var(--cabecera-h) + 1rem);
+  overflow: clip;
+  box-shadow: var(--sombra-suave);
+}
+
+.conf-paso {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.conf-paso[hidden] {
+  display: none;
+}
+
+.conf-paso h2 {
+  font-size: var(--txt-t3);
+  text-align: center;
+}
+
+.conf-paso h2:focus {
+  outline: none;
+}
+
+.conf-paso h2:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--acento-vivo);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.conf-paso fieldset {
+  min-width: 0;
+}
+
+.conf-paso legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+/* Sin esto se ve el formulario entero un instante antes de quedar en un paso.
+   Si el módulo no llega, los demás pasos aparecen solos. */
+@media (scripting: enabled) {
+  [data-configurador]:not([data-pasos]) .conf-paso ~ .conf-paso {
+    --espera-respaldo: 5s;
+    height: 0;
+    overflow: hidden;
+    content-visibility: hidden;
+    animation: conf-respaldo 0s var(--espera-respaldo) forwards;
+  }
+
+  [data-configurador]:not([data-pasos]) .conf-regla {
+    visibility: hidden;
+  }
+}
+
+@keyframes conf-respaldo {
+  to {
+    height: auto;
+    content-visibility: visible;
+  }
+}
+
+/* ----------------------- LA REGLA DE PASOS ----------------------- */
+
+.conf-regla {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+}
+
+/* La graduación fina de atrás y, encima, lo recorrido. */
+.conf-regla ol {
+  --tramo: 10%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+}
+
+.conf-regla ol::before,
+.conf-regla ol::after {
+  content: '';
+  position: absolute;
+  inset: auto var(--tramo) 0;
+}
+
+.conf-regla ol::before {
+  height: 7px;
+  background:
+    repeating-linear-gradient(90deg, var(--linea-fuerte) 0 1px, transparent 1px 8px) bottom / 100% 6px no-repeat,
+    linear-gradient(var(--linea-fuerte), var(--linea-fuerte)) bottom / 100% 1px no-repeat;
+}
+
+.conf-regla ol::after {
+  height: 2px;
+  background: var(--acento-vivo);
+  transform: scaleX(var(--avance-pasos, 0));
+  transform-origin: left;
+  transition: transform var(--lento) var(--curva-salida);
+}
+
+.conf-regla li {
+  display: grid;
+}
+
+.conf-regla button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  font-size: var(--txt-ui);
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-tenue);
+  background: none;
+  border: 0;
+}
+
+.conf-regla button::after {
+  content: '';
+  width: 2px;
+  height: 1.1rem;
+  background: var(--linea-fuerte);
+  transform: scaleY(0.6);
+  transform-origin: bottom;
+  transition: transform var(--medio) var(--curva-salida);
+}
+
+.conf-regla button[data-hecho] {
+  color: var(--acento);
+}
+
+.conf-regla button[data-hecho]::after {
+  background: var(--acento-vivo);
+}
+
+.conf-regla button[aria-current] {
+  font-size: var(--txt-t4);
+  color: var(--texto-fuerte);
+}
+
+.conf-regla button[aria-current]::after {
+  background: var(--acento-vivo);
+  transform: scaleX(2);
+}
+
+@media (hover: hover) {
+  .conf-regla button:hover {
+    color: var(--texto-fuerte);
+  }
+
+  .conf-regla button:hover::after {
+    transform: scaleY(0.9);
+  }
+
+  .conf-regla button[aria-current]:hover::after {
+    transform: scaleX(2);
+  }
+}
+
+.conf-regla p {
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+@media (scripting: none) {
+  .conf-regla,
+  .conf-vista {
+    display: none;
+  }
+
+  .conf-banco {
+    grid-template-columns: minmax(0, 40rem);
+    justify-content: center;
+  }
+
+  .conf-paso + .conf-paso {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+  }
+}
+
+/* ----------------------- CAMPOS ----------------------- */
+
+.conf-obligatorio {
+  color: var(--acento);
+}
+
+.conf-ayuda,
+.conf-error {
+  font-size: var(--txt-micro);
+  line-height: 1.4;
+  color: var(--texto-tenue);
+}
+
+.conf-error {
+  color: var(--error);
+}
+
+.campo .conf-ayuda + .conf-error,
+.campo p + p {
+  margin-top: 0;
+}
+
+.conf-casillas,
+.conf-armazones,
+.conf-paletas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.conf-casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--rapido) var(--curva-suave),
+    background-color var(--rapido) var(--curva-suave);
+}
+
+.conf-casilla input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--primario);
+}
+
+.conf-casilla span {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.conf-casilla strong {
+  font-size: var(--txt-menudo);
+  line-height: 1.3;
+}
+
+.conf-casilla small,
+.conf-tarjeta small {
+  font-size: var(--txt-micro);
+  line-height: 1.3;
+  color: var(--texto-tenue);
+}
+
+.conf-casilla:has(:checked) {
+  background: var(--lavado);
+  border-color: var(--primario);
+}
+
+.conf-casilla:has(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--linea);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .conf-casilla:not(:has(:disabled)):hover {
+    border-color: var(--acento-vivo);
+  }
+}
+
+.conf-apretada {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.conf-apretada[hidden] {
+  display: none;
+}
+
+.conf-apretada p + * {
+  margin: 0;
+}
+
+/* ----------------------- ELEGIR CON LA VISTA ----------------------- */
+
+.conf-elegible {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+.conf-elegible input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.conf-tarjeta {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.5rem 0.5rem 0.65rem;
+  text-align: center;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  transition:
+    border-color var(--rapido) var(--curva-suave),
+    background-color var(--rapido) var(--curva-suave),
+    box-shadow var(--rapido) var(--curva-suave),
+    transform var(--medio) var(--curva-salida);
+}
+
+.conf-tarjeta strong {
+  font-size: var(--txt-menudo);
+  line-height: 1.3;
+}
+
+.conf-elegible input:checked + .conf-tarjeta {
+  background: var(--lavado);
+  border-color: var(--primario);
+  box-shadow: 0 0 0 1px var(--primario);
+}
+
+.conf-elegible input:focus-visible + .conf-tarjeta {
+  outline: 3px solid var(--acento-vivo);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .conf-elegible:hover .conf-tarjeta {
+    border-color: var(--acento-vivo);
+    transform: translateY(-2px);
+  }
+}
+
+.conf-croquis {
+  width: 100%;
+  max-width: 8.5rem;
+  margin-bottom: 0.25rem;
+  fill: none;
+  stroke: var(--linea-fuerte);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.conf-elegible input:checked + .conf-tarjeta .conf-croquis {
+  stroke: var(--acento);
+}
+
+/* Portada en miniatura: barra, titular, bajada y los dos botones. */
+.conf-mini {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, 1.6rem) minmax(0, 1fr);
+  grid-template-rows: 0.8rem 0.4rem 0.25rem 0.6rem;
+  align-content: start;
+  gap: 0.35rem 0.3rem;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.65rem;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 15% 30%, color-mix(in srgb, var(--c-primario) 30%, transparent), transparent 70%),
+    var(--c-bg);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-sm);
+}
+
+.conf-mini > * {
+  border-radius: 1rem;
+}
+
+.conf-mini i {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  width: 100%;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 0.6rem 50%, var(--c-acento) 0.2rem, transparent 0.23rem),
+    linear-gradient(var(--c-tenue), var(--c-tenue)) right 0.5rem center / 2.2rem 2px no-repeat,
+    var(--c-surface);
+}
+
+.conf-mini b {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 4.5rem;
+  background: var(--c-fuerte);
+}
+
+.conf-mini s {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 6rem;
+  background: var(--c-tenue);
+}
+
+.conf-mini u {
+  grid-column: 2;
+  background: var(--c-primario);
+}
+
+.conf-mini em {
+  border: 1px solid var(--c-acento);
+}
+
+.conf-letras {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.conf-letra .conf-tarjeta {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 0.6rem;
+}
+
+.conf-muestra {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--muestra), var(--fuente);
+  font-size: var(--txt-t3);
+  font-weight: var(--peso);
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--texto-fuerte);
+}
+
+.conf-letra .conf-tarjeta > :not(.conf-muestra) {
+  display: inline;
+}
+
+/* ----------------------- ACCIONES ----------------------- */
+
+.conf-legal {
+  font-size: var(--txt-micro);
+  text-align: center;
+  color: var(--texto-tenue);
+}
+
+.conf-acciones {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 0.75rem;
+}
+
+.conf-acciones .btn:is([data-siguiente], [type='submit']) {
+  grid-column: 2;
+}
+
+.conf-acciones [data-atras] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Sin «Atrás» (primer paso y sin JavaScript), el principal va a lo ancho. */
+.conf-acciones:has([data-atras][hidden]) .btn:is([data-siguiente], [type='submit']) {
+  grid-column: 1 / -1;
+}
+
+.conf-acciones [data-descargar] {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.conf-acciones [hidden] {
+  display: none;
+}
+
+.conf-form .aviso {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ----------------------- EL NAVEGADOR ----------------------- */
+
+.navegador {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: calc(var(--radio) * 2);
+  box-shadow: var(--sombra);
+}
+
+.navegador-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.navegador-puntos {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.navegador-puntos i {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--linea-fuerte);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.navegador-direccion {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+  background: var(--surface-2);
+  border-radius: 2rem;
+}
+
+.navegador-direccion .icono {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.navegador-direccion span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.navegador-vistas {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.navegador-vistas button {
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  font-size: var(--txt-micro);
+  font-weight: 620;
+  color: var(--texto-tenue);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radio-sm);
+}
+
+.navegador-vistas button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--primario);
+}
+
+@media (pointer: coarse) {
+  .navegador-vistas button {
+    min-height: var(--toque-min);
+  }
+}
+
+.navegador-lienzo {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+  background: var(--surface-2);
+}
+
+/* ----------------------- LA MAQUETA -----------------------
+   Todo en `em` sobre una letra que crece con el ancho de la propia maqueta:
+   es un sitio a escala. Solo usa su paleta, en los dos temas del hub. */
+
+.mq {
+  --mq-letra: clamp(8px, 1.85cqi, 14px);
+  --mq-chico: 0.82em;
+  --mq-medio: 1.08em;
+  --mq-grande: 1.75em;
+  --mq-enorme: 3.1em;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  line-height: 1.5;
+  color: var(--p-texto);
+  background: var(--p-bg);
+  font-family: var(--mq-texto), var(--fuente);
+  transition:
+    --p-bg var(--lento), --p-bg2 var(--lento), --p-surface var(--lento), --p-primario var(--lento), --p-claro var(--lento),
+    --p-acento var(--lento), --p-texto var(--lento), --p-tenue var(--lento), --p-fuerte var(--lento), --p-borde var(--lento);
+}
+
+.mq p {
+  margin: 0;
+}
+
+.mq [hidden] {
+  display: none;
+}
+
+.mq b,
+.mq i {
+  display: block;
+}
+
+.mq-barra,
+.mq-rollo {
+  font-size: var(--mq-letra);
+}
+
+.mq-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  min-width: 0;
+  padding: 1em 1.6em;
+  background: var(--p-bg2);
+  border-bottom: 1px solid var(--p-borde);
+}
+
+.mq-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  font-family: var(--mq-titulos), var(--fuente);
+  font-weight: var(--mq-peso);
+  color: var(--p-fuerte);
+}
+
+.mq-marca > [data-corto] {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mq-mono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  color: #fff;
+  background: var(--p-primario);
+  border-radius: 0.5em;
+}
+
+.mq-menu {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3em 1.2em;
+  max-width: 68%;
+}
+
+.mq-menu > span {
+  font-size: var(--mq-chico);
+  white-space: nowrap;
+  color: var(--p-tenue);
+}
+
+.mq-menu > .activo {
+  color: var(--p-acento);
+}
+
+.mq-hamburguesa {
+  display: none;
+  color: var(--p-fuerte);
+}
+
+.mq .icono {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.mq-rollo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--p-borde) transparent;
+}
+
+/* El foco se dibuja por dentro: fuera lo recorta el marco. */
+.mq-rollo:focus-visible {
+  outline-offset: -3px;
+}
+
+.mq-portada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: 1em;
+  min-height: 68cqb;
+  padding: 3em 2em;
+  text-align: center;
+  background:
+    radial-gradient(55% 70% at 18% 25%, color-mix(in srgb, var(--p-primario) 30%, transparent), transparent 70%),
+    radial-gradient(45% 60% at 85% 70%, color-mix(in srgb, var(--p-acento) 20%, transparent), transparent 70%),
+    var(--p-bg);
+}
+
+.mq-sobre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--mq-chico);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-acento);
+}
+
+.mq-nombre {
+  max-width: 100%;
+  font-family: var(--mq-titulos), var(--fuente);
+  font-size: var(--mq-enorme);
+  font-weight: var(--mq-peso);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--p-fuerte);
+}
+
+.mq-lema {
+  font-size: var(--mq-medio);
+  overflow-wrap: anywhere;
+  color: var(--p-claro);
+}
+
+.mq-bajada {
+  display: -webkit-box;
+  max-width: 34em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--p-tenue);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.mq-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8em;
+  margin-top: 0.5em !important;
+}
+
+.mq-boton {
+  display: inline-block;
+  justify-self: center;
+  padding: 0.55em 1.5em;
+  font-weight: 600;
+  color: #fff;
+  background: var(--p-primario);
+  border: 1px solid var(--p-primario);
+  border-radius: 3em;
+}
+
+.mq-boton--linea {
+  color: var(--p-acento);
+  background: transparent;
+  border-color: var(--p-acento);
+}
+
+.mq-seccion {
+  display: grid;
+  justify-items: center;
+  gap: 1em;
+  padding: 2.8em 2.2em;
+  background: var(--p-bg);
+  border-top: 1px solid var(--p-borde);
+}
+
+.mq-seccion:nth-child(odd) {
+  background: var(--p-bg2);
+}
+
+.mq-titulo {
+  font-family: var(--mq-titulos), var(--fuente);
+  font-size: var(--mq-grande);
+  font-weight: var(--mq-peso);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--p-fuerte);
+}
+
+.mq-cota {
+  width: 4em;
+  height: 3px;
+  margin-bottom: 0.8em;
+  background: linear-gradient(90deg, var(--p-primario), var(--p-acento));
+  border-radius: 3px;
+}
+
+/* Texto que todavía no existe: renglones. */
+.mq-renglones {
+  display: grid;
+  gap: 0.55em;
+  width: 100%;
+}
+
+.mq-renglones i,
+.mq-rejilla b,
+.mq-pregunta b,
+.mq-barrita {
+  height: 0.5em;
+  background: color-mix(in srgb, var(--p-tenue) 28%, transparent);
+  border-radius: 1em;
+}
+
+.mq-renglones i:last-child {
+  width: 62%;
+}
+
+.mq-rejilla b,
+.mq-barrita {
+  width: 60%;
+  height: 0.75em;
+  background: color-mix(in srgb, var(--p-fuerte) 75%, transparent);
+}
+
+.mq-rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1em;
+  width: 100%;
+}
+
+.mq-rejilla--dos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mq-tarjeta,
+.mq-obra,
+.mq-persona {
+  display: grid;
+  align-content: start;
+  gap: 0.8em;
+  padding: 1.3em;
+  background: var(--p-surface);
+  border: 1px solid var(--p-borde);
+  border-radius: 0.8em;
+}
+
+.mq-obra {
+  padding: 0 0 1.1em;
+  overflow: hidden;
+}
+
+.mq-obra > :not(.mq-foto) {
+  margin-inline: 1em;
+  width: auto;
+}
+
+.mq-obra > b {
+  width: 55%;
+}
+
+.mq-tarjeta > .icono {
+  width: 2em;
+  height: 2em;
+  color: var(--p-acento);
+}
+
+.mq-sello {
+  display: grid;
+  place-items: center;
+  width: 2.8em;
+  height: 2.8em;
+  color: var(--p-acento);
+  background: color-mix(in srgb, var(--p-acento) 16%, transparent);
+  border-radius: 0.7em;
+}
+
+/* Donde irá una foto: un paisaje en los colores de la paleta. */
+.mq-foto {
+  min-height: 7em;
+  background:
+    radial-gradient(circle at 74% 30%, var(--p-acento) 0 0.75em, transparent 0.8em),
+    linear-gradient(155deg, transparent 58%, color-mix(in srgb, var(--p-primario) 75%, var(--p-bg)) 58.5%),
+    linear-gradient(205deg, transparent 66%, color-mix(in srgb, var(--p-primario) 45%, var(--p-bg)) 66.5%),
+    color-mix(in srgb, var(--p-primario) 16%, var(--p-surface));
+}
+
+.mq-persona {
+  justify-items: center;
+}
+
+.mq-cara {
+  display: grid;
+  place-items: center;
+  width: 4.5em;
+  height: 4.5em;
+  color: var(--p-fuerte);
+  background: color-mix(in srgb, var(--p-primario) 35%, var(--p-surface));
+  border: 2px solid var(--p-acento);
+  border-radius: 50%;
+}
+
+.mq .mq-cara .icono {
+  width: 2.2em;
+  height: 2.2em;
+}
+
+.mq-persona .mq-renglones i:last-child,
+.mq-plan .mq-renglones i:last-child {
+  justify-self: center;
+}
+
+.mq-plan {
+  justify-items: center;
+}
+
+.mq-plan--mayor {
+  border-color: var(--p-acento);
+  box-shadow: 0 0 0 1px var(--p-acento);
+}
+
+.mq-precio {
+  width: 45%;
+  height: 1.8em;
+  background: color-mix(in srgb, var(--p-acento) 45%, transparent);
+  border-radius: 0.4em;
+}
+
+.mq-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 2em;
+  width: 100%;
+}
+
+.mq-dos > div:not(.mq-foto, .mq-mapa) {
+  display: grid;
+  justify-items: start;
+  gap: 1em;
+}
+
+.mq-dos .mq-boton {
+  justify-self: start;
+}
+
+.mq-dos .mq-foto {
+  min-height: 11em;
+  border-radius: 0.8em;
+}
+
+.mq-mapa {
+  display: grid;
+  place-items: center;
+  min-height: 11em;
+  color: var(--p-acento);
+  background:
+    linear-gradient(28deg, transparent 47%, var(--p-borde) 47% 53%, transparent 53%),
+    repeating-linear-gradient(0deg, var(--p-borde) 0 1px, transparent 1px 2.2em),
+    repeating-linear-gradient(90deg, var(--p-borde) 0 1px, transparent 1px 2.2em),
+    var(--p-surface);
+  border: 1px solid var(--p-borde);
+  border-radius: 0.8em;
+}
+
+.mq .mq-mapa .icono {
+  width: 3em;
+  height: 3em;
+}
+
+.mq-lista,
+.mq-formulario {
+  display: grid;
+  gap: 0.7em;
+  width: min(100%, 32em);
+}
+
+.mq-pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em 1.2em;
+  color: var(--p-acento);
+  background: var(--p-surface);
+  border: 1px solid var(--p-borde);
+  border-radius: 0.6em;
+}
+
+.mq-pregunta b {
+  width: 62%;
+}
+
+.mq-firma {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.mq-firma i {
+  width: 2.2em;
+  height: 2.2em;
+  background: color-mix(in srgb, var(--p-primario) 55%, var(--p-surface));
+  border-radius: 50%;
+}
+
+.mq-firma b {
+  flex: 0 1 8em;
+}
+
+.mq-formulario > span:not(.mq-boton) {
+  height: 2.6em;
+  background: var(--p-surface);
+  border: 1px solid var(--p-borde);
+  border-radius: 0.5em;
+}
+
+.mq-formulario > .mq-alto {
+  height: 5.5em !important;
+}
+
+.mq-pie {
+  display: grid;
+  justify-items: center;
+  gap: 0.3em;
+  padding: 1.8em 1.5em;
+  font-size: var(--mq-chico);
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--p-tenue);
+  background: var(--p-bg2);
+  border-top: 1px solid var(--p-borde);
+}
+
+.mq-whatsapp {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: var(--txt-ui);
+  color: var(--p-bg);
+  background: var(--p-acento);
+  border-radius: 50%;
+  box-shadow: var(--sombra);
+}
+
+/* ----- Columna lateral ----- */
+
+.mq[data-armazon='sidebar'] {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 23% minmax(0, 1fr);
+}
+
+.mq[data-armazon='sidebar'] .mq-barra {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1.8em;
+  padding: 1.4em 0.9em;
+  overflow: hidden;
+  border-right: 1px solid var(--p-borde);
+  border-bottom: 0;
+}
+
+.mq[data-armazon='sidebar'] .mq-marca {
+  flex-direction: column;
+  text-align: center;
+}
+
+.mq[data-armazon='sidebar'] .mq-menu {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.15em;
+  max-width: none;
+}
+
+.mq[data-armazon='sidebar'] .mq-menu > span {
+  padding: 0.35em 0.8em;
+  border-radius: 0.5em;
+}
+
+.mq[data-armazon='sidebar'] .mq-menu > .activo {
+  background: color-mix(in srgb, var(--p-primario) 22%, transparent);
+}
+
+/* ----- Celular ----- */
+
+.navegador[data-vista='celular'] .navegador-lienzo {
+  padding: 0.75rem;
+}
+
+.navegador[data-vista='celular'] .mq {
+  --mq-letra: clamp(8px, 4cqi, 13px);
+  --mq-enorme: 2.3em;
+  max-width: 19rem;
+  border: 6px solid var(--linea-fuerte);
+  border-radius: 1.6rem;
+}
+
+.navegador[data-vista='celular'] :is(.mq-rejilla, .mq-dos) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.navegador[data-vista='celular'] .mq-hamburguesa {
+  display: flex;
+}
+
+.navegador[data-vista='celular'] .mq-menu {
+  display: none;
+}
+
+.navegador[data-vista='celular'] .mq-whatsapp {
+  right: 0.6rem;
+  bottom: 0.6rem;
+}
+
+/* La columna lateral, en el celular, baja a una barra. */
+.navegador[data-vista='celular'] .mq[data-armazon='sidebar'] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.navegador[data-vista='celular'] .mq[data-armazon='sidebar'] .mq-barra {
+  order: 1;
+  padding: 0.8em 0.6em;
+  border-top: 1px solid var(--p-borde);
+  border-right: 0;
+}
+
+.navegador[data-vista='celular'] .mq[data-armazon='sidebar'] :is(.mq-marca, .mq-hamburguesa) {
+  display: none;
+}
+
+.navegador[data-vista='celular'] .mq[data-armazon='sidebar'] .mq-menu {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0.2em 0.3em;
+}
+
+.navegador[data-vista='celular'] .mq[data-armazon='sidebar'] .mq-whatsapp {
+  bottom: 3.6rem;
+}
+
+/* ----------------------- CELULAR Y TABLETA ----------------------- */
+
+.conf-ver {
+  display: none;
+}
+
+.conf-dialogo {
+  width: min(44rem, calc(100vw - 1rem));
+  height: min(48rem, calc(100dvh - 1rem));
+  max-height: none;
+}
+
+.conf-dialogo .dialogo-cabeza {
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+}
+
+.conf-dialogo h2 {
+  font-size: var(--txt-t4);
+}
+
+.conf-dialogo .dialogo-cuerpo {
+  flex: 1;
+  min-height: 0;
+  padding: 0.5rem;
+}
+
+.conf-dialogo .navegador {
+  box-shadow: none;
+}
+
+/* Columna angosta: los pasos ceden sitio y sobran los puntos del marco. */
+@media (min-width: 992px) and (max-width: 1140px) {
+  .conf-banco {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  }
+
+  .navegador-puntos {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .conf-banco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .conf-columna {
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  /* Lo que recibe el foco no puede quedar debajo del botón fijo. */
+  .conf-form :is(input, select, textarea, button, a),
+  .conf-form .aviso {
+    scroll-margin-bottom: calc(var(--barra-movil-h) + 5rem);
+  }
+
+  .conf-vista {
+    display: none;
+  }
+
+  /* Pegajoso y no fijo: al llegar al final del formulario se queda debajo,
+     sin tapar los botones ni la respuesta del envío. */
+  .conf-ver {
+    position: sticky;
+    bottom: calc(var(--barra-movil-h) + env(safe-area-inset-bottom) + 0.75rem);
+    z-index: var(--z-barra);
+    display: inline-flex;
+    border-radius: 3rem;
+    white-space: nowrap;
+    box-shadow: var(--sombra);
+    transition:
+      opacity var(--medio) var(--curva-suave),
+      visibility var(--medio);
+  }
+
+  .conf-ver[hidden] {
+    display: none;
+  }
+
+  .conf-ver.cede {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .navegador-puntos {
+    display: none;
+  }
+
+  .navegador-barra {
+    gap: 0.5rem;
+    padding: 0.4rem;
+  }
+
+  .navegador-direccion {
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+
+  .navegador-direccion .icono {
+    display: none;
+  }
+
+  .navegador-vistas button {
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .conf-banco {
+    padding-inline: 0.75rem;
+  }
+
+  .conf-form {
+    padding: 1rem;
+  }
+
+  .conf-casilla {
+    gap: 0.5rem;
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .conf-casillas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

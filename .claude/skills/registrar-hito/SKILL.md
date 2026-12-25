@@ -1,6 +1,6 @@
 ---
 name: registrar-hito
-description: Dejar constancia en hitos/ de un cambio relevante, sea en un sitio generado o en la propia plantilla de WebMaker. Úsala al terminar un trabajo con sustancia (sitio nuevo publicado, rediseño, sección nueva, mejora de la plantilla) o cuando el usuario pida "registra esto", "anota el hito" o pregunte "¿en qué estábamos?".
+description: Dejar constancia en .claude/hitos/ de un cambio relevante, sea en un sitio generado o en la propia plantilla de WebMaker. Úsala al terminar un trabajo con sustancia (sitio nuevo publicado, rediseño, sección nueva, mejora de la plantilla) o cuando el usuario pida "registra esto", "anota el hito" o pregunte "¿en qué estábamos?".
 ---
 
 # Registrar un hito
@@ -42,7 +42,7 @@ meses?** Si no, no es un hito.
 ### 1. Siguiente número
 
 ```bash
-ls <destino>/hitos/
+ls .claude/hitos/
 ```
 
 Cuatro dígitos, correlativo: `0003-slug-en-kebab-case.md`. Sin acentos ni
@@ -88,7 +88,7 @@ tapaban botones» sí.
 
 ### 3. Actualizar el índice
 
-Una línea en `<destino>/hitos/README.md`, **la más reciente arriba**:
+Una línea en `.claude/hitos/README.md`, **la más reciente arriba**:
 
 ```markdown
 | [0003](0003-slug.md) | 2026-08-23 | Título corto | completado |

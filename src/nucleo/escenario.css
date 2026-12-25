@@ -1,0 +1,310 @@
+/* ============================================================
+   ESCENARIO — las secciones de en medio, como diapositivas (escritorio)
+   (núcleo común: ver tokens.css)
+
+   La portada y el pie son página normal. Entre los dos, el escenario ocupa
+   una pantalla y las secciones pasan dentro de él, una a la vez. Todo cuelga
+   de `body[data-escenario]`, que pone escenario.js: en el celular, o sin
+   JavaScript, son secciones una debajo de otra.
+
+   `overflow: clip` y no `hidden`. Un contenedor con `hidden` se puede
+   desplazar por programa, y es lo que hacía el navegador al volver Atrás o al
+   cambiar el ancla: corría el escenario una pantalla hacia la sección y la
+   dejaba en blanco. Con `clip` no hay nada que desplazar.
+   ============================================================ */
+
+body[data-escenario] .escenario {
+  position: relative;
+  height: calc(100dvh - var(--cabecera-h));
+  min-height: 30rem;
+  overflow: hidden;
+  overflow: clip;
+  scroll-margin-top: var(--cabecera-h);
+  perspective: 1800px;
+}
+
+/* Antes de que el módulo encienda el modo, el escenario ya mide lo que va a
+   medir: sin esto, todo lo de abajo saltaba al arrancar. */
+@media (min-width: 992px) and (scripting: enabled) {
+  body:not([data-escenario]) .escenario {
+    height: calc(100dvh - var(--cabecera-h));
+    min-height: 30rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  body:not([data-escenario]) .escenario > .seccion:first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    padding-block: 2.25rem var(--hueco-pildora);
+  }
+}
+
+body[data-escenario] .escenario > .seccion {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  /* `safe center`: centra si cabe; si no cabe, empieza arriba. */
+  justify-content: flex-start;
+  justify-content: safe center;
+  padding-block: 2.25rem var(--hueco-pildora);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  visibility: hidden;
+  /* Fuera del cuadro, no solo oculta: así las entradas animadas la dan por no
+     vista y corren cuando llega. */
+  transform: translate3d(100%, 0, 0);
+  backface-visibility: hidden;
+  background: var(--bg);
+}
+
+body[data-escenario] .escenario > .seccion:nth-of-type(even) {
+  background: var(--bg-2);
+}
+
+body[data-escenario] .escenario > .seccion > * {
+  flex-shrink: 0;
+}
+
+body[data-escenario] .escenario > .seccion:focus {
+  outline: none;
+}
+
+body[data-escenario] .escenario > .seccion:is(.activa, .saliendo) {
+  visibility: visible;
+  transform: none;
+}
+
+body[data-escenario] .escenario > .entrando {
+  z-index: 12;
+}
+
+body[data-escenario] .escenario > .saliendo {
+  z-index: 11;
+}
+
+/* Queda contenido debajo: el borde se desvanece en vez de cortar en seco. */
+body[data-escenario] .escenario > .con-mas {
+  --velo-pie: linear-gradient(to bottom, #000 calc(100% - 8rem), transparent calc(100% - 1.5rem));
+  mask-image: var(--velo-pie);
+}
+
+/* En modo escenario los títulos bajan un punto: la pantalla es el marco. */
+body[data-escenario] .escenario .encabezado {
+  margin-bottom: clamp(1.25rem, 3vh, 2.25rem);
+}
+
+/* ----------------------- LA REGLA -----------------------
+   El control: una regla graduada con una marca por sección. */
+
+.regla {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.4rem;
+  color: var(--texto-fuerte);
+  background: var(--surface);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  transform: translateX(-50%);
+}
+
+.regla-nombre {
+  min-width: 11rem;
+  padding-inline: 0.6rem;
+  font-size: var(--txt-menudo);
+  font-weight: 620;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.regla ol {
+  position: relative;
+  display: flex;
+  padding-inline: 0.35rem;
+}
+
+.regla ol::before {
+  content: '';
+  position: absolute;
+  inset: auto 0.35rem 0.75rem;
+  height: 1px;
+  background: var(--linea-fuerte);
+}
+
+.regla-marca {
+  position: relative;
+  display: block;
+  width: 2rem;
+  height: 2.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.regla-marca::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 0.75rem;
+  width: 2px;
+  height: 1.1rem;
+  background: var(--linea-fuerte);
+  transform: scaleY(0.45);
+  transform-origin: bottom;
+  transition:
+    transform var(--medio) var(--curva-salida),
+    background-color var(--medio) var(--curva-suave);
+}
+
+.regla-marca[aria-current]::before {
+  background: var(--acento-vivo);
+  transform: scaleY(1);
+}
+
+@media (hover: hover) {
+  .regla-marca:hover::before {
+    background: var(--acento-vivo);
+    transform: scaleY(0.75);
+  }
+}
+
+/* Queda contenido por bajar. Va dentro de la regla: flotando encima tapaba un
+   campo o un título en los portátiles bajos. */
+.regla-mas {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -1.85rem;
+  color: var(--acento);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--medio) var(--curva-suave),
+    transform var(--medio) var(--curva-salida);
+  pointer-events: none;
+}
+
+.regla-mas.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----------------------- TRANSICIONES -----------------------
+   Una por diapositiva de destino. La que entra va encima. */
+
+body[data-trans] .escenario > :is(.entrando, .saliendo) {
+  animation-duration: var(--diapo-duracion);
+  animation-timing-function: var(--curva-diapo);
+  animation-fill-mode: both;
+}
+
+body[data-trans='deslizar'] .entrando { animation-name: deslizar-entra; }
+body[data-trans='deslizar'] .saliendo { animation-name: deslizar-sale; }
+body[data-trans='profundidad'] .entrando { animation-name: profundidad-entra; }
+body[data-trans='profundidad'] .saliendo { animation-name: profundidad-sale; }
+body[data-trans='cubo'] .entrando { animation-name: cubo-entra; }
+body[data-trans='cubo'] .saliendo { animation-name: cubo-sale; }
+
+@keyframes deslizar-entra {
+  from { transform: translate3d(calc(var(--dir) * 100%), 0, 0); }
+  to { transform: none; }
+}
+
+@keyframes deslizar-sale {
+  to { opacity: 0.2; transform: translate3d(calc(var(--dir) * -30%), 0, 0); }
+}
+
+@keyframes profundidad-entra {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes profundidad-sale {
+  to { opacity: 0; transform: scale(0.88); }
+}
+
+body[data-trans='cubo'] .entrando {
+  transform-origin: calc(50% - var(--dir) * 50%) 50%;
+}
+
+body[data-trans='cubo'] .saliendo {
+  transform-origin: calc(50% + var(--dir) * 50%) 50%;
+}
+
+@keyframes cubo-entra {
+  from { transform: translate3d(calc(var(--dir) * 100%), 0, 0) rotateY(calc(var(--dir) * 70deg)); }
+  to { transform: none; }
+}
+
+@keyframes cubo-sale {
+  to { opacity: 0.4; transform: translate3d(calc(var(--dir) * -100%), 0, 0) rotateY(calc(var(--dir) * -70deg)); }
+}
+
+/* Barrido, cortina e iris descubren la nueva encima de la vieja, con el borde
+   difuminado. `--avance` va registrada: sin tipo no se puede animar. */
+@property --avance {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+body[data-trans='barrido'] .entrando { --descubre: linear-gradient(to left, #000 calc(var(--avance) * 130% - 30%), transparent calc(var(--avance) * 130%)); }
+body[data-trans='barrido'][data-dir='atras'] .entrando { --descubre: linear-gradient(to right, #000 calc(var(--avance) * 130% - 30%), transparent calc(var(--avance) * 130%)); }
+body[data-trans='cortina'] .entrando { --descubre: linear-gradient(to top, #000 calc(var(--avance) * 130% - 30%), transparent calc(var(--avance) * 130%)); }
+body[data-trans='iris'] .entrando { --descubre: radial-gradient(circle at center, #000 calc(var(--avance) * 95% - 20%), transparent calc(var(--avance) * 95%)); }
+
+body:is([data-trans='barrido'], [data-trans='cortina'], [data-trans='iris']) .entrando {
+  animation-name: descubrir;
+  mask-image: var(--descubre), var(--velo-pie, linear-gradient(#000, #000));
+  mask-composite: intersect;
+}
+
+body:is([data-trans='barrido'], [data-trans='cortina'], [data-trans='iris']) .saliendo {
+  animation-name: hundirse;
+}
+
+@keyframes descubrir {
+  from { --avance: 0; }
+  to { --avance: 1; }
+}
+
+@keyframes hundirse {
+  to { transform: scale(0.94); }
+}
+
+/* Portátil bajo: el aire cede antes que el contenido. */
+@media (min-width: 992px) and (max-height: 760px) {
+  :root {
+    --hueco-pildora: 4.75rem;
+  }
+
+  .escenario > .seccion {
+    padding-top: 1rem;
+  }
+
+  body[data-escenario] .escenario .encabezado {
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* En el celular el navegador calcula cada sección al acercarse. */
+@media (max-width: 991.98px) {
+  .escenario > .seccion:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 52rem;
+  }
+}

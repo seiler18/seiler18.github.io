@@ -1,0 +1,213 @@
+/* ============================================================
+   TOKENS — color, letra, medidas y movimiento
+
+   NÚCLEO COMÚN. Esta carpeta (src/nucleo/) es la misma en los tres sitios:
+   hub, sistemas-gestion y Curriculo. El original es el del hub; se cambia
+   ahí y `npm run nucleo` lo lleva a los otros dos.
+
+   Fuera de este archivo no hay colores, tamaños de letra ni duraciones
+   literales: lo comprueba `npm run check`.
+
+   LA IDEA. Jesús es ingeniero civil, así que los tres sitios se dibujan como
+   tres láminas de la misma obra: el hub es el alzado (un puente), el de ISO
+   la planta (lo que comparten seis normas) y el currículum el perfil
+   longitudinal (la trayectoria). De ahí el azul de cianotipo en la portada y
+   el pie, el papel blanco en medio, las líneas finas y la letra de rótulo.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fuentes/archivo.woff2') format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* La letra de los planos: la que dejaban las plantillas de rotular. Solo para
+   rótulos cortos dentro o al lado de un dibujo, nunca para leer.
+   Las cifras (U+30-39) quedan fuera y salen en Archivo: su 1 es una raya y su 0
+   una O, así que «9001» se leía «9OOI». */
+@font-face {
+  font-family: 'Rotulo';
+  src: url('/fuentes/rotulo.woff2') format('woff2');
+  unicode-range: U+20-2F, U+3A-24FF;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Mide lo mismo que Archivo mientras carga: sin esto el texto salta al llegar. */
+@font-face {
+  font-family: 'Archivo respaldo';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 101%;
+  ascent-override: 87%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ----- Papel ----- */
+  --bg:           #ffffff;
+  --bg-2:         #f2f6f9;
+  --surface:      #ffffff;
+  --surface-2:    #e8eff4;
+
+  /* ----- Tinta ----- */
+  --texto-fuerte: #0a2b45;   /* el azul marino del logo */
+  --texto:        #263d4e;
+  --texto-tenue:  #4f6577;
+
+  /* La tinta de la página aunque una zona azul redefina --texto-fuerte: se
+     resuelve aquí, en la raíz, y ya baja como color. */
+  --tinta-pagina: var(--texto-fuerte);
+  --marca-raiz:   var(--acento-vivo);
+
+  /* ----- Marca ----- */
+  --primario:     #0f5ea8;   /* botones: el blanco encima da 6,6:1 */
+  --primario-vivo:#0b4a86;
+  --enlace:       #0f5ea8;
+  --acento:       #0d7774;   /* turquesa del logo, oscurecido para leerse */
+  --acento-vivo:  #128e8b;   /* el del logo: solo trazos y rellenos */
+
+  /* ----- Líneas ----- */
+  --linea:        #cdd9e2;
+  --linea-fuerte: #8ea5b6;
+
+  /* ----- Cianotipo: portada, bandas y pie, en los dos temas ----- */
+  --plano:        #0a2b45;
+  --plano-2:      #0e3757;
+  --plano-hondo:  #071f33;
+  --plano-texto:  #eef5fa;
+  --plano-tenue:  #abc5d8;
+  --plano-linea:  #7fa6c2;
+  --plano-trazo:  #dbe9f3;
+  --plano-acento: #4fd1c5;
+  --plano-calido: #ffab7a;   /* lo que pesa o va aparte: opuesto al turquesa */
+  --plano-raya:   color-mix(in srgb, var(--plano-linea) 34%, transparent);
+  --plano-velo:   color-mix(in srgb, var(--plano) 88%, transparent);
+
+  /* ----- Logo ----- */
+  --marca-tinta:  #0a2b45;
+  --marca-acento: #128e8b;
+
+  /* ----- Estados ----- */
+  --ok:           #0a6b4a;
+  --error:        #b3261e;
+  --aviso:        #8a5300;
+
+  /* ----- Derivados: cambian solos ----- */
+  --lavado:         color-mix(in srgb, var(--primario) 8%, transparent);
+  --lavado-fuerte:  color-mix(in srgb, var(--primario) 15%, transparent);
+  --lavado-acento:  color-mix(in srgb, var(--acento-vivo) 13%, transparent);
+  --barra-fondo:    color-mix(in srgb, var(--bg) 90%, transparent);
+  --velo-modal:     color-mix(in srgb, var(--plano-hondo) 72%, transparent);
+  --sombra:         0 18px 44px -18px color-mix(in srgb, var(--plano-hondo) 38%, transparent);
+  --sombra-suave:   0 6px 18px -10px color-mix(in srgb, var(--plano-hondo) 34%, transparent);
+
+  /* ----- Letra ----- */
+  --fuente:        'Archivo', 'Archivo respaldo', system-ui, sans-serif;
+  --fuente-rotulo: 'Rotulo', 'Archivo', 'Archivo respaldo', system-ui, sans-serif;
+
+  --ancho-titular: 116%;     /* font-stretch: títulos algo expandidos */
+  --ancho-menudo:  92%;      /* interfaz densa */
+
+  --txt-barra:   0.6875rem;  /* 11 px: solo la barra inferior del celular */
+  --txt-micro:   0.8125rem;  /* 13 px: rótulos y pies */
+  --txt-menudo:  0.875rem;   /* 14 px: navegación, legal */
+  --txt-ui:      0.9375rem;  /* 15 px: botones, campos, fichas */
+  --txt-cuerpo:  1.0625rem;  /* 17 px: lectura */
+  --txt-guia:    clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --txt-t4:      1.125rem;
+  --txt-t3:      clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --txt-t2:      clamp(1.75rem, 1.35rem + 1.9vw, 2.75rem);
+  --txt-t1:      clamp(2.25rem, 1.35rem + 3.9vw, 4.75rem);
+  --txt-cifra:   clamp(1.4rem, min(7.1vw, 1.4rem + 1.4vw), 2.5rem);
+  --txt-campo:   1rem;       /* 16 px: por debajo, iOS hace zoom al enfocar */
+
+  --interlinea-titular: 1.04;
+  --interlinea-titulo:  1.14;
+  --interlinea-guia:    1.5;
+  --interlinea-cuerpo:  1.62;
+
+  --tracking-titular: -0.022em;
+  --tracking-rotulo:  0.03em;
+
+  --medida-titular: 17ch;
+  --medida-guia:    54ch;
+  --medida-cuerpo:  66ch;
+
+  /* ----- Movimiento ----- */
+  --rapido: 130ms;           /* respuesta al puntero o al dedo */
+  --medio:  280ms;           /* cambio de estado */
+  --lento:  640ms;           /* entrada */
+  --trazo:  1100ms;          /* una línea que se dibuja */
+  --cambio-tema: 600ms;
+  --diapo-duracion: 760ms;   /* la misma de DURACION en escenario.js */
+  --ciclo-lento: 24s;
+  --escalonado: 70ms;
+
+  --curva-salida:  cubic-bezier(0.22, 0.7, 0.24, 1);
+  --curva-suave:   cubic-bezier(0.4, 0, 0.2, 1);
+  --curva-diapo:   cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ----- Medidas ----- */
+  --ancho-max:  1240px;
+  --margen:     clamp(1.125rem, 4vw, 3rem);
+  --cabecera-h: 68px;        /* 60 px en el celular (armazon.css) */
+  --barra-movil-h: 62px;
+  --toque-min:  44px;
+  --radio:      6px;
+  --radio-sm:   4px;
+  --aire:       clamp(3.5rem, 8vw, 6.5rem);   /* entre secciones */
+  --hueco-pildora: 5.5rem;
+
+  --icono:        1.125rem;
+  --icono-grande: 1.5rem;
+
+  /* ----- Capas ----- */
+  --z-barra: 100;
+  --z-aviso: 110;
+}
+
+/* Solo en pantalla: en papel siempre se imprime el claro (impresion.css). */
+@media screen {
+  :root[data-tema='oscuro'] {
+    color-scheme: dark;
+
+    --bg:           #081c2c;
+    --bg-2:         #0a2337;
+    --surface:      #0d2b43;
+    --surface-2:    #0b2539;
+
+    --texto-fuerte: #ffffff;
+    --texto:        #d3e1ec;
+    --texto-tenue:  #9fb7c9;
+
+    --primario:     #2473bd;   /* blanco encima: 4,9:1 */
+    --primario-vivo:#1f64a5;
+    --enlace:       #8fc6f2;
+    --acento:       #4fd1c5;
+    --acento-vivo:  #35b8ad;
+
+    --linea:        #1d4260;
+    --linea-fuerte: #4b7391;
+
+    --plano:        #06182a;
+    --plano-2:      #0a2740;
+    --plano-hondo:  #041220;
+
+    --marca-tinta:  #e6eff6;
+    --marca-acento: #35b8ad;
+
+    --ok:           #4bd6a0;
+    --error:        #ff9a92;
+    --aviso:        #f2c069;
+
+    --lavado:        color-mix(in srgb, var(--enlace) 10%, transparent);
+    --lavado-fuerte: color-mix(in srgb, var(--enlace) 18%, transparent);
+    --sombra:        0 18px 44px -14px rgba(0, 0, 0, 0.6);
+    --sombra-suave:  0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  }
+}

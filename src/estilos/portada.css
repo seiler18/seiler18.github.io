@@ -1,0 +1,337 @@
+/* ============================================================
+   PORTADA — el retrato y el puente (el plano es de nucleo/portada.css)
+   ============================================================ */
+
+:root {
+  --traccion:   var(--plano-acento);
+  --compresion: var(--plano-calido);
+}
+
+/* ----------------------- EL PUENTE ----------------------- */
+
+.puente {
+  --ancho-dibujo: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.puente-lienzo {
+  position: relative;
+  width: var(--ancho-dibujo);
+  margin-inline: auto;
+}
+
+.puente-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.puente-svg--angosto {
+  display: none;
+}
+
+.puente-svg :is(line, path, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.barras line {
+  fill: none;
+  stroke-width: calc(1.3px + var(--n) * 3.7px);
+  stroke-linecap: round;
+}
+
+.traccion {
+  stroke: color-mix(in oklab, var(--plano-linea), var(--traccion) calc(var(--n) * 115%));
+}
+
+.compresion {
+  stroke: color-mix(in oklab, var(--plano-linea), var(--compresion) calc(var(--n) * 115%));
+}
+
+.nudos circle {
+  fill: var(--plano);
+  stroke: var(--plano-trazo);
+  stroke-width: 1.25;
+}
+
+.apoyos {
+  fill: var(--plano);
+  stroke: var(--plano-trazo);
+  stroke-width: 1.25;
+}
+
+.terreno {
+  fill: var(--plano-hondo);
+  stroke: var(--plano-linea);
+  stroke-width: 1.25;
+}
+
+.achurado {
+  stroke: var(--plano-linea);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.agua {
+  stroke: var(--plano-linea);
+  stroke-width: 1;
+  stroke-dasharray: 26 9 5 9;
+  opacity: 0.55;
+}
+
+.puente-control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.puente-lienzo:has(.puente-control:focus-visible) {
+  outline: 2px solid var(--plano-acento);
+  outline-offset: -4px;
+}
+
+/* La cota de los años: once tramos iguales bajo los once del puente. El ancho
+   sale del dibujo (luz × escala / ancho del viewBox): 1135,2 de 1440. */
+.puente-anios {
+  display: grid;
+  grid-template-columns: repeat(var(--tramos), 1fr);
+  width: calc(var(--ancho-dibujo) * 0.7884);
+  margin-inline: auto;
+  border-top: 1px solid var(--plano-linea);
+}
+
+.puente-anios button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0 0;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-ui);
+  color: var(--plano-tenue);
+  background: none;
+  border: 0;
+}
+
+/* Los topes de la cota. */
+.puente-anios button::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -0.5px;
+  width: 1px;
+  height: 9px;
+  background: var(--plano-linea);
+}
+
+.puente-anios li:last-child button::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -0.5px;
+  width: 1px;
+  height: 9px;
+  background: var(--plano-linea);
+}
+
+.puente-anios span {
+  display: inline-block;
+  transition:
+    color var(--medio) var(--curva-suave),
+    transform var(--medio) var(--curva-salida);
+}
+
+.puente-anios [aria-current] span {
+  color: var(--plano-acento);
+  transform: scale(1.22);
+}
+
+.puente-hito {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  min-height: 4.6rem;
+  padding: 0.35rem var(--margen) 1.1rem;
+  text-align: center;
+}
+
+.puente-hito [data-hito] {
+  font-size: var(--txt-guia);
+  font-weight: 560;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.puente-hito strong {
+  margin-right: 0.35rem;
+  color: var(--plano-acento);
+  font-variant-numeric: tabular-nums;
+}
+
+.puente-lectura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 1.4rem;
+  font-family: var(--fuente-rotulo);
+  font-size: var(--txt-micro);
+  letter-spacing: var(--tracking-rotulo);
+  color: var(--plano-tenue);
+}
+
+.puente-lectura [data-lectura] {
+  min-width: 7.2em;
+  text-align: left;
+}
+
+.puente-lectura [data-lectura]:empty {
+  display: none;
+}
+
+.puente-hito p + p {
+  margin: 0;
+}
+
+.muestra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.muestra::before {
+  content: '';
+  width: 1.4rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--traccion);
+}
+
+.muestra--compresion::before {
+  background: var(--compresion);
+}
+
+/* ----------------------- ENTRADA -----------------------
+   El puente se arma de los apoyos al centro. */
+
+/* Termina en una línea sin huecos: con `non-scaling-stroke` el guion se mide en
+   píxeles de pantalla, y sobre 1440 px de ancho uno del largo de la barra se
+   quedaba corto y el puente salía cortado. */
+@keyframes armar {
+  from {
+    stroke-dasharray: 0 1.6;
+  }
+
+  to {
+    stroke-dasharray: 1.6 0;
+  }
+}
+
+.con-js .barras line {
+  animation: armar var(--trazo) var(--curva-suave) calc(250ms + var(--o) * 900ms) backwards;
+}
+
+.con-js .nudos,
+.con-js .camion {
+  animation: portada-aparece var(--lento) var(--curva-suave) var(--trazo) backwards;
+}
+
+.con-js .puente-anios li {
+  animation: portada-sube var(--lento) var(--curva-salida) var(--lento) backwards;
+}
+
+/* ----------------------- PANTALLAS ----------------------- */
+
+/* El dibujo mide lo que deja la ventana: `--resto` es lo demás (la cabecera, el
+   texto y la leyenda) y 5.37 es su proporción. Así la portada entra entera en
+   un portátil bajo y en una pantalla ancha. */
+@media (min-width: 992px) {
+  .puente {
+    --resto: 39.5rem;
+    --ancho-dibujo: clamp(60%, calc((100svh - var(--resto)) * 5.37), 100%);
+  }
+}
+
+@media (min-width: 992px) and (max-height: 820px) {
+  .puente {
+    --resto: 35rem;
+  }
+
+  .detalle-foto {
+    width: clamp(9rem, 25vh, 13rem);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .portada h1 {
+    max-width: 14ch;
+  }
+
+  /* Retrato y oficio en una fila: apilados, el puente quedaba fuera de la
+     primera pantalla. */
+  .detalle {
+    --anillo: 12px;
+    grid-row: 1;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 1.6rem;
+    width: auto;
+    padding-left: var(--anillo); /* el anillo sobresale: sin esto, el par se ve corrido */
+  }
+
+  .detalle-foto {
+    width: 6rem;
+  }
+
+  .detalle figcaption {
+    margin: 0;
+    text-align: left;
+  }
+
+  .detalle figcaption b {
+    display: block;
+  }
+
+  .detalle-foto::before {
+    inset: calc(var(--anillo) * -1);
+  }
+}
+
+@media (max-width: 720px) {
+  .puente-svg--ancho {
+    display: none;
+  }
+
+  .puente-svg--angosto {
+    display: block;
+  }
+
+  /* 357,7 de 390. */
+  .puente-anios {
+    width: 91.72%;
+  }
+
+  .puente-anios button {
+    min-height: var(--toque-min);
+    font-size: var(--txt-micro);
+  }
+
+  /* '16 en vez de 2016: a 390 px cada tramo mide 32. */
+  .puente-anios span {
+    text-indent: -2ch;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .barras line {
+    stroke-width: calc(1px + var(--n) * 2.4px);
+  }
+
+  .puente-hito {
+    min-height: 6.2rem;
+  }
+}

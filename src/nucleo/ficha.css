@@ -1,0 +1,158 @@
+/* ============================================================
+   FICHA DE PROYECTO — la usan el hub y el currículum
+   (núcleo común: ver tokens.css)
+   ============================================================ */
+
+.obra-cabeza {
+  padding-bottom: clamp(9rem, 22vw, 19rem);
+}
+
+.obra-cabeza .migas {
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.obra-cabeza-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.obra-cabeza h1 {
+  font-size: var(--txt-t1);
+}
+
+.obra-cabeza .bajada {
+  max-width: 34ch;
+  margin-block: 0.9rem 1.6rem;
+}
+
+.obra-cabeza .datos > div {
+  grid-template-columns: 6.5rem 1fr;
+}
+
+/* Del mismo ancho si caben en una fila; si no, apilados. */
+@media (max-width: 560px) {
+  .obra-cabeza .acciones .btn {
+    flex: 1 1 0;
+    min-width: max-content;
+    padding-inline: 0.75rem;
+  }
+}
+
+/* La captura monta sobre el borde del plano: mitad proyecto, mitad obra. */
+.obra-captura {
+  position: relative;
+  margin-top: calc(clamp(9rem, 22vw, 19rem) * -1 + 1.5rem);
+}
+
+.obra-captura .marco {
+  overflow: hidden;
+  background: var(--plano-hondo);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.obra-captura img {
+  width: 100%;
+}
+
+.obra-porque {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.obra-porque p {
+  max-width: 60ch;
+  margin-inline: auto;
+  font-size: var(--txt-guia);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Son tres: una fila entera en cualquier ancho. */
+.obra-porque .cifras {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  width: min(100%, 54rem);
+}
+
+.obra-porque h2 {
+  margin-bottom: 1rem;
+}
+
+.obra-pila {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.obra-pila .etiquetas {
+  justify-content: center;
+}
+
+.obra-pila .etiquetas li {
+  font-size: var(--txt-menudo);
+}
+
+/* Al final, el proyecto que sigue. */
+.siguiente {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.siguiente h2 {
+  margin-block: 0.4rem 0.6rem;
+}
+
+.siguiente h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.siguiente h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.siguiente img {
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio);
+  transition: transform var(--lento) var(--curva-salida);
+}
+
+@media (hover: hover) {
+  .siguiente:hover img {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@media (max-width: 860px) {
+  .obra-cabeza-inner,
+  .siguiente {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .obra-cabeza .migas,
+  .obra-cabeza .acciones {
+    justify-content: center;
+  }
+
+  .obra-cabeza .bajada {
+    margin-inline: auto;
+  }
+
+  .obra-cabeza .datos {
+    text-align: left;
+  }
+}

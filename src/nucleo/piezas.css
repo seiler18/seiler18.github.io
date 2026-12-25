@@ -1,0 +1,527 @@
+/* ============================================================
+   PIEZAS — botones, fichas, listas, formularios y diálogos
+   (núcleo común: ver tokens.css)
+   ============================================================ */
+
+/* ----------------------- BOTONES ----------------------- */
+
+.btn {
+  --btn-fondo: transparent;
+  --btn-texto: var(--texto-fuerte);
+  --btn-borde: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--toque-min);
+  padding: 0.72rem 1.35rem;
+  font-size: var(--txt-ui);
+  font-weight: 620;
+  font-stretch: 104%;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--btn-texto);
+  background: var(--btn-fondo);
+  border: 1px solid var(--btn-borde);
+  border-radius: var(--radio);
+  transition:
+    background-color var(--rapido) var(--curva-suave),
+    border-color var(--rapido) var(--curva-suave),
+    color var(--rapido) var(--curva-suave),
+    transform var(--rapido) var(--curva-salida);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.btn--primario {
+  --btn-fondo: var(--primario);
+  --btn-texto: #fff;
+}
+
+/* Sobre el azul el botón principal va en turquesa: es lo único que brilla. */
+.plano .btn--primario {
+  --btn-fondo: var(--plano-acento);
+  --btn-texto: var(--plano-hondo);
+}
+
+.btn--linea {
+  --btn-borde: var(--linea-fuerte);
+}
+
+.btn--texto {
+  padding-inline: 0.4rem;
+  color: var(--enlace);
+}
+
+.btn--texto .icono:last-child {
+  transition: transform var(--medio) var(--curva-salida);
+}
+
+@media (hover: hover) {
+  .btn--primario:hover {
+    --btn-fondo: var(--primario-vivo);
+  }
+
+  .plano .btn--primario:hover {
+    --btn-fondo: #fff;
+  }
+
+  .btn--linea:hover {
+    --btn-fondo: var(--lavado-fuerte);
+    --btn-borde: var(--acento-vivo);
+  }
+
+  .btn--texto:hover {
+    color: var(--texto-fuerte);
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.acciones--centro {
+  justify-content: center;
+}
+
+/* ----------------------- FICHA -----------------------
+   Un panel con la línea de arriba marcada. Al pasar el puntero la línea se
+   completa en turquesa: es la misma respuesta en todas las fichas del sitio. */
+
+.ficha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  transition:
+    border-color var(--medio) var(--curva-suave),
+    transform var(--medio) var(--curva-salida),
+    box-shadow var(--medio) var(--curva-suave);
+}
+
+.ficha::before {
+  content: '';
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 3px;
+  background: var(--acento-vivo);
+  border-radius: var(--radio) var(--radio) 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--lento) var(--curva-salida);
+}
+
+.ficha h3 {
+  font-size: var(--txt-t3);
+}
+
+.ficha p {
+  font-size: var(--txt-ui);
+  color: var(--texto-tenue);
+}
+
+.ficha > .icono {
+  width: var(--icono-grande);
+  height: var(--icono-grande);
+  color: var(--acento);
+}
+
+/* Toda la ficha se pulsa, pero el enlace es uno solo: el del título. */
+.ficha-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ficha-enlace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ficha:focus-within::before {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .ficha:has(.ficha-enlace):hover {
+    border-color: var(--linea-fuerte);
+    box-shadow: var(--sombra);
+    transform: translateY(-4px);
+  }
+
+  .ficha:has(.ficha-enlace):hover::before {
+    transform: none;
+  }
+}
+
+.ficha-pie {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--minimo, 17.5rem)), 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+/* ----------------------- ETIQUETAS Y CIFRAS ----------------------- */
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.etiquetas li,
+.etiqueta {
+  padding: 0.28rem 0.65rem;
+  font-size: var(--txt-micro);
+  font-stretch: var(--ancho-menudo);
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-sm);
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.cifra {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--linea-fuerte);
+}
+
+.cifra dt {
+  font-size: var(--txt-micro);
+  line-height: 1.4;
+  color: var(--texto-tenue);
+}
+
+.cifra dd {
+  font-size: var(--txt-cifra);
+  font-stretch: var(--ancho-titular);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--texto-fuerte);
+}
+
+/* Lista de datos en dos columnas con regla: ficha técnica. */
+.datos {
+  display: grid;
+  border-top: 1px solid var(--linea);
+}
+
+.datos > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr;
+  gap: 0.35rem 1.25rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.datos dt {
+  font-size: var(--txt-menudo);
+  color: var(--texto-tenue);
+}
+
+.datos dd {
+  font-size: var(--txt-ui);
+  color: var(--texto-fuerte);
+}
+
+@media (max-width: 560px) {
+  .datos > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Nota al margen: una advertencia o un límite, sin gritar. */
+.nota {
+  padding: 1rem 1.25rem;
+  font-size: var(--txt-ui);
+  background: var(--lavado-acento);
+  border-radius: var(--radio);
+}
+
+/* ----------------------- FORMULARIO ----------------------- */
+
+.formulario {
+  display: grid;
+  gap: var(--hueco, 1.35rem);
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.campo label,
+.formulario legend {
+  font-size: var(--txt-menudo);
+  font-weight: 620;
+  color: var(--texto-fuerte);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  font-size: var(--txt-campo);
+  line-height: 1.4;
+  color: var(--texto-fuerte);
+  background: var(--bg);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-sm);
+  transition: border-color var(--rapido) var(--curva-suave);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo :is(input, select, textarea):focus {
+  outline: 2px solid var(--acento-vivo);
+  outline-offset: 0;
+  border-color: var(--acento-vivo);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+/* La trampa para robots: fuera de la vista, no `display: none`, que algunos
+   robots se saltan. */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.aviso {
+  min-height: 1.5em;
+  font-size: var(--txt-ui);
+  color: var(--texto-tenue);
+}
+
+/* Vacío no ocupa fila, y sigue en la página: un lector de pantalla solo
+   anuncia lo que aparece en una región que ya existía. */
+.aviso:empty {
+  position: absolute;
+}
+
+.aviso[data-tipo='ok'] {
+  color: var(--ok);
+}
+
+.aviso[data-tipo='malo'] {
+  color: var(--error);
+}
+
+.formulario .legal {
+  flex: 1 1 12rem;
+  font-size: var(--txt-micro);
+  line-height: 1.4;
+  color: var(--texto-tenue);
+}
+
+.canales {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.canales li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.85rem;
+  align-items: start;
+}
+
+.canales .icono {
+  grid-row: span 2;
+  width: var(--icono-grande);
+  height: var(--icono-grande);
+  color: var(--acento);
+}
+
+.canales span:not(.solo-lector) {
+  font-size: var(--txt-micro);
+  color: var(--texto-tenue);
+}
+
+.canales a,
+.canales strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Formulario y canales, lado a lado. */
+.contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.contacto .canales {
+  align-content: center;
+  gap: 1.6rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: var(--radio);
+}
+
+@media (max-width: 991.98px) {
+  .contacto {
+    grid-template-columns: 1fr;
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario .acciones .btn,
+  .acciones--centro .btn {
+    width: 100%;
+  }
+}
+
+/* ----------------------- DIÁLOGO ----------------------- */
+
+.dialogo {
+  width: min(52rem, calc(100vw - 2rem));
+  max-height: min(86dvh, 60rem);
+  padding: 0;
+  overflow: hidden;
+  color: var(--texto);
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.dialogo[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialogo-entra var(--medio) var(--curva-salida);
+}
+
+.dialogo::backdrop {
+  background: var(--velo-modal);
+}
+
+.dialogo-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.dialogo-cuerpo {
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+@keyframes dialogo-entra {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.btn-icono {
+  display: inline-grid;
+  place-items: center;
+  width: var(--toque-min);
+  height: var(--toque-min);
+  padding: 0;
+  color: var(--texto-fuerte);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  transition: background-color var(--rapido) var(--curva-suave);
+}
+
+.btn-icono:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .btn-icono:not(:disabled):hover {
+    background: var(--lavado-fuerte);
+  }
+}
+
+/* ----------------------- MIGAS ----------------------- */
+
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  font-size: var(--txt-menudo);
+  color: var(--texto-tenue);
+}
+
+.migas a {
+  color: inherit;
+}
+
+.migas li + li::before {
+  content: '/';
+  margin-right: 0.6rem;
+  opacity: 0.6;
+}

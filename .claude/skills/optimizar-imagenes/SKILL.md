@@ -5,70 +5,49 @@ description: Reducir el peso de las imágenes del sitio (convertir a WebP, redim
 
 # Optimizar imágenes
 
-Una foto de celular son 4-6 MB. En el sitio no hace falta ni el 3% de eso, y
-la diferencia se nota mucho en un móvil con mala señal.
-
-## La herramienta
-
-ImageMagick 7, instalado pero **no siempre en el PATH**:
+El `check` no deja pasar una imagen de más de 260 KB, ni una sin `alt`, `width`
+y `height`.
 
 ```bash
 IM="C:/Program Files/ImageMagick-7.1.2-Q16-HDRI/magick.exe"
-"$IM" -version     # comprobar antes de empezar
+"$IM" entrada.png -resize '1600x>' -quality 82 public/assets/img/salida.webp
 ```
 
-No hay conversor de PDF a imagen (`pdftoppm`, `gs`). Si hace falta la portada
-de un PDF, la aporta el usuario como captura.
+El `>` impide ampliar una imagen más chica. Por debajo de 75 de calidad aparecen
+manchas en los degradados.
 
-## El comando
+## Medidas
+
+| Para qué | Archivos | Proporción |
+|---|---|---|
+| Captura de un proyecto | `proyectos/<slug>-480.webp`, `-960` y `-1600` | 16:10 |
+| Captura dentro de una sección (`captura()`) | `<nombre>-480.webp` y `-960` | 16:10 |
+| Retrato | `jesus-seiler.webp`, `-560` y `-280` | 1:1 |
+| Imagen para compartir | la hace `npm run redes` | 1200 × 630 |
+
+Las tres medidas de una captura:
 
 ```bash
-"$IM" entrada.jpg -resize 1600x -quality 82 assets/img/salida.webp
+mkdir -p public/assets/img/proyectos
+for n in 480 960 1600; do
+  "$IM" captura.png -resize "${n}x" -gravity north -crop "${n}x$((n * 5 / 8))+0+0" +repage \
+    -quality 82 "public/assets/img/proyectos/<slug>-$n.webp"
+done
 ```
-
-- `-resize 1600x` → 1600px de ancho, alto proporcional. **Nunca amplía**: si
-  la original es más estrecha, la deja como está.
-- `-quality 82` → el punto donde WebP deja de notarse a simple vista. Por
-  debajo de 75 aparecen artefactos en los degradados.
-
-## Qué ancho usar
-
-| Para qué | Ancho | Peso esperado |
-|---|---|---|
-| Foto ancha de sección | 1600px | 100-250 KB |
-| Imagen a media columna (`bloque`) | 900px | 60-140 KB |
-| Portada de tarjeta | 600px | 30-80 KB |
-| Avatar / logo de la cabecera | 200px | 5-15 KB |
-| `og:image` (al compartir) | 1200×630 | 50-120 KB |
-| Favicon | 64px | 2-5 KB |
-
-Si algo sale por encima del doble de lo esperado, casi siempre es una captura
-de pantalla guardada como PNG: bájale la calidad o recórtala.
 
 ## Reglas
 
-- **WebP siempre.** Lo soportan todos los navegadores actuales y pesa la mitad
-  que un JPEG equivalente.
-- **Nombres en minúsculas, sin espacios ni acentos.** GitHub Pages distingue
-  mayúsculas y Windows no: `Logo Empresa.webp` funciona en local y da 404
-  publicado.
-- **Guarda el original.** A `tools/img-originales/`, que está en el
-  `.gitignore`. Cuando haga falta otro recorte, no querrás partir del WebP ya
-  comprimido.
-- **Logos con transparencia:** WebP la conserva. No los pases por JPEG.
-- **Un logo apaisado no se recorta.** Si la caja donde va es cuadrada, se usa
-  `object-fit: contain`, no `cover`. Recortar un logo lo mutila.
+- **Una captura se toma a 1600 × 1000**, con datos de ejemplo y sin nada
+  personal a la vista. Si muestra un sitio que cambió, se vuelve a tomar.
+- **Nombres en minúsculas, sin espacios ni tildes.** GitHub Pages distingue
+  mayúsculas y Windows no.
+- **El original se guarda en `tools/`**, que git ignora: el próximo recorte no
+  debería partir de un WebP ya comprimido.
+- **Los dibujos no son imágenes.** Se trazan en SVG con `src/nucleo/trazo.js` y
+  toman los colores del tema.
+- **La foto de una persona** admite recorte, luz y fondo. No se le cambia la cara
+  ni se la pone donde no estuvo.
 
-## Después de añadir una imagen
+## Comprobar
 
-```bash
-npm run check     # confirma que la ruta existe de verdad
-```
-
-Y comprueba el peso total de la carpeta antes de publicar:
-
-```bash
-du -sh assets/img
-```
-
-Por encima de ~3 MB en total, hay algo que revisar.
+`npm run check` confirma que cada ruta existe, con sus mayúsculas.

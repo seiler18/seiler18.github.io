@@ -1,0 +1,45 @@
+/* ============================================================
+   LAS CUATRO PUERTAS (la ficha y los trazos son de nucleo/dibujo.css)
+   ============================================================ */
+
+.puertas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
+}
+
+/* Al señalar una puerta, su dibujo trabaja. */
+@media (hover: hover) {
+  .puerta:hover .columna {
+    transform: translateY(-9px);
+  }
+
+  .puerta:hover .pagina {
+    transform: translateY(-5px);
+  }
+
+  .puerta:hover .estacion {
+    transform: scaleY(1.09);
+    transform-origin: bottom;
+  }
+
+  .puerta:hover .hito {
+    fill: var(--plano-acento);
+  }
+
+  .puerta:hover .capa {
+    transform: translateY(calc((1 - var(--c)) * 9px));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .puertas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .puertas {
+    grid-template-columns: 1fr;
+  }
+}

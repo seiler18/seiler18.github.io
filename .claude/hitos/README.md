@@ -18,6 +18,7 @@ No se duplica información entre ellos. Para añadir un hito, ver la skill
 
 | # | Fecha | Título | Estado |
 |---|---|---|---|
+| [0011](0011-tres-laminas-de-la-misma-obra.md) | 2026-12-25 | Rediseño de los tres sitios: núcleo común, puente, fichas de proyecto | completado (falta el visto bueno visual) |
 | [0010](0010-calendario-mensual-en-la-agenda.md) | 2026-12-23 | Calendario mensual en la agenda | completado |
 | [0009](0009-agenda-y-portada-que-pide-accion.md) | 2026-12-23 | Sección «Agenda» y portada con llamada a la acción | completado |
 | [0008](0008-logo-del-curriculo-y-hub-al-dia.md) | 2026-12-07 | El hub usa el logo del Curriculo y se pone al día con VideoMaker | completado |

@@ -1,0 +1,175 @@
+/* ============================================================
+   DIBUJOS TÉCNICOS y la ficha que lleva uno arriba
+   (núcleo común: ver tokens.css). Los trazos salen de trazo.js.
+   ============================================================ */
+
+/* Papel milimetrado detrás de cualquier dibujo. */
+.milimetrado,
+.puerta-dibujo,
+.lamina {
+  background-image:
+    linear-gradient(var(--plano-raya) 1px, transparent 1px),
+    linear-gradient(90deg, var(--plano-raya) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: 50% 50%;
+}
+
+/* Con texto encima la trama baja: a su fuerza normal tacha las letras. */
+.lamina,
+.milimetrado--texto {
+  --plano-raya: color-mix(in srgb, var(--plano-linea) 13%, transparent);
+}
+
+/* ----------------------- PUERTA ----------------------- */
+
+.puerta {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.puerta-dibujo {
+  padding: 1rem 0.75rem;
+}
+
+.puerta-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+
+.puerta-texto p {
+  font-size: var(--txt-ui);
+  color: var(--texto-tenue);
+}
+
+.puerta-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--txt-ui);
+  font-weight: 640;
+  text-decoration: none;
+}
+
+/* Toda la puerta se pulsa. */
+.puerta-enlace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.puerta-enlace .icono {
+  transition: transform var(--medio) var(--curva-salida);
+}
+
+.puerta:has(:focus-visible) {
+  outline: 3px solid var(--acento-vivo);
+  outline-offset: 3px;
+}
+
+.puerta-enlace:focus-visible {
+  outline: none;
+}
+
+/* ----------------------- TRAZO ----------------------- */
+
+.dibujo {
+  width: 100%;
+  overflow: visible;
+}
+
+.dibujo .t {
+  fill: var(--plano);
+  stroke: var(--plano-linea);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.01;
+}
+
+.dibujo .t:is(.fino, .grueso),
+.dibujo .estacion .t {
+  fill: none;
+}
+
+.dibujo .fino {
+  stroke-width: 0.9;
+}
+
+.dibujo .vivo {
+  stroke: var(--plano-acento);
+}
+
+.dibujo .grueso {
+  stroke-width: 2.4;
+}
+
+.dibujo .eje {
+  fill: none;
+  stroke: var(--plano-linea);
+  stroke-width: 0.9;
+  stroke-dasharray: 5 3 1 3;
+  opacity: 0.7;
+}
+
+.dibujo .hito {
+  fill: var(--plano);
+  stroke: var(--plano-acento);
+  stroke-width: 1.5;
+}
+
+.dibujo g {
+  transform-box: fill-box;
+  transition: transform var(--lento) var(--curva-salida);
+  transition-delay: calc(var(--c, 0) * 45ms);
+}
+
+.con-js [data-dibujo]:not(.visto) .t {
+  stroke-dashoffset: 1.01;
+}
+
+.con-js [data-dibujo]:not(.visto) :is(.eje, .hito) {
+  opacity: 0;
+}
+
+.con-js [data-dibujo].visto .t {
+  transition: stroke-dashoffset var(--trazo) var(--curva-suave);
+  transition-delay: calc(var(--medio) + var(--o) * 26ms);
+}
+
+.con-js [data-dibujo].visto :is(.eje, .hito) {
+  transition: opacity var(--lento) var(--curva-suave) var(--trazo);
+}
+
+@media (hover: hover) {
+  .puerta:has(.puerta-enlace):hover {
+    border-color: var(--linea-fuerte);
+  }
+
+  .puerta:hover .puerta-enlace .icono {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .puerta-dibujo {
+    padding: 0.75rem;
+  }
+
+  .puerta-dibujo svg {
+    height: 7.5rem;
+  }
+
+  .puerta-texto {
+    gap: 0.4rem;
+    padding: 1.1rem;
+  }
+}
