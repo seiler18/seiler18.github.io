@@ -1,7 +1,7 @@
 # Jesús Seiler — el hub
 
 La raíz del dominio: quién es Jesús, qué ha hecho y a cuál de los otros sitios
-ir. Producción: <https://seiler18.github.io/>
+ir. Producción: <https://jesusseiler.com/>
 
 Describe **cómo se trabaja hoy**. La historia está en `.claude/hitos/`.
 

@@ -9,7 +9,7 @@
 export const site = {
   sitio: 'hub',
   base: '/', // la misma de vite.config.js; lo comprueba `npm run check`
-  url: 'https://seiler18.github.io/',
+  url: 'https://jesusseiler.com/',
   nombre: 'Jesús Seiler',
   persona: 'Jesús Seiler',
   oficio: 'Normas, sistemas y sitios',
@@ -46,10 +46,10 @@ export const site = {
     'robots.txt': `User-agent: *
 Allow: /
 
-Sitemap: https://seiler18.github.io/sitemap.xml
-Sitemap: https://seiler18.github.io/sistemas-gestion/sitemap.xml
-Sitemap: https://seiler18.github.io/Curriculo/sitemap.xml
-Sitemap: https://seiler18.github.io/calmaventura/sitemap.xml
+Sitemap: https://jesusseiler.com/sitemap.xml
+Sitemap: https://jesusseiler.com/sistemas-gestion/sitemap.xml
+Sitemap: https://jesusseiler.com/Curriculo/sitemap.xml
+Sitemap: https://calmaventura.jesusseiler.com/sitemap.xml
 `,
     // A quién avisar de un fallo de seguridad en cualquier cosa de este dominio
     // (RFC 9116). La norma pide vencimiento a menos de un año: cada publicación
@@ -57,7 +57,7 @@ Sitemap: https://seiler18.github.io/calmaventura/sitemap.xml
     '.well-known/security.txt': `Contact: mailto:ichbinseiler@gmail.com
 Expires: ${new Date(Date.now() + 360 * 864e5).toISOString().slice(0, 10)}T00:00:00Z
 Preferred-Languages: es, en
-Canonical: https://seiler18.github.io/.well-known/security.txt
+Canonical: https://jesusseiler.com/.well-known/security.txt
 `,
   },
 }

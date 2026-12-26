@@ -48,10 +48,10 @@ gh run watch "$(gh run list --branch main --limit 1 --json databaseId -q '.[0].d
 Y la dirección de verdad, no solo la portada:
 
 ```bash
-URL="https://seiler18.github.io/"
+URL="https://jesusseiler.com/"
 curl -s -o /dev/null -w "%{http_code} portada\n" "$URL"
 curl -s "$URL" | grep -oE '(src|href)="[^"]*assets/[^"]*\.(js|css)"' | cut -d'"' -f2 | sort -u |
-  while read -r a; do curl -s -o /dev/null -w "%{http_code} $a\n" "https://seiler18.github.io$a"; done
+  while read -r a; do curl -s -o /dev/null -w "%{http_code} $a\n" "https://jesusseiler.com$a"; done
 for r in robots.txt sitemap.xml .well-known/assetlinks.json .well-known/security.txt configurador/ privacidad/ proyectos/; do
   curl -s -o /dev/null -w "%{http_code} $r\n" "$URL$r"
 done

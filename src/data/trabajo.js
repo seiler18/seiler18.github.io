@@ -16,7 +16,7 @@ export const trabajo = {
       dibujo: 'planta',
       titulo: 'Sistemas de gestión ISO',
       texto: 'Estructura documental, diagnóstico de brechas e integración de normas. Auditor interno en 9001, 14001, 45001, 27001, 22301 y 20000-1.',
-      enlace: { label: 'Ver servicios', href: 'https://seiler18.github.io/sistemas-gestion/' },
+      enlace: { label: 'Ver servicios', href: 'https://jesusseiler.com/sistemas-gestion/' },
     },
     {
       dibujo: 'alzado',
@@ -28,7 +28,7 @@ export const trabajo = {
       dibujo: 'perfil',
       titulo: 'Currículum',
       texto: 'Experiencia en desarrollo sobre ERP, datos y gestión, con certificados que se pueden comprobar y el PDF en español e inglés.',
-      enlace: { label: 'Ver el currículum', href: 'https://seiler18.github.io/Curriculo/' },
+      enlace: { label: 'Ver el currículum', href: 'https://jesusseiler.com/Curriculo/' },
     },
     {
       dibujo: 'despiece',

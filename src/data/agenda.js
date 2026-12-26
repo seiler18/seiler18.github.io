@@ -8,7 +8,7 @@
    Las `horas` son de Chile y van fuera de la jornada laboral. Los feriados no
    se ofrecen: los calcula src/agenda/feriados.js.
    El `id` de cada motivo se puede enlazar desde otro sitio:
-   https://seiler18.github.io/?motivo=iso#agenda
+   https://jesusseiler.com/?motivo=iso#agenda
    ============================================================ */
 
 export const agenda = {

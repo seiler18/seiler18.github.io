@@ -53,7 +53,7 @@ const cortado = `
 export const pagina404 = {
   ruta: '/404.html',
   titulo: 'Página no encontrada | Jesús Seiler',
-  descripcion: 'Esta dirección no existe en seiler18.github.io.',
+  descripcion: 'Esta dirección no existe en jesusseiler.com.',
   indexar: false,
   cuerpo: () =>
     marco(

@@ -10,9 +10,9 @@ import { t } from './idioma.js'
    Sin empleador: el sitio de servicios ISO no puede nombrarlo.
    ============================================================ */
 
-const ID = 'https://seiler18.github.io/#jesus-seiler'
+const ID = 'https://jesusseiler.com/#jesus-seiler'
 const NOMBRE = 'Jesús Seiler'
-const URL_PROPIA = 'https://seiler18.github.io/'
+const URL_PROPIA = 'https://jesusseiler.com/'
 
 export const persona = () => ({
   '@type': 'Person',

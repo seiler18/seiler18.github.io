@@ -10,9 +10,9 @@ import { isotipo } from './isotipo.js'
 
 /** Los tres sitios. El pie de cada uno enlaza a los otros dos. */
 export const SITIOS = [
-  { id: 'hub', icono: 'folder-kanban', nombre: { es: 'Proyectos y agenda', en: 'Projects and calendar' }, url: 'https://seiler18.github.io/' },
-  { id: 'iso', icono: 'shield-check', nombre: { es: 'Sistemas de gestión ISO', en: 'ISO management systems' }, url: 'https://seiler18.github.io/sistemas-gestion/' },
-  { id: 'cv', icono: 'id-card', nombre: { es: 'Currículum', en: 'Résumé' }, url: 'https://seiler18.github.io/Curriculo/' },
+  { id: 'hub', icono: 'folder-kanban', nombre: { es: 'Proyectos y agenda', en: 'Projects and calendar' }, url: 'https://jesusseiler.com/' },
+  { id: 'iso', icono: 'shield-check', nombre: { es: 'Sistemas de gestión ISO', en: 'ISO management systems' }, url: 'https://jesusseiler.com/sistemas-gestion/' },
+  { id: 'cv', icono: 'id-card', nombre: { es: 'Currículum', en: 'Résumé' }, url: 'https://jesusseiler.com/Curriculo/' },
 ]
 
 const TEXTOS = {

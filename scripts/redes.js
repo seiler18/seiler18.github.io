@@ -65,7 +65,7 @@ const deProyecto = ({ nombre, titular, foto }) => `<style>${base}
   .dominio{margin:0;font-size:25px;color:var(--plano-acento)}
   .tarjeta img{position:absolute;top:80px;left:630px;width:752px;height:470px;border:1px solid var(--plano-linea);border-radius:10px;box-shadow:0 30px 70px rgb(0 0 0/.45)}
   </style><section class="tarjeta plano"><div><p class="firma">${isotipo}${site.persona}</p><h1>${nombre}</h1><p class="linea">${titular}</p>
-  <p class="dominio">seiler18.github.io</p></div><img src="${foto}" alt=""></section>`
+  <p class="dominio">jesusseiler.com</p></div><img src="${foto}" alt=""></section>`
 
 const lista = [{ src: site.imagen.src, html: deSitio() }]
 for (const { imagen } of paginas) if (imagen?.tarjeta) lista.push({ src: imagen.src, html: deProyecto(imagen.tarjeta) })

@@ -82,8 +82,8 @@ export const proyectos = [
       tipo: 'FinanceApplication',
       sistema: 'Web, Android',
       enlaces: [
-        { label: 'Probar la demo', href: 'https://seiler18.github.io/FinanzasMaker/?demo', icono: 'external-link' },
-        { label: 'Ver inversiones', href: 'https://seiler18.github.io/FinanzasMaker/inversiones/', icono: 'trending-up', tipo: 'linea' },
+        { label: 'Probar la demo', href: 'https://jesusseiler.com/FinanzasMaker/?demo', icono: 'external-link' },
+        { label: 'Ver inversiones', href: 'https://jesusseiler.com/FinanzasMaker/inversiones/', icono: 'trending-up', tipo: 'linea' },
       ],
       datos: [
         ['Estado', 'En uso, app Android v0.11.0'],
@@ -127,8 +127,8 @@ export const proyectos = [
       tipo: 'MultimediaApplication',
       sistema: 'Web, Windows, Android',
       enlaces: [
-        { label: 'Probar el editor', href: 'https://seiler18.github.io/VideoMaker/demo/', icono: 'external-link' },
-        { label: 'Ver la página', href: 'https://seiler18.github.io/VideoMaker/', icono: 'globe', tipo: 'linea' },
+        { label: 'Probar el editor', href: 'https://jesusseiler.com/VideoMaker/demo/', icono: 'external-link' },
+        { label: 'Ver la página', href: 'https://jesusseiler.com/VideoMaker/', icono: 'globe', tipo: 'linea' },
       ],
       datos: [
         ['Estado', 'Demo pública, v0.7.0'],
@@ -174,8 +174,8 @@ export const proyectos = [
       tipo: 'MultimediaApplication',
       sistema: 'Web, Windows',
       enlaces: [
-        { label: 'Probar el estudio', href: 'https://seiler18.github.io/MusicMaker/demo/', icono: 'external-link' },
-        { label: 'Ver la página', href: 'https://seiler18.github.io/MusicMaker/', icono: 'globe', tipo: 'linea' },
+        { label: 'Probar el estudio', href: 'https://jesusseiler.com/MusicMaker/demo/', icono: 'external-link' },
+        { label: 'Ver la página', href: 'https://jesusseiler.com/MusicMaker/', icono: 'globe', tipo: 'linea' },
       ],
       datos: [
         ['Estado', 'Demo pública'],
@@ -220,7 +220,7 @@ export const proyectos = [
       tipo: 'BusinessApplication',
       sistema: 'Web',
       enlaces: [
-        { label: 'Ver el catálogo', href: 'https://seiler18.github.io/VentasMaker/', icono: 'external-link' },
+        { label: 'Ver el catálogo', href: 'https://jesusseiler.com/VentasMaker/', icono: 'external-link' },
         { label: 'Ver el código', href: 'https://github.com/seiler18/VentasMaker', icono: 'github', tipo: 'linea' },
       ],
       datos: [
@@ -265,7 +265,7 @@ export const proyectos = [
       tipo: 'UtilitiesApplication',
       sistema: 'Windows 10, Windows 11',
       enlaces: [
-        { label: 'Descargar', href: 'https://seiler18.github.io/Curriculo/projects/Vigia/index.html', icono: 'download' },
+        { label: 'Descargar', href: 'https://jesusseiler.com/Curriculo/projects/Vigia/index.html', icono: 'download' },
         { label: 'Ver el código', href: 'https://github.com/seiler18/vigia-pc', icono: 'github', tipo: 'linea' },
       ],
       datos: [
@@ -311,7 +311,7 @@ export const proyectos = [
       sistema: 'Windows, macOS, Linux',
       enlaces: [
         { label: 'Ver en GitHub', href: 'https://github.com/seiler18/iso-toolkit', icono: 'github' },
-        { label: 'Ver la correspondencia', href: 'https://seiler18.github.io/sistemas-gestion/correspondencia/', icono: 'table', tipo: 'linea', externo: false },
+        { label: 'Ver la correspondencia', href: 'https://jesusseiler.com/sistemas-gestion/correspondencia/', icono: 'table', tipo: 'linea', externo: false },
       ],
       datos: [
         ['Estado', 'Publicado'],
@@ -393,7 +393,7 @@ export const proyectos = [
     imagen: true,
     alt: 'Portada de Calmaventura: dos personas miran un volcán sobre las nubes',
     claves: ['WebGL', 'Web Audio', 'Vite'],
-    enlace: { label: 'Ver el sitio', href: 'https://seiler18.github.io/calmaventura/' },
+    enlace: { label: 'Ver el sitio', href: 'https://calmaventura.jesusseiler.com/' },
   },
   {
     slug: 'meglier',
@@ -404,7 +404,7 @@ export const proyectos = [
     imagen: true,
     alt: 'Logo de Meglier con su lema, Mejora en simple',
     claves: ['YouTube', 'Animación 3D', 'ISO'],
-    enlace: { label: 'Conocer el canal', href: 'https://seiler18.github.io/sistemas-gestion/#aprende' },
+    enlace: { label: 'Conocer el canal', href: 'https://jesusseiler.com/sistemas-gestion/#aprende' },
     soloHub: true,
   },
   {
@@ -414,7 +414,7 @@ export const proyectos = [
     titular: 'Sitio corporativo de una empresa TI chilena',
     resumen: 'Tema propio de WordPress sin complementos, con formulario protegido contra spam y guía de entrega para el área de sistemas.',
     claves: ['WordPress', 'PHP', 'CSS'],
-    enlace: { label: 'Ver la maqueta', href: 'https://seiler18.github.io/OPCIONES/' },
+    enlace: { label: 'Ver la maqueta', href: 'https://jesusseiler.com/OPCIONES/' },
   },
   {
     slug: 'ceder',
@@ -423,7 +423,7 @@ export const proyectos = [
     titular: 'Perfil de un centro de estudios regionales',
     resumen: 'Sitio institucional pensado también para postular a licitaciones públicas. El primero que salió del taller.',
     claves: ['Vite', 'HTML', 'CSS'],
-    enlace: { label: 'Ver el sitio', href: 'https://seiler18.github.io/ceder/' },
+    enlace: { label: 'Ver el sitio', href: 'https://jesusseiler.com/ceder/' },
   },
 ]
 

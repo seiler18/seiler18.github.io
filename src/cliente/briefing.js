@@ -47,7 +47,7 @@ export function componerBriefing(estado, ahora = new Date()) {
 
 - **Fecha:** ${dia(ahora)}
 - **Estado:** borrador — generado por el configurador, sin revisar
-- **Fuente:** formulario de https://seiler18.github.io/configurador/
+- **Fuente:** formulario de https://jesusseiler.com/configurador/
 
 ## Qué es esto
 
