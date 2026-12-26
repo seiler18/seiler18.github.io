@@ -1,5 +1,5 @@
 /* ============================================================
-   PRIVACIDAD — una sola para los tres sitios
+   PRIVACIDAD — una sola para todos los sitios de Jesús
 
    Cada afirmación se comprobó en el código o en la documentación del servicio
    el 2026-12-25. Si se agrega un servicio externo (un mapa, un video, una
@@ -12,8 +12,8 @@
 
 export const privacidad = {
   titulo: 'Privacidad',
-  bajada: 'Vale para este sitio, el de sistemas de gestión ISO y el currículum.',
-  actualizado: '2026-12-25',
+  bajada: 'Vale para este sitio, el de sistemas de gestión ISO, el currículum y Calmaventura.',
+  actualizado: '2026-12-26',
   contenido: `
     <h2>Quién responde</h2>
     <p>Jesús Seiler, Puerto Montt, Chile. <a href="mailto:ichbinseiler@gmail.com">ichbinseiler@gmail.com</a></p>

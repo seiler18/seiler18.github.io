@@ -293,9 +293,10 @@ body:is([data-trans='barrido'], [data-trans='cortina'], [data-trans='iris']) .sa
   }
 }
 
-/* En el celular el navegador calcula cada sección al acercarse. */
+/* En el celular el navegador calcula cada sección al acercarse, hasta que
+   alguien va a un ancla (navegacion.js). */
 @media (max-width: 991.98px) {
-  .escenario > .seccion:not(:first-child) {
+  html:not([data-medido]) .escenario > .seccion:not(:first-child) {
     content-visibility: auto;
     contain-intrinsic-size: auto 52rem;
   }

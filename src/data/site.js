@@ -39,16 +39,17 @@ export const site = {
   origenes: { conectar: ['https://formsubmit.co'], formularios: ['https://formsubmit.co'] },
 
   // Lo que cuelga del mismo dominio y no es de este repo.
-  vecinos: ['sistemas-gestion', 'Curriculo', 'FinanzasMaker', 'VideoMaker', 'MusicMaker', 'VentasMaker', 'OPCIONES', 'ceder'],
+  vecinos: ['sistemas-gestion', 'Curriculo', 'FinanzasMaker', 'VideoMaker', 'MusicMaker', 'VentasMaker', 'OPCIONES', 'ceder', 'calmaventura'],
   archivos: {
     // Un rastreador solo lee el robots.txt de la raíz del dominio, que es el
-    // de este repo: por eso anuncia también los mapas de los otros dos sitios.
+    // de este repo: por eso anuncia también los mapas de los otros sitios.
     'robots.txt': `User-agent: *
 Allow: /
 
 Sitemap: https://seiler18.github.io/sitemap.xml
 Sitemap: https://seiler18.github.io/sistemas-gestion/sitemap.xml
 Sitemap: https://seiler18.github.io/Curriculo/sitemap.xml
+Sitemap: https://seiler18.github.io/calmaventura/sitemap.xml
 `,
     // A quién avisar de un fallo de seguridad en cualquier cosa de este dominio
     // (RFC 9116). La norma pide vencimiento a menos de un año: cada publicación

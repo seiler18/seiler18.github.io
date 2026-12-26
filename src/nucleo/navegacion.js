@@ -3,7 +3,26 @@
    (núcleo común: ver tokens.css)
    ============================================================ */
 
+/* En el celular una sección que no se ha visto mide una estimación
+   (escenario.css), y al ir hacia un ancla iban creciendo por el camino: se
+   terminaba hasta dos pantallas antes. Quien va a un ancla las mide todas. */
+function initAnclas() {
+  const medirTodo = () => (document.documentElement.dataset.medido = '')
+  addEventListener('click', e => e.target.closest?.('a[href*="#"]') && medirTodo(), { capture: true })
+  if (location.hash.length < 2) return
+  medirTodo()
+  let destino
+  try {
+    destino = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  } catch {
+    return // un ancla mal escrita
+  }
+  // Recargar o volver atrás conserva el sitio donde estaba quien lee.
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') destino?.scrollIntoView({ behavior: 'instant' })
+}
+
 export function initNavegacion() {
+  if (!('escenario' in document.body.dataset)) initAnclas()
   const cabecera = document.querySelector('.cabecera')
   const enlaces = [...document.querySelectorAll('[data-seccion]')]
   const enMenu = new Set(enlaces.map(a => a.dataset.seccion))
