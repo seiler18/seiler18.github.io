@@ -8,6 +8,9 @@ Describe **cómo se trabaja hoy**. La historia está en `.claude/hitos/`.
 Va de la mano de `../sistemas-gestion` y `../Curriculo`: comparten núcleo,
 aspecto y dominio. **Este repo es el dueño del núcleo.**
 
+El dominio está en Cloudflare, con proxy: de ahí sale el HTTPS (hito 0015). Que
+la API de Pages diga que no hay certificado es lo esperado.
+
 ## Dónde está cada cosa
 
 | Necesitas… | Ve a |

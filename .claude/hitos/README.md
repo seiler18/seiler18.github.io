@@ -18,6 +18,7 @@ No se duplica información entre ellos. Para añadir un hito, ver la skill
 
 | # | Fecha | Título | Estado |
 |---|---|---|---|
+| [0015](0015-dominio-propio.md) | 2026-12-26 | Dominio propio: jesusseiler.com | Completado |
 | [0014](0014-los-canales-en-el-hub-y-anclas-en-el-celular.md) | 2026-12-26 | Los canales de YouTube en el hub, y anclas que llegan en el celular | completado (falta el visto bueno visual) |
 | [0013](0013-los-tres-sitios-en-los-buscadores.md) | 2026-12-26 | Los tres sitios, listos para los buscadores | en curso (falta verificar en Google y Bing) |
 | [0012](0012-pie-simple-y-barra-de-secciones.md) | 2026-12-25 | Pie simple, barra de secciones sin caja y «analista de sistemas» en la portada | completado (falta el visto bueno visual) |
