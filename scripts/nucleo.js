@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 
 const HUB = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const HERMANOS = ['sistemas-gestion', 'Curriculo'].map(n => join(HUB, '..', n))
-const COMPARTIDO = ['src/nucleo', 'public/arranque.js', 'public/fuentes', 'public/assets/img/marca', 'scripts/verificar.js', 'scripts/redes.js', 'scripts/navegador.js']
+const COMPARTIDO = ['src/nucleo', 'public/arranque.js', 'public/favicon.ico', 'public/fuentes', 'public/assets/img/marca', 'scripts/verificar.js', 'scripts/redes.js', 'scripts/navegador.js', 'scripts/avisar.js']
 const HUELLA = 'src/nucleo/huella.json'
 
 const huella = ruta => {

@@ -73,7 +73,8 @@ public/          se publica tal cual
 
 `git push origin main` → Actions construye y publica en unos dos minutos. Son
 dos jobs: el que construye no puede escribir y el que publica no ejecuta código
-del repo. No se vuelven a juntar.
+del repo. No se vuelven a juntar. Un tercero, `avisar`, les dice a Bing y otros
+qué páginas cambiaron (skill `desplegar`, «Buscadores»).
 
 ## Herramientas
 

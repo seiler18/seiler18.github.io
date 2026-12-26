@@ -18,6 +18,7 @@ No se duplica información entre ellos. Para añadir un hito, ver la skill
 
 | # | Fecha | Título | Estado |
 |---|---|---|---|
+| [0013](0013-los-tres-sitios-en-los-buscadores.md) | 2026-12-26 | Los tres sitios, listos para los buscadores | en curso (falta verificar en Google y Bing) |
 | [0012](0012-pie-simple-y-barra-de-secciones.md) | 2026-12-25 | Pie simple, barra de secciones sin caja y «analista de sistemas» en la portada | completado (falta el visto bueno visual) |
 | [0011](0011-tres-laminas-de-la-misma-obra.md) | 2026-12-25 | Rediseño de los tres sitios: núcleo común, puente, fichas de proyecto | completado (falta el visto bueno visual) |
 | [0010](0010-calendario-mensual-en-la-agenda.md) | 2026-12-23 | Calendario mensual en la agenda | completado |

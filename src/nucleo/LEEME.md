@@ -6,8 +6,9 @@ del hub: se cambia ahí y `npm run nucleo` lo lleva a los otros dos. En las
 copias, `npm run check` compara cada archivo con `huella.json` y falla si
 alguien las editó.
 
-Viajan juntos: `src/nucleo/`, `public/arranque.js`, `public/fuentes/`,
-`public/assets/img/marca/` y `scripts/{verificar,redes,navegador}.js`.
+Viajan juntos: `src/nucleo/`, `public/arranque.js`, `public/favicon.ico`,
+`public/fuentes/`, `public/assets/img/marca/` y
+`scripts/{verificar,redes,navegador,avisar}.js`.
 
 ## La idea
 
@@ -60,6 +61,10 @@ estructurados salen solos.
 
 Los iconos están en `iconos.js` (Lucide y Simple Icons) y cada página lleva
 solo los que nombra.
+
+`public/favicon.ico` es `favicon.svg` a 16, 32 y 48 px sobre fondo blanco: es el
+que toman Google y YouTube, y en un fondo oscuro el azul sin fondo no se ve. Si
+cambia el logo, se rehace. Google guarda un icono por dominio, el del hub.
 
 `public/assets/img/marca/isotipo.svg` no lo usa ninguna página: lo enlaza por su
 dirección el README del perfil de GitHub.

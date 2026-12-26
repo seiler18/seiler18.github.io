@@ -48,6 +48,8 @@ jobs:
   construir:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      aviso: ${{ steps.aviso.outputs.aviso }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,6 +78,12 @@ jobs:
       - name: Construir
         run: npm run build
 
+      # Compara lo construido con lo que está en línea, así que va antes de
+      # publicar. A mano (workflow_dispatch) avisa de todas las páginas.
+      - name: Preparar el aviso a los buscadores
+        id: aviso
+        run: node scripts/avisar.js ${{ github.event_name == 'workflow_dispatch' && '--todas' || '' }}
+
       - name: Empaquetar dist/ para Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -101,3 +109,26 @@ jobs:
       - name: Publicar en GitHub Pages
         id: despliegue
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Avisa por IndexNow a Bing y compañía. Sin permisos y sin código del repo:
+  # solo manda el mensaje que preparó `construir`. Si el servicio no responde
+  # queda una advertencia; el sitio ya está publicado.
+  avisar:
+    needs: [construir, publicar]
+    if: needs.construir.outputs.aviso != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Enviar a IndexNow
+        env:
+          AVISO: ${{ needs.construir.outputs.aviso }}
+        run: |
+          codigo=$(curl -sS --retry 3 --max-time 30 -o respuesta.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-raw "$AVISO" https://api.indexnow.org/indexnow) || true
+          echo "IndexNow respondió $codigo"
+          case "$codigo" in
+            200|202) ;;
+            *) echo "::warning::IndexNow respondió $codigo: $(head -c 300 respuesta.txt 2>/dev/null | tr '\n' ' ')" ;;
+          esac

@@ -9,7 +9,8 @@ description: Publicar los cambios del sitio en producción (GitHub Pages) y veri
 git push origin main
    └─> Actions (.github/workflows/deploy.yml)
          ├─ construir: npm ci, npm run build. No puede escribir en ningún lado
-         └─ publicar: entrega dist/ a Pages. No ejecuta código del repo
+         ├─ publicar: entrega dist/ a Pages. No ejecuta código del repo
+         └─ avisar: manda a IndexNow las páginas cuyo texto cambió
 ```
 
 Tarda unos dos minutos. Pages se sirve desde Actions; la rama `gh-pages` quedó
@@ -67,6 +68,19 @@ done
 | Algo no carga y no hay error visible | La política de seguridad lo bloqueó | Consola del navegador; se declara en `site.origenes` |
 | No se ve el cambio | Pages guarda el HTML unos diez minutos | Esperar, o recargar con Ctrl+Shift+R |
 | El formulario no llega | FormSubmit pide confirmar el buzón la primera vez | Aceptar el correo que manda |
+
+## Buscadores
+
+- **Google** lee solo el sitemap. No hay forma de avisarle desde el deploy; para
+  apurar una página: Search Console → Inspección de URLs → «Solicitar
+  indexación».
+- **Bing, Yandex y otros** (DuckDuckGo y Yahoo usan los resultados de Bing)
+  reciben el aviso de IndexNow en cada publicación. Para avisar de todas:
+  `gh workflow run deploy.yml`. Un 200 o un 202 en el job `avisar` es que lo
+  recibieron.
+- La llave de IndexNow y los archivos de verificación (`google….html`) viven en
+  `public/` del hub y valen para los tres sitios. No se borran: sin ellos se
+  pierde la verificación.
 
 ## Después
 
