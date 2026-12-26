@@ -220,7 +220,7 @@ export const proyectos = [
       tipo: 'BusinessApplication',
       sistema: 'Web',
       enlaces: [
-        { label: 'Ver el catálogo', href: 'https://jesusseiler.com/VentasMaker/', icono: 'external-link' },
+        { label: 'Ver el catálogo', href: 'https://ventas.jesusseiler.com/', icono: 'external-link' },
         { label: 'Ver el código', href: 'https://github.com/seiler18/VentasMaker', icono: 'github', tipo: 'linea' },
       ],
       datos: [
